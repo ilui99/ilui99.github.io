@@ -1,0 +1,17 @@
+(()=>{'use strict';
+const root=document.documentElement;
+const names=[['','Тёмная'],['light','Светлая'],['crimson','Малиновая'],['gold','Золотистая'],['bw','Монохром'],['cb','Контрастная'],['blue','Синяя'],['pink','Розовая'],['mint','Мятная'],['violet','Фиолетовая']];
+const colors={'':'#e8b46e',light:'#b96b36',crimson:'#f09aab',gold:'#f0d39a',bw:'#eeeeee',cb:'#e69f00',blue:'#a5d2ff',pink:'#f4b4d1',mint:'#a4e4ce',violet:'#c9b8ff'};
+const apply=v=>{v=v||'';root.dataset.theme=v;try{localStorage.setItem('ilui-theme',v)}catch(_){}root.style.setProperty('--ilui-logo-color',colors[v]||colors['']);const legacy=document.querySelector('#th');if(legacy)legacy.value=v;document.dispatchEvent(new CustomEvent('ilui:theme-change',{detail:{theme:v,logoColor:colors[v]||colors['']}}));};
+let saved='';try{saved=localStorage.getItem('th')||localStorage.getItem('ilui-theme')||''}catch(_){}apply(saved);
+const legacy=document.querySelector('#th');
+if(legacy){legacy.value=saved;legacy.addEventListener('change',()=>{apply(legacy.value);try{localStorage.setItem('th',legacy.value)}catch(_){}})}
+if(!legacy&&!document.querySelector('.ilui-theme-switch')){const wrap=document.createElement('label');wrap.className='ilui-theme-switch';wrap.innerHTML='<span>Тема</span><select aria-label="Цветовая тема">'+names.map(([v,n])=>`<option value="${v}">${n}</option>`).join('')+'</select>';const select=wrap.querySelector('select');select.value=saved;select.addEventListener('change',()=>apply(select.value));document.body.append(wrap);}
+// Interactive tilt is delegated so all logos (home, previews, order) behave consistently.
+const resetLogo=logo=>{logo.style.setProperty('--logo-rx','0deg');logo.style.setProperty('--logo-ry','0deg');};
+const trackLogo=e=>{const logo=e.target.closest?.('.logo-mask');if(!logo||e.pointerType==='touch')return;const r=logo.getBoundingClientRect();if(!r.width||!r.height)return;const x=Math.max(-.5,Math.min(.5,(e.clientX-r.left)/r.width-.5));const y=Math.max(-.5,Math.min(.5,(e.clientY-r.top)/r.height-.5));logo.style.setProperty('--logo-rx',`${(-y*9).toFixed(2)}deg`);logo.style.setProperty('--logo-ry',`${(x*12).toFixed(2)}deg`);};
+document.addEventListener('pointermove',trackLogo,{passive:true});
+document.addEventListener('pointerout',e=>{const logo=e.target.closest?.('.logo-mask');if(logo&&!logo.contains(e.relatedTarget))resetLogo(logo);},{passive:true});
+document.addEventListener('focusout',e=>{const logo=e.target.closest?.('.logo-mask');if(logo)resetLogo(logo);});
+document.querySelectorAll('.logo-mask').forEach(logo=>{logo.setAttribute('tabindex','0');logo.setAttribute('aria-label',logo.getAttribute('aria-label')||'ILUI');});
+})();

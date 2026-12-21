@@ -1,0 +1,362 @@
+:root{--ilui-accent:#d98243;--ilui-accent-2:#e8b46e;--ilui-accent-rgb:217,130,67;--ilui-glow:rgba(var(--ilui-accent-rgb),.22);--ilui-soft:rgba(var(--ilui-accent-rgb),.10);--ilui-button-text:#17120d;--ilui-gradient:linear-gradient(105deg,var(--ilui-accent-2),var(--ilui-accent),color-mix(in srgb,var(--ilui-accent) 62%,#fff));--ilui-ease:cubic-bezier(.2,.75,.25,1)}
+:root[data-theme="light"]{--ilui-accent:#b96b36;--ilui-accent-2:#e1a56c;--ilui-accent-rgb:185,107,54;--ilui-button-text:#fffaf4}
+:root[data-theme="crimson"]{--ilui-accent:#c2415a;--ilui-accent-2:#f09aab;--ilui-accent-rgb:194,65,90;--ilui-button-text:#210d12}
+:root[data-theme="gold"]{--ilui-accent:#b88c48;--ilui-accent-2:#f0d39a;--ilui-accent-rgb:184,140,72;--ilui-button-text:#1b150b}
+:root[data-theme="bw"]{--ilui-accent:#d9d9d9;--ilui-accent-2:#fff;--ilui-accent-rgb:220,220,220;--ilui-button-text:#111}
+:root[data-theme="cb"]{--ilui-accent:#e69f00;--ilui-accent-2:#56b4e9;--ilui-accent-rgb:230,159,0;--ilui-button-text:#17120a}
+:root[data-theme="blue"]{--ilui-accent:#4a8fd9;--ilui-accent-2:#a5d2ff;--ilui-accent-rgb:74,143,217;--ilui-button-text:#071522}
+:root[data-theme="pink"]{--ilui-accent:#d9669a;--ilui-accent-2:#f4b4d1;--ilui-accent-rgb:217,102,154;--ilui-button-text:#260e1a}
+:root[data-theme="mint"]{--ilui-accent:#4cae91;--ilui-accent-2:#a4e4ce;--ilui-accent-rgb:76,174,145;--ilui-button-text:#081a15}
+:root[data-theme="violet"]{--ilui-accent:#9274d8;--ilui-accent-2:#c9b8ff;--ilui-accent-rgb:146,116,216;--ilui-button-text:#160e28}
+:where(button,.btn,.sb,.tg,.ilui-btn,.ilui-admin-mode-toggle,.ilui-editor-toolbar button,.editor-link){transition:background .25s var(--ilui-ease),border-color .25s var(--ilui-ease),box-shadow .25s var(--ilui-ease),transform .25s var(--ilui-ease)}
+:where(.btn,.sb,.ilui-btn.primary,.primary,.cta-order){background:var(--ilui-gradient)!important;color:var(--ilui-button-text)!important;border:1px solid color-mix(in srgb,var(--ilui-accent) 70%,#fff)!important;font-weight:850!important;letter-spacing:.025em;text-shadow:none!important;box-shadow:0 8px 24px var(--ilui-glow),0 0 24px var(--ilui-soft)!important}
+:where(.btn,.sb,.ilui-btn.primary,.primary,.cta-order):hover{transform:translateY(-2px);box-shadow:0 12px 32px var(--ilui-glow),0 0 34px var(--ilui-soft)!important}
+:where(h1,h2,h3,.gradient-text,.hero-title){background:var(--ilui-gradient);background-clip:text;-webkit-background-clip:text;color:transparent;text-shadow:0 0 22px var(--ilui-soft);}
+:where(.st,.bar i,.ilui-progress i,.pi,.dots i.on,#rail a.on){color:var(--ilui-accent)!important;background-color:var(--ilui-accent)!important}
+:where(.item:hover,.ilui-card:hover,.shop:hover,.box,.screen,.ribbon,.test-studio,.test-panel){border-color:color-mix(in srgb,var(--ilui-accent) 30%,transparent)!important}
+:where(.item:hover,.ilui-card:hover,.shop:hover,.box,.screen,.ribbon,.test-studio){box-shadow:0 16px 44px rgba(0,0,0,.22),0 0 28px var(--ilui-soft)!important}
+:where(.links a:hover,.tg:hover,.editor-link:hover,.ilui-admin-mode-toggle:hover){border-color:var(--ilui-accent)!important;box-shadow:0 0 18px var(--ilui-soft)!important}
+:where(input[type=range]){accent-color:var(--ilui-accent)!important}
+.ilui-theme-switch{position:fixed;right:16px;bottom:16px;z-index:9998;display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid color-mix(in srgb,var(--ilui-accent) 45%,transparent);border-radius:999px;background:rgba(18,18,18,.88);color:#f4f1ec;backdrop-filter:blur(16px);box-shadow:0 8px 28px #0005;font:700 12px Manrope,system-ui,sans-serif}.ilui-theme-switch select{max-width:130px;border:0;background:transparent;color:inherit;font:inherit;outline:0}.ilui-theme-switch option{background:#171717;color:#fff}
+.ilui-gradient-text{background:var(--ilui-gradient);background-clip:text;-webkit-background-clip:text;color:transparent!important}.ilui-text-glow{filter:drop-shadow(0 0 var(--ilui-glow-size,10px) var(--ilui-glow-color,var(--ilui-accent)))}
+
+:where(.ilui-btn[href^="order.html"],a[href^="order.html"],#iluiOrderNav){background:var(--ilui-gradient)!important;color:var(--ilui-button-text)!important;border:1px solid color-mix(in srgb,var(--ilui-accent) 70%,#fff)!important;font-weight:850!important;letter-spacing:.02em;box-shadow:0 8px 24px var(--ilui-glow)!important}
+/* Theme coverage for decorative accents and glow layers across all three pages. */
+:where(.ps:after,.screen,.ribbon,.box,.card,.shop,.th,.pi,.bar i,.dots i.on,#rail a.on,.test-toggle,.score-icon,.score-icon-edit,.test-result,.phone-icon,.mobile-toggle,.editor-link,.ilui-cms-form){border-color:color-mix(in srgb,var(--ilui-accent) 42%,transparent)!important}
+:where(.ps:after){border-color:color-mix(in srgb,var(--ilui-accent) 75%,transparent)!important}
+:where(.shop .pr,.st,.score-icon,.phone-icon,.test-toggle span,.editor-link,.item details summary){color:var(--ilui-accent)!important}
+:where(.bar i,.dots i.on,#rail a.on){background:var(--ilui-gradient)!important}
+:where(.test-studio .test-result,.test-studio .score-icon,.test-studio .score-icon-edit,.test-toggle){background-color:var(--ilui-soft)!important}
+:where(.test-studio .test-result,.test-studio .score-icon,.test-studio .score-icon-edit){box-shadow:0 0 20px var(--ilui-soft)!important}
+:where(.ilui-admin-mode-toggle,.ilui-editor-toolbar,.ilui-admin-section,.ilui-admin-row){--admin-accent:var(--ilui-accent);}
+.ilui-order-toast{position:fixed;right:18px;top:18px;z-index:10020;max-width:min(360px,calc(100vw - 36px));padding:14px 18px;border:1px solid var(--ilui-accent);border-radius:14px;background:rgba(18,18,18,.94);color:#fff;font:700 13px/1.45 Manrope,system-ui,sans-serif;box-shadow:0 12px 34px #0008,0 0 22px var(--ilui-soft);backdrop-filter:blur(18px);animation:ilui-toast-in .28s var(--ilui-ease)}.ilui-order-toast[hidden]{display:none}@keyframes ilui-toast-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.editor-link[hidden],.preview-admin-actions button[hidden]{display:none!important}.viewer.open~.ilui-theme-switch{display:none!important}
+
+.test-studio .test-result b{color:var(--ilui-accent)!important}.test-studio .score-icon{color:var(--ilui-accent)!important}
+.test-studio .test-result{background:linear-gradient(135deg,var(--ilui-soft),transparent)!important;border-color:color-mix(in srgb,var(--ilui-accent) 34%,transparent)!important}
+
+
+/* Stage 9 — typography, contrast, rating icons and accessible light theme. */
+:root{--ilui-button-scale:1;--ilui-page-bg:#090909;--ilui-page-fg:#f3f1ed;--ilui-page-muted:#aaa49b}
+:root[data-theme="light"]{--bg:#f4f2ee;--g:#fff;--w:#171513;--mut:#5d5750;--fg:#171513;--ilui-page-bg:#f4f2ee;--ilui-page-fg:#171513;--ilui-page-muted:#625c54;--ilui-button-text:#21160e}
+:root[data-theme="light"] body{background-color:#f4f2ee!important;color:#171513!important;background-image:radial-gradient(900px 600px at 80% 5%,rgba(var(--ilui-accent-rgb),.09),transparent),radial-gradient(700px 500px at 10% 60%,rgba(var(--ilui-accent-rgb),.06),transparent)!important}
+:root[data-theme="light"] header{background:linear-gradient(#f4f2eee8,transparent)}
+:root[data-theme="light"] header.s{background:#f4f2eef2!important;border-bottom-color:#17151318!important}
+:root[data-theme="light"] nav{color:#514b44}
+:root[data-theme="light"] .screen,:root[data-theme="light"] .ribbon,:root[data-theme="light"] .box,:root[data-theme="light"] #set,:root[data-theme="light"] .shop,:root[data-theme="light"] .ilui-card,:root[data-theme="light"] .ilui-admin-section{background:#fff!important;color:#171513!important}
+:root[data-theme="light"] .card,:root[data-theme="light"] .ilui-custom-review-card,:root[data-theme="light"] .ilui-custom-home-card{background:#fff!important;color:#171513!important;border-color:#17151318!important}
+:root[data-theme="light"] .lead,:root[data-theme="light"] .head p,:root[data-theme="light"] .about p,:root[data-theme="light"] .ilui-muted{color:#625c54!important}
+:root[data-theme="light"] footer{color:#625c54!important;border-top-color:#17151318!important}
+:root[data-theme="light"] .ilui-theme-switch{background:rgba(255,255,255,.92);color:#171513}
+:where(h1,h2,h3,.gradient-text,.hero-title){font-family:var(--f,'Unbounded'),'Arial Black',sans-serif!important;font-weight:800!important;letter-spacing:-.035em!important;line-height:1.08;background:none!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;color:var(--w,#f3f1ed)!important;text-shadow:none!important}
+:where(h1 span,h2 span,h1 em,h2 em,.accent-word){color:var(--ilui-accent,var(--o,#d98243))!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+:where(.btn,.sb,.tg,.links a,#iluiOrderNav,.ilui-btn,.cta-order,.preview-admin-actions button,.test-toggle,.mobile-toggle){font-family:'Unbounded','Arial Black',sans-serif!important;font-weight:800!important;letter-spacing:.015em!important;transform-origin:center;transition:transform .24s var(--ilui-ease),box-shadow .24s var(--ilui-ease),background .24s var(--ilui-ease)!important}
+:where(.btn,.sb,.links a,#iluiOrderNav,.cta-order){padding:calc(16px * var(--ilui-button-scale,1)) calc(29px * var(--ilui-button-scale,1))!important;font-size:calc(13px * var(--ilui-button-scale,1))!important;min-height:48px}
+:where(.tg,.ilui-btn,.preview-admin-actions button,.mobile-toggle){padding:calc(12px * var(--ilui-button-scale,1)) calc(18px * var(--ilui-button-scale,1))!important;font-size:calc(11px * var(--ilui-button-scale,1))!important}
+:where(.btn,.sb,.links a,#iluiOrderNav,.cta-order){color:var(--ilui-button-text)!important}
+:where(.btn,.sb,#iluiOrderNav,.cta-order):hover{transform:translateY(-2px) scale(1.015)!important}
+/* Stars stay glyphs; only the progress bar receives a filled background. */
+.st{display:inline-block!important;color:var(--ilui-accent,var(--o,#d98243))!important;background:transparent!important;background-color:transparent!important;letter-spacing:2px!important;line-height:1!important;text-shadow:0 1px 8px var(--ilui-soft)!important}
+.pi{background:rgba(9,9,9,.72)!important;color:var(--ilui-accent)!important;border:1px solid color-mix(in srgb,var(--ilui-accent) 55%,transparent)!important}
+:root[data-theme="light"] .pi{background:rgba(255,255,255,.9)!important}
+:where(.bar i,.ilui-progress i,.dots i.on,#rail a.on){background:var(--ilui-gradient)!important}
+/* Font and button scale are controlled from the visual editor. */
+:where(.btn,.sb,.tg,.links a,#iluiOrderNav,.ilui-btn,.cta-order,.preview-admin-actions button){font-size:calc(1em * var(--ilui-button-scale,1))}
+
+.ilui-order-bell{position:relative!important;display:inline-grid!important;place-items:center!important;width:46px!important;height:46px!important;min-width:46px!important;padding:0!important;border:1px solid color-mix(in srgb,var(--ilui-accent) 38%,transparent)!important;border-radius:15px!important;background:rgba(22,22,22,.88)!important;color:#f7f3ed!important;box-shadow:0 8px 24px #0002!important}
+.ilui-order-bell svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ilui-order-bell span{position:absolute;right:-5px;top:-5px;min-width:19px;height:19px;padding:0 5px;display:grid;place-items:center;border-radius:99px;background:#e04444;color:#fff;font:800 10px/1 Manrope,sans-serif;border:2px solid #151515;box-shadow:0 2px 8px #0006}
+.ilui-order-bell span[hidden]{display:none!important}
+.ilui-inbox-overlay{position:fixed;inset:0;z-index:10030;display:grid;place-items:center;padding:18px;background:rgba(0,0,0,.62);backdrop-filter:blur(12px)}
+.ilui-inbox-overlay[hidden]{display:none!important}
+.ilui-inbox{width:min(760px,100%);max-height:min(86vh,900px);display:flex;flex-direction:column;overflow:hidden;border:1px solid color-mix(in srgb,var(--ilui-accent) 32%,#ffffff20);border-radius:22px;background:rgba(18,19,21,.97);color:#f3f1ed;box-shadow:0 30px 100px #0009,0 0 40px var(--ilui-soft)}
+.ilui-inbox>header{position:static;display:flex;align-items:center;justify-content:space-between;padding:20px 22px 16px;background:transparent;border-bottom:1px solid #ffffff12;backdrop-filter:none}
+.ilui-inbox>header small{font:700 9px Manrope,sans-serif;letter-spacing:.16em;color:var(--ilui-accent)}
+.ilui-inbox>header h3{margin:5px 0 0;font:800 19px 'Unbounded',sans-serif;color:#fff}
+.ilui-inbox>header button{width:36px;height:36px;border:1px solid #ffffff1a;border-radius:11px;background:#ffffff08;color:inherit;font-size:22px}
+.ilui-inbox-content{overflow:auto;padding:16px;display:grid;gap:12px}
+.ilui-inbox-order{padding:15px;border:1px solid #ffffff13;border-radius:15px;background:linear-gradient(145deg,#ffffff08,#ffffff03);display:grid;gap:8px}
+.ilui-inbox-order-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.ilui-inbox-order b{font-size:13px;line-height:1.45}
+.ilui-inbox-order small{display:block;color:#a8a39c;font-size:11px;overflow-wrap:anywhere}
+.ilui-inbox-order p{margin:2px 0;color:#d8d4cd;font-size:12px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.ilui-inbox-status{flex:0 0 auto;padding:5px 9px;border:1px solid #ffffff18;border-radius:99px;font-size:10px;color:#e9d2aa;background:#ffffff08}
+.ilui-inbox-status.status-accepted{color:#8dd7a6}.ilui-inbox-status.status-rejected{color:#ed9696}.ilui-inbox-status.status-review{color:#e8c46f}
+.ilui-inbox-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:3px}
+.ilui-inbox-actions button{padding:9px 12px;border:1px solid color-mix(in srgb,var(--ilui-accent) 40%,transparent);border-radius:10px;background:var(--ilui-soft);color:#f4f1ec;font:700 10px Manrope,sans-serif}
+.ilui-inbox-actions button:first-child{background:linear-gradient(110deg,var(--ilui-accent-2),var(--ilui-accent));color:var(--ilui-button-text)}
+.ilui-inbox-actions button.danger{border-color:#d96c6c55;color:#f0aaaa;background:#d96c6c12}
+.ilui-inbox-actions button:disabled{opacity:.5;cursor:wait}
+.ilui-inbox-empty{padding:35px;text-align:center;color:#aaa}
+:root[data-theme="light"] .ilui-order-bell{background:#fff!important;color:#171513!important}
+:root[data-theme="light"] .ilui-inbox{background:rgba(255,255,255,.98);color:#171513}
+:root[data-theme="light"] .ilui-inbox>header h3{color:#171513}
+:root[data-theme="light"] .ilui-inbox-order{background:#faf8f4;border-color:#17151316}
+:root[data-theme="light"] .ilui-inbox-order p{color:#38332e}
+:root[data-theme="light"] .ilui-inbox-order small{color:#6a6259}
+.ilui-editor-toolbar .ilui-ed-tabs{display:flex;flex-wrap:wrap;gap:5px;padding:3px 0 8px;border-bottom:1px solid #ffffff14}
+.ilui-editor-toolbar .ilui-ed-tabs button{flex:1 1 auto;min-width:70px;padding:8px 9px!important;font-size:10px!important}
+.ilui-editor-toolbar .ilui-ed-tabs button.active{border-color:var(--ilui-accent)!important;background:var(--ilui-soft)!important;color:var(--ilui-accent)!important}
+.ilui-editor-toolbar .ed-group[hidden]{display:none!important}
+.ilui-editor-toolbar .ed-site select{grid-column:1/-1;width:100%;padding:8px;border:1px solid #ffffff20;border-radius:8px;background:#202124;color:#f3f1ed;font:11px Manrope,sans-serif}
+:root[data-theme="light"] .panel,:root[data-theme="light"] .summary-head,:root[data-theme="light"] .summary-section,:root[data-theme="light"] .ab{background:#fff!important;color:#171513!important;border-color:#17151318!important}
+:root[data-theme="light"] .field{color:#3f3932!important}
+:root[data-theme="light"] .field input,:root[data-theme="light"] .field textarea,:root[data-theme="light"] .field select{background:#f7f5f1!important;color:#171513!important;border-color:#17151324!important}
+:root[data-theme="light"] .summary-row span{color:#24201c!important}
+:root[data-theme="light"] .summary-row b,:root[data-theme="light"] .summary-head span{color:#6b6258!important}
+:root[data-theme="light"] .bank-check{background:#faf8f4!important;color:#171513!important;border-color:#17151322!important}
+:root[data-theme="light"] .bank-check p,:root[data-theme="light"] .muted{color:#625c54!important}
+:root[data-theme="light"] .ilui-admin,:root[data-theme="light"] .ilui-admin-section,:root[data-theme="light"] .ilui-card{background:#fff!important;color:#171513!important;border-color:#17151320!important}
+:root[data-theme="light"] .ilui-admin label,:root[data-theme="light"] .ilui-admin p{color:#5f574f!important}
+:root[data-theme="light"] .ilui-editor-toolbar{background:rgba(255,255,255,.98)!important;color:#171513!important;border-color:#17151322!important}
+:root[data-theme="light"] .ilui-editor-toolbar button,:root[data-theme="light"] .ilui-editor-toolbar label{background:#f4f1eb!important;color:#171513!important;border-color:#17151318!important}
+:root[data-theme="light"] .ilui-editor-toolbar .ilui-ed-tabs button.active{color:var(--ilui-accent)!important}
+:where(#works .card,#works .rc){padding:calc(16px * var(--ilui-button-scale,1))!important}
+:where(#works .card b,#works .rc b){font-size:calc(13px * var(--ilui-button-scale,1))!important}
+:where(#works .ilui-btn,#works .ilui-inline-add){font-family:var(--f,'Unbounded'),sans-serif!important;font-weight:800!important}
+
+
+/* Stage 9.1 — typography parity with the order page and light-theme contrast. */
+:root{--ilui-display-font:'Unbounded',sans-serif;--ilui-ui-font:'Manrope',sans-serif}
+:where(h1,h2,h3,.gt,.shop b,.shop .pr,.rc b){font-family:var(--ilui-display-font)!important;font-weight:800!important;letter-spacing:-.035em!important}
+:root[data-theme="light"] body{color:#171513!important}
+:root[data-theme="light"] section,:root[data-theme="light"] .about,:root[data-theme="light"] .contact{color:#171513!important}
+:root[data-theme="light"] .contact h2,:root[data-theme="light"] .contact h2 span{color:#171513!important}
+:root[data-theme="light"] .contact h2 span{color:var(--ilui-accent)!important}
+:root[data-theme="light"] .links a{color:#211d19!important;background:#fff!important;border-color:#17151320!important}
+:root[data-theme="light"] .links a:hover{color:var(--ilui-accent)!important;background:#fff!important}
+:root[data-theme="light"] .about p,:root[data-theme="light"] .contact p,:root[data-theme="light"] .head p,:root[data-theme="light"] .lead{color:#625c54!important}
+:root[data-theme="light"] .shop,:root[data-theme="light"] .card,:root[data-theme="light"] .rv{background:#fff!important;color:#171513!important;border-color:#17151318!important}
+:root[data-theme="light"] .shop b,:root[data-theme="light"] .card b,:root[data-theme="light"] .rv .nm,:root[data-theme="light"] .rv p{color:#171513!important}
+:root[data-theme="light"] .shop span,:root[data-theme="light"] .rv .dt{color:#625c54!important}
+:root[data-theme="light"] footer{color:#625c54!important}
+
+
+/* Stage 9.1.1 — dedicated preview-page theme and layout isolation. */
+.ilui-preview-page #iluiServiceGrid,.ilui-preview-page #services,.ilui-preview-page .services-section{display:none!important}
+:root[data-theme="light"] .ilui-preview-page body{background:#f4f2ee!important;color:#171513!important}
+:root[data-theme="light"] .ilui-preview-page .wrap{color:#171513!important}
+:root[data-theme="light"] .ilui-preview-page .top a{color:#29241f!important}
+:root[data-theme="light"] .ilui-preview-page .item{background:#fff!important;color:#171513!important;border-color:#17151318!important;box-shadow:0 10px 28px #1715130b!important}
+:root[data-theme="light"] .ilui-preview-page .item b,:root[data-theme="light"] .ilui-preview-page .item .item-desc{color:#171513!important}
+:root[data-theme="light"] .ilui-preview-page .item p,:root[data-theme="light"] .ilui-preview-page .item details summary{color:#625c54!important}
+:root[data-theme="light"] .ilui-preview-page .test-toggle{background:#fff!important;color:#171513!important;border-color:#b96b3655!important}
+:root[data-theme="light"] .ilui-preview-page .test-toggle strong{color:#171513!important}
+:root[data-theme="light"] .ilui-preview-page .test-toggle span{color:#9a642f!important}
+:root[data-theme="light"] .ilui-preview-page .test-studio{background:#fff!important;color:#171513!important;border-color:#17151318!important;box-shadow:0 14px 38px #1715130b!important}
+:root[data-theme="light"] .ilui-preview-page .test-studio h2,:root[data-theme="light"] .ilui-preview-page .test-studio label{color:#29241f!important}
+:root[data-theme="light"] .ilui-preview-page .test-studio .test-panel,:root[data-theme="light"] .ilui-preview-page .test-studio .mobile-check{background:#faf9f7!important;color:#171513!important;border-color:#17151318!important}
+:root[data-theme="light"] .ilui-preview-page .test-studio input:not([type=range]),:root[data-theme="light"] .ilui-preview-page .test-studio textarea{background:#fff!important;color:#171513!important;border-color:#17151330!important}
+:root[data-theme="light"] .ilui-preview-page .test-studio .mock{background:#fff!important;color:#171513!important;border-color:#17151320!important}
+:root[data-theme="light"] .ilui-preview-page .test-studio .mock-meta,:root[data-theme="light"] .ilui-preview-page .test-studio .test-note{color:#625c54!important}
+:root[data-theme="light"] .ilui-preview-page .test-studio .test-result{background:#f8f4ee!important;color:#29241f!important;border-color:#b96b3640!important}
+:root[data-theme="light"] .ilui-preview-page .admin,:root[data-theme="light"] .ilui-preview-page .editor-panel{background:#fff!important;color:#171513!important;border-color:#17151320!important}
+:root[data-theme="light"] .ilui-preview-page .admin input,:root[data-theme="light"] .ilui-preview-page .admin textarea,:root[data-theme="light"] .ilui-preview-page .admin select{background:#f7f5f1!important;color:#171513!important;border-color:#17151330!important}
+:root[data-theme="light"] .ilui-preview-page .viewer{background:#f4f2eef5!important}
+:root[data-theme="light"] .ilui-preview-page .viewer-stage{background:#fff!important;border-color:#17151320!important}
+:root[data-theme="light"] .ilui-preview-page .viewer-tools button,:root[data-theme="light"] .ilui-preview-page .viewer-thumbs{background:#fff!important;color:#171513!important;border-color:#17151325!important}
+:root[data-theme="light"] .ilui-preview-page footer{color:#625c54!important;border-color:#17151318!important}
+
+/* ILUI accessibility and contrast refinements */
+:root[data-theme='light'] .ilui-editor-toolbar{background:rgba(250,249,246,.98)!important;color:#242321!important;border-color:#b99a69!important;box-shadow:0 18px 55px #0002!important}:root[data-theme='light'] .ilui-editor-toolbar button,:root[data-theme='light'] .ilui-editor-toolbar label{background:#eeeae3!important;color:#252321!important;border-color:#cfc7b9!important}:root[data-theme='light'] .ilui-editor-toolbar .ed-group strong{color:#806039!important}:root[data-theme='light'] .ilui-editor-toolbar small{color:#665f55!important}:root[data-theme='light'] .ilui-editor-toolbar .ilui-ed-tabs{background:#f8f6f1!important}:root[data-theme='light'] .ilui-editor-toolbar .ilui-ed-tabs button.active{background:#b78345!important;color:#fff!important}:root[data-theme='light'] .theme-popover,:root[data-theme='light'] .theme-menu,:root[data-theme='light'] [class*='theme-pop']{background:#fff!important;color:#242321!important;border-color:#d8d0c4!important}:root[data-theme='light'] .hero h1,:root[data-theme='light'] .hero .lead{color:#272522!important;-webkit-text-stroke:0!important;text-shadow:0 2px 18px #fff9!important}:root[data-theme='dark'] .contact .ic,:root[data-theme='dark'] .contact a.ic,:root[data-theme='dark'] footer .ic{color:#f5f2ed!important}
+
+:root[data-theme='light'] .ilui-theme-switch select{color:#171513!important}:root[data-theme='light'] .ilui-theme-switch select option{background:#fff!important;color:#171513!important}:root[data-theme='light'] .ilui-theme-switch{background:rgba(255,255,255,.96)!important;color:#171513!important;border-color:#b99a69!important;box-shadow:0 8px 28px #0002!important}:root[data-theme='dark'] #links a,:root[data-theme='dark'] #links a svg,:root[data-theme='dark'] .contact .links a{color:#f5f2ed!important;fill:currentColor!important}
+
+/* Stage 10.2 — reliable footer contact contrast across every theme */
+:root:not([data-theme="light"]) #links a,
+:root:not([data-theme="light"]) #links a:visited,
+:root:not([data-theme="light"]) .contact .links a { color:#f5f2ed!important; -webkit-text-fill-color:#f5f2ed!important; }
+:root:not([data-theme="light"]) #links a svg { color:inherit!important; fill:currentColor!important; }
+:root[data-theme="light"] #links a,
+:root[data-theme="light"] #links a:visited { color:#211d19!important; -webkit-text-fill-color:#211d19!important; }
+:root[data-theme="light"] #links a svg { color:inherit!important; fill:currentColor!important; }
+/* While moving a selected object, disable hover motion and transitions to prevent jumps. */
+.ilui-editing .ilui-editor-dragging,
+.ilui-editing .ilui-editor-dragging:hover { transition:none!important; }
+
+
+/* Stage 10.3 — stable header navigation, fast editor dragging and light-theme controls. */
+header nav{display:flex!important;align-items:center!important;justify-content:flex-end;gap:clamp(10px,1.35vw,22px)!important;flex-wrap:wrap!important;min-width:0}
+header nav>a,#iluiOrdersNav,#iluiOrderNav{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;white-space:nowrap!important;line-height:1.15!important;box-sizing:border-box!important;text-decoration:none!important}
+#iluiOrdersNav[hidden]{display:none!important}
+#iluiOrdersNav{padding:10px 0!important;min-height:42px;color:var(--w,#f3f1ed)!important;font:700 12px/1.2 'Manrope',sans-serif!important;letter-spacing:.01em!important;border:0!important;background:transparent!important;box-shadow:none!important;transform:none!important;transition:color .15s ease!important}
+#iluiOrdersNav:hover{color:var(--ilui-accent,#d98243)!important;transform:none!important}
+#iluiOrderNav{min-height:46px!important;height:auto!important;padding:13px 22px!important;border-radius:999px!important;line-height:1!important;white-space:nowrap!important;transform:translateY(0) scale(1)!important;transform-origin:center!important;transition:transform .22s var(--ilui-ease),filter .22s ease,background .22s ease,border-color .22s ease,box-shadow .22s ease!important;box-shadow:0 5px 16px var(--ilui-glow,transparent)!important}
+#iluiOrderNav:hover,#iluiOrderNav:focus-visible{transform:translateY(-2px) scale(1.025)!important;filter:brightness(1.06);box-shadow:0 10px 25px var(--ilui-glow,transparent)!important}
+#iluiOrderNav:active{transform:translateY(0) scale(.985)!important}
+body.ilui-editing .ilui-editor-selected,body.ilui-editing .ilui-editor-selected:hover,body.ilui-editing .ilui-editor-dragging,body.ilui-editing .ilui-editor-dragging:hover{transition:none!important;animation:none!important;will-change:transform;}
+body.ilui-editing .ilui-editor-dragging{user-select:none!important;touch-action:none!important}
+#iluiEdDrag{touch-action:none!important;cursor:grab!important}#iluiEdDrag:active{cursor:grabbing!important}
+:root[data-theme="light"] body,:root[data-theme="light"] body button,:root[data-theme="light"] body input,:root[data-theme="light"] body select,:root[data-theme="light"] body textarea,:root[data-theme="light"] body summary{color:#211f1b}
+:root[data-theme="light"] header nav a:not(.btn):not(.cta-order),:root[data-theme="light"] header nav button{color:#29251f!important;-webkit-text-fill-color:#29251f!important}
+:root[data-theme="light"] header nav a:hover,:root[data-theme="light"] header nav button:hover{color:var(--ilui-accent,#9b642f)!important;-webkit-text-fill-color:var(--ilui-accent,#9b642f)!important}
+:root[data-theme="light"] button svg,:root[data-theme="light"] a svg,:root[data-theme="light"] [role="button"] svg{color:currentColor!important;stroke:currentColor!important}
+:root[data-theme="light"] button:not(.btn):not(.cta-order),:root[data-theme="light"] [role="button"]{color:#25221e}
+:root[data-theme="light"] .ilui-theme-switch,:root[data-theme="light"] .ilui-theme-switch *,:root[data-theme="light"] #set,:root[data-theme="light"] #set *{color:#211f1b!important;-webkit-text-fill-color:currentColor!important}
+:root[data-theme="light"] .ilui-theme-switch svg,:root[data-theme="light"] #set svg,:root[data-theme="light"] .settings svg{stroke:currentColor!important;fill:none!important;opacity:1!important}
+:root[data-theme="light"] .ilui-theme-switch select,:root[data-theme="light"] #set select{background:#fff!important;color:#211f1b!important;border-color:#bdb5a8!important}
+:root[data-theme="light"] .ilui-theme-switch select option,:root[data-theme="light"] #set select option{background:#fff!important;color:#211f1b!important}
+:root[data-theme="light"] .ilui-order-bell{background:#fff!important;color:#28231d!important;border-color:#b9a98f!important}
+:root[data-theme="light"] .ilui-order-bell svg{stroke:#28231d!important}
+:root[data-theme="light"] .ilui-order-bell span{color:#fff!important;-webkit-text-fill-color:#fff!important}
+:root[data-theme="light"] .ilui-editor-toolbar,:root[data-theme="light"] .ilui-editor-toolbar *{color:#252321}
+:root[data-theme="light"] .ilui-editor-toolbar button{color:#252321!important;-webkit-text-fill-color:#252321!important}
+:root[data-theme="light"] .ilui-editor-toolbar button svg{stroke:currentColor!important}
+:root[data-theme="light"] #gear{color:#211f1b!important;-webkit-text-fill-color:#211f1b!important;background:#fff!important;border:1px solid #b9a98f!important;box-shadow:0 5px 18px #0002!important;opacity:1!important}
+:root[data-theme="light"] #gear::before,:root[data-theme="light"] #gear::after{color:#211f1b!important}
+:root[data-theme="light"] #set{background:#fff!important;color:#211f1b!important;border-color:#c9c1b5!important;box-shadow:0 12px 35px #0002!important}
+:root[data-theme="light"] #set label,:root[data-theme="light"] #set label span{color:#29251f!important}
+:root[data-theme="light"] #set select,:root[data-theme="light"] #set button,:root[data-theme="light"] #set input{background:#f7f5f1!important;color:#211f1b!important;border-color:#c9c1b5!important;accent-color:#9b642f}
+
+/* Unified, stable navigation controls and order actions. */
+header nav{align-items:center;flex-wrap:nowrap;gap:clamp(12px,2vw,28px)}
+header nav a{display:inline-flex;align-items:center;justify-content:center;min-height:38px;white-space:nowrap;line-height:1.2;transform:none!important;transition:color .18s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease!important}
+header nav a.ilui-nav-orders{padding:9px 15px;border:1px solid color-mix(in srgb,var(--ilui-accent) 42%,transparent);border-radius:999px;color:var(--ilui-fg,var(--w,#f3f1ed));background:color-mix(in srgb,var(--ilui-accent) 7%,transparent)}
+header nav a.ilui-nav-orders:hover{border-color:var(--ilui-accent);color:var(--ilui-accent)}
+header nav a.ilui-nav-order-cta{min-height:40px;padding:10px 19px;transform:translateY(0) scale(1)!important;transform-origin:center!important;transition:transform .22s var(--ilui-ease),filter .22s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease!important}
+header nav a.ilui-nav-order-cta:hover{transform:translateY(-2px) scale(1.025)!important;filter:brightness(1.06)}
+header nav a.ilui-nav-order-cta:active{transform:translateY(0) scale(.985)!important}
+:where(button,.btn,.tg,.sb,.ilui-btn,.ilui-admin-mode-toggle){box-sizing:border-box;max-width:100%;font-synthesis:none}
+
+/* Stage 10.5 — accessible admin controls and stable CTA interaction. */
+:root[data-theme=light] #iluiAdminModeToggle,:root[data-theme=light] #iluiOpenEditor{background:#fff!important;background-image:none!important;color:#211d19!important;border:1px solid #b96b3655!important;box-shadow:0 3px 12px #17151312!important;text-shadow:none!important}
+:root[data-theme=light] #iluiAdminModeToggle.is-admin-active{background:#f5e8dc!important;color:#713d1e!important;border-color:#b96b36!important}
+:root[data-theme=light] #iluiAdminModeToggle:hover,:root[data-theme=light] #iluiOpenEditor:hover{background:#f8f2eb!important;color:#713d1e!important}
+#iluiOrderNav{will-change:transform}
+
+/* ILUI repair 10.7: unified theme-aware logo, order CTA and readable light surfaces. */
+.logo-mask{display:block!important;width:110px;height:38px;background:var(--ilui-logo-color,var(--ilui-accent))!important;-webkit-mask-image:url('/assets/ilui-logo.webp');mask-image:url('/assets/ilui-logo.webp');-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain;filter:none!important}
+.ilui-logo-color-control{position:fixed;right:16px;bottom:64px;z-index:9998;width:34px;height:34px;padding:3px;border:1px solid color-mix(in srgb,var(--ilui-accent) 50%,transparent);border-radius:10px;background:var(--ilui-page-bg,#111);cursor:pointer}
+header nav a.ilui-nav-orders,.ilui-nav-orders{background:linear-gradient(115deg,var(--ilui-accent-2),var(--ilui-accent),color-mix(in srgb,var(--ilui-accent) 52%,#fff))!important;color:#17120d!important;-webkit-text-fill-color:#17120d!important;border:1px solid color-mix(in srgb,var(--ilui-accent) 72%,#fff)!important;border-radius:12px!important;padding:10px 17px!important;font:900 12px/1 'Unbounded',Manrope,sans-serif!important;letter-spacing:.02em;text-transform:uppercase;box-shadow:0 8px 24px var(--ilui-glow)!important}
+:root[data-theme=light] .ilui-inbox,:root[data-theme=light] .ilui-inbox *{color:#211f1b}
+:root[data-theme=light] .ilui-inbox>header h3{color:#211f1b!important}
+:root[data-theme=light] .ilui-inbox-order p{color:#38332e!important}
+:root[data-theme=light] .ilui-inbox-actions button{color:#211f1b!important}
+
+/* ILUI: logo keeps its original visual size and follows the selected theme. */
+.logo-mask{display:block!important;width:110px!important;height:38px!important;min-width:110px;flex:0 0 110px;background-color:var(--ilui-logo-color,var(--ilui-accent,#e8b46e))!important;-webkit-mask-image:url('/assets/ilui-logo.webp');mask-image:url('/assets/ilui-logo.webp');-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:left center;mask-position:left center;-webkit-mask-size:contain;mask-size:contain;filter:none!important;transform:perspective(500px) rotateX(var(--logo-rx,0deg)) rotateY(var(--logo-ry,0deg));transform-origin:left center;transition:transform .22s ease,filter .22s ease,background-color .25s ease;}
+header.s .logo-mask{width:110px!important;height:38px!important;min-width:110px;}
+.logo-mask:hover{transform:perspective(500px) translateY(-2px) scale(1.06) rotateX(var(--logo-rx,0deg)) rotateY(var(--logo-ry,0deg));filter:drop-shadow(0 5px 12px color-mix(in srgb,var(--ilui-logo-color,#e8b46e) 42%,transparent))!important;}
+@media(prefers-reduced-motion:reduce){.logo-mask{transition:none!important}}
+/* Fill the wordmark box so the full original logo does not look undersized. */
+.logo-mask{-webkit-mask-size:100% 100%!important;mask-size:100% 100%!important;}
+
+/* ILUI 10.8.1 — preserve the source logo proportions on every page. */
+.logo-mask{
+  display:block!important;
+  width:110px!important;
+  height:57.34px!important;
+  min-width:110px!important;
+  min-height:57.34px!important;
+  flex:0 0 110px!important;
+  aspect-ratio:1862 / 970;
+  background-color:var(--ilui-logo-color,var(--ilui-accent,#e8b46e))!important;
+  -webkit-mask-image:url('/assets/ilui-logo.webp');
+  mask-image:url('/assets/ilui-logo.webp');
+  -webkit-mask-repeat:no-repeat;
+  mask-repeat:no-repeat;
+  -webkit-mask-position:center;
+  mask-position:center;
+  -webkit-mask-size:contain!important;
+  mask-size:contain!important;
+  filter:none!important;
+  transform:perspective(650px) rotateX(var(--logo-rx,0deg)) rotateY(var(--logo-ry,0deg));
+  transform-origin:center;
+  transition:transform .18s cubic-bezier(.2,.75,.25,1),filter .2s ease,background-color .25s ease;
+  will-change:transform,filter;
+  backface-visibility:hidden;
+}
+header.s .logo-mask{width:110px!important;height:57.34px!important;min-width:110px!important;}
+.logo-mask:hover,.logo-mask:focus-visible{
+  transform:perspective(650px) translateY(-3px) scale(1.045) rotateX(var(--logo-rx,0deg)) rotateY(var(--logo-ry,0deg));
+  filter:drop-shadow(0 6px 13px color-mix(in srgb,var(--ilui-logo-color,#e8b46e) 45%,transparent))!important;
+}
+.logo-mask:active{transform:perspective(650px) scale(.98) rotateX(0deg) rotateY(0deg);}
+@media(prefers-reduced-motion:reduce){.logo-mask{transition:none!important;transform:none!important}.logo-mask:hover{filter:none!important}}
+
+/* ILUI 10.9 — one consistent, proportion-safe animated logo on every page */
+.logo-mask{
+  display:block!important;box-sizing:content-box!important;
+  width:110px!important;height:57.34px!important;min-width:110px!important;max-width:none!important;
+  aspect-ratio:1862/970;flex:0 0 110px!important;
+  background-color:var(--ilui-logo-color,var(--ilui-accent,#e8b46e))!important;
+  -webkit-mask-image:url('/assets/ilui-logo.webp')!important;mask-image:url('/assets/ilui-logo.webp')!important;
+  -webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important;
+  -webkit-mask-position:center!important;mask-position:center!important;
+  -webkit-mask-size:contain!important;mask-size:contain!important;
+  filter:none!important;transform:perspective(700px) rotateX(var(--logo-rx,0deg)) rotateY(var(--logo-ry,0deg)) translateZ(0);
+  transform-origin:center;transition:transform .22s cubic-bezier(.2,.75,.25,1),filter .22s ease;
+  will-change:transform;backface-visibility:hidden;cursor:pointer;
+}
+.logo-mask:hover,.logo-mask:focus-visible{
+  transform:perspective(700px) translateY(-3px) scale(1.055) rotateX(var(--logo-rx,0deg)) rotateY(var(--logo-ry,0deg)) translateZ(0);
+  filter:drop-shadow(0 7px 14px color-mix(in srgb,var(--ilui-logo-color,#e8b46e) 48%,transparent))!important;
+}
+.logo-mask:active{transform:perspective(700px) scale(.97) rotateX(0deg) rotateY(0deg) translateZ(0);}
+@media(prefers-reduced-motion:reduce){.logo-mask{transition:none!important;transform:none!important;will-change:auto}.logo-mask:hover{filter:none!important}}
+
+
+/* ILUI 10.9.1 — focused visual refinements: order CTA, editable logo proportions, tidy animation panel. */
+#iluiOrderNav,.cta-order,.ilui-nav-order-cta{
+  padding:17px 34px!important;
+  min-height:54px!important;
+  min-width:148px!important;
+  font-size:14px!important;
+  line-height:1.1!important;
+  border-radius:14px!important;
+  letter-spacing:.035em!important;
+}
+/* The editor can now override both dimensions independently, including deliberate stretching. */
+.logo-mask{
+  width:var(--ilui-logo-width,110px)!important;
+  height:var(--ilui-logo-height,57.34px)!important;
+  min-width:0!important;
+  min-height:0!important;
+  max-width:none!important;
+  max-height:none!important;
+  flex:0 0 auto!important;
+  aspect-ratio:auto!important;
+  -webkit-mask-size:100% 100%!important;
+  mask-size:100% 100%!important;
+  transform:perspective(620px) rotateX(var(--logo-rx,0deg)) rotateY(var(--logo-ry,0deg));
+  transform-origin:center;
+  transition:transform .2s cubic-bezier(.2,.75,.25,1),filter .22s ease,background-color .25s ease,width .18s ease,height .18s ease;
+}
+.logo-mask:hover{
+  transform:perspective(620px) translateY(-2px) scale(1.045) rotateX(var(--logo-rx,0deg)) rotateY(var(--logo-ry,0deg));
+  filter:drop-shadow(0 5px 13px color-mix(in srgb,var(--ilui-logo-color,#e8b46e) 48%,transparent))!important;
+}
+.ilui-admin-section:has(#iluiAnimSelector){
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 16px;
+  padding:18px;border:1px solid color-mix(in srgb,var(--ilui-accent) 22%,transparent);
+  border-radius:16px;background:color-mix(in srgb,var(--ilui-page-bg,#111) 92%,white 8%);
+}
+.ilui-admin-section:has(#iluiAnimSelector)>label{display:grid;gap:7px;min-width:0;color:var(--ilui-page-fg,#eee);font-size:12px}
+.ilui-admin-section:has(#iluiAnimSelector) input,.ilui-admin-section:has(#iluiAnimSelector) select,.ilui-admin-section:has(#iluiAnimSelector) textarea{
+  width:100%;min-width:0;box-sizing:border-box;border:1px solid #ffffff20;border-radius:10px;
+  padding:10px 12px;background:#111416;color:inherit;font:12px Manrope,system-ui,sans-serif;
+}
+.ilui-admin-section:has(#iluiAnimSelector) .ilui-actions{grid-column:1/-1;margin:4px 0 0}
+#iluiAnimList{display:grid;gap:8px;margin-top:14px}
+#iluiAnimList .ilui-admin-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:12px}
+@media(max-width:680px){.ilui-admin-section:has(#iluiAnimSelector){grid-template-columns:1fr}#iluiOrderNav,.cta-order,.ilui-nav-order-cta{padding:13px 19px!important;min-width:0!important;min-height:46px!important;font-size:12px!important}}
+
+
+/* Review composer: compact Telegram-like formatting controls. */
+.ilui-review-tools,.ilui-review-actions{display:flex;align-items:center;gap:8px;margin:9px 0;flex-wrap:wrap}
+.ilui-review-tools>button,.ilui-review-pop button,.ilui-review-actions>button:not(.sb){border:1px solid #ffffff20;border-radius:9px;background:#ffffff08;color:inherit;padding:7px 10px;font:600 12px Manrope,sans-serif;cursor:pointer}
+.ilui-review-editing{margin-left:auto;color:var(--mut,#999);font-size:10px}
+.ilui-review-pop{display:flex;gap:5px;flex-wrap:wrap;padding:8px;margin:6px 0;border:1px solid #ffffff18;border-radius:11px;background:#ffffff06}
+.ilui-review-pop[hidden]{display:none!important}
+.ilui-review-pop button{font-size:14px;padding:5px 8px}
+.ilui-review-editor{min-height:94px;max-height:260px;overflow:auto;padding:12px;border:1px solid #ffffff24;border-radius:12px;background:#ffffff06;color:inherit;outline:none;line-height:1.55;white-space:pre-wrap}
+.ilui-review-editor:empty:before{content:attr(data-placeholder);color:#999;pointer-events:none}
+.ilui-review-editor blockquote,.ilui-review-body blockquote{margin:8px 0;padding:7px 11px;border-left:3px solid var(--ilui-accent);background:#ffffff08;color:inherit}
+.ilui-review-content{min-width:0;flex:1}.ilui-review-body{margin-top:8px;overflow-wrap:anywhere;line-height:1.55}
+.ilui-review-edited{margin-top:6px;color:var(--ilui-page-muted,#999);font-size:10px;opacity:.78}
+.ilui-review-edit{font-size:15px!important;line-height:1!important;padding:4px 7px!important;color:var(--ilui-accent)!important;border:1px solid color-mix(in srgb,var(--ilui-accent) 30%,transparent)!important;border-radius:8px!important;background:transparent!important}
+:root[data-theme=light] .ilui-review-editor{background:#faf8f4;color:#171513;border-color:#17151325}
+:root[data-theme=light] .ilui-review-tools>button,:root[data-theme=light] .ilui-review-pop button{background:#f7f4ef;color:#171513;border-color:#17151320}
+@media(max-width:560px){.ilui-review-editing{width:100%;margin-left:0}.ilui-review-editor{min-height:84px}}
+
+.rv .ilui-review-body{grid-column:auto}.rv .ilui-review-content{grid-column:2}.rv .ac{grid-column:3;grid-row:1 / span 2;align-self:start}
