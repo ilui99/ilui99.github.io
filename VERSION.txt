@@ -1,0 +1,3 @@
+ILUI 10.9.2 FINAL
+Build date: 2026-12-21
+Static release package; Cloudflare Pages output root is the archive root.
