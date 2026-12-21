@@ -30,8 +30,8 @@
     hand.hidden=!heroHandVisible;
     let toggle=$('#iluiHeroHandToggle');
     if(currentRole!=='admin'||!adminMode){toggle?.remove();return;}
-    if(!toggle){toggle=document.createElement('button');toggle.type='button';toggle.id='iluiHeroHandToggle';toggle.className='ilui-hero-hand-toggle';toggle.setAttribute('aria-label','Показать или скрыть руку персонажа');stage.append(toggle);toggle.addEventListener('click',async()=>{heroHandVisible=!heroHandVisible;hand.hidden=!heroHandVisible;toggle.setAttribute('aria-pressed',String(heroHandVisible));toggle.textContent=heroHandVisible?'Рука: включена':'Рука: скрыта';if(sb){const {error}=await sb.from('settings').upsert({key:'ilui_hero_hand_visible_v1',value:{visible:heroHandVisible}});if(error)console.warn('Не удалось сохранить видимость руки:',error.message);}});}
-    toggle.hidden=false;toggle.setAttribute('aria-pressed',String(heroHandVisible));toggle.textContent=heroHandVisible?'Рука: включена':'Рука: скрыта';
+    if(!toggle){toggle=document.createElement('button');toggle.type='button';toggle.id='iluiHeroHandToggle';toggle.className='ilui-hero-hand-toggle';toggle.setAttribute('aria-label','Показать или скрыть руку персонажа');stage.append(toggle);toggle.addEventListener('click',async()=>{heroHandVisible=!heroHandVisible;hand.hidden=!heroHandVisible;toggle.setAttribute('aria-pressed',String(heroHandVisible));toggle.innerHTML=`<span>HAND</span><b class="hand-state ${heroHandVisible?'is-on':'is-off'}">${heroHandVisible?'ON':'OFF'}</b>`;if(sb){const {error}=await sb.from('settings').upsert({key:'ilui_hero_hand_visible_v1',value:{visible:heroHandVisible}});if(error)console.warn('Не удалось сохранить видимость руки:',error.message);}});}
+    toggle.hidden=!(currentRole==='admin'&&adminMode);toggle.setAttribute('aria-pressed',String(heroHandVisible));toggle.innerHTML=`<span>HAND</span><b class="hand-state ${heroHandVisible?'is-on':'is-off'}">${heroHandVisible?'ON':'OFF'}</b>`;
   }
   async function loadHeroHandSetting(){if(!sb)return;const {data,error}=await sb.from('settings').select('value').eq('key','ilui_hero_hand_visible_v1').maybeSingle();if(error)return;heroHandVisible=data?.value?.visible!==false;const hand=$('#hand');if(hand)hand.hidden=!heroHandVisible;syncHeroHandToggle();}
   function syncAdminModeButton(){
@@ -210,7 +210,8 @@
   @media(hover:hover) and (pointer:fine){body.ilui-blade-cursor-on,body.ilui-blade-cursor-on a,body.ilui-blade-cursor-on button{cursor:none!important}body.ilui-blade-cursor-on input,body.ilui-blade-cursor-on textarea,body.ilui-blade-cursor-on [contenteditable=true]{cursor:text!important}}
   @media(max-width:860px){.ilui-admin-mode-toggle{font-size:9px!important;padding:6px 9px!important}.ilui-hero-hand-toggle{top:8px;right:8px}}
 `;
-  const style=document.createElement('style');style.textContent=css;document.head.append(style);
+  const style=document.createElement('style');style.id='ilui-enhancements-style';style.textContent=css;document.head.append(style);
+  window.__ILUI_ENHANCEMENTS_READY__=true;window.dispatchEvent(new Event('ilui:enhancements-ready'));if(window.__iluiRevealPage)window.__iluiRevealPage();if(window.__iluiPageBootDone)window.__iluiPageBootDone();
 
   function addSection(){
     if($('#iluiServiceGrid')) return;
@@ -243,7 +244,7 @@
     if(rates&&['RUB','USD','EUR','BYN'].every(c=>Number.isFinite(Number(rates[c]))&&Number(rates[c])>0)){window.ILUI_FX_RATES=rates;fxRateDate=date;fxSource=source;window.ILUI_RENDER_STATIC_SHOP?.();}
   }
   window.addEventListener('ilui:currency-change',()=>{loadServices();window.ILUI_RENDER_STATIC_SHOP?.();});
-  window.addEventListener('ilui:site-rendered',refreshInlineAddCards);
+  window.addEventListener('ilui:site-rendered',()=>{refreshInlineAddCards();window.dispatchEvent(new CustomEvent('ilui:admin-mode-change',{detail:{isEditorial:canUseEditorialMode(),enabled:adminMode}}));});
   function serviceImageCss(id){
     const z=serviceLayout[String(id)]||{};
     const width=Math.max(20,Math.min(100,Number(z.width)||100));
@@ -268,9 +269,8 @@
   function quickModalClose(){ $('#iluiQuickModal')?.remove(); }
   async function quickUpload(file){return upload(file);}
   function openQuickAdd(kind){
-    if(currentRole!=='admin'||!adminMode)return;
+    const isService=kind==='service';if(!adminMode||(isService?currentRole!=='admin':!canUseEditorialMode()))return;
     quickModalClose();
-    const isService=kind==='service';
     const title=isService?'Добавить услугу':'Добавить работу в портфолио';
     const fields=isService?`<label>Название услуги *<input id="iqTitle" maxlength="160" required></label><label>Краткое описание<textarea id="iqDesc" maxlength="5000"></textarea></label><label>Полное описание<textarea id="iqFull" maxlength="10000"></textarea></label><div class="ilui-admin-grid"><label>Цена<input id="iqPrice" placeholder="По запросу или сумма"></label><label>Валюта<select id="iqCurrency"><option value="RUB">RUB — ₽</option><option value="USD">USD — $</option><option value="EUR">EUR — €</option><option value="BYN">BYN — бел. рубль</option></select></label></div><label>Изображение<input id="iqFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label>`:`<label>Название работы *<input id="iqTitle" maxlength="160" required></label><label>Формат<select id="iqKind"><option value="long">Длинный ролик 16:9</option><option value="reel">Reels 9:16</option></select></label><label>Описание<textarea id="iqDesc" maxlength="5000"></textarea></label><label>Ссылка на видео<input id="iqUrl" type="url" placeholder="https://youtu.be/..."></label><label>Обложка (необязательно)<input id="iqFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><small class="ilui-cms-note">Для длинного ролика — 1280 × 720 px (16:9). Для Reels — 1080 × 1920 px (9:16). PNG, JPG или WEBP.</small></label>`;
     document.body.insertAdjacentHTML('beforeend',`<div class="ilui-quick-modal" id="iluiQuickModal"><form class="ilui-quick-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3 style="margin:0">${title}</h3><button type="button" class="ilui-btn" data-iq-close>×</button></div>${fields}<div class="ilui-quick-error" id="iqError"></div><div class="ilui-quick-actions"><button type="submit" class="ilui-btn" id="iqSave">Добавить</button><button type="button" class="ilui-btn" data-iq-close>Отмена</button></div></form></div>`);
@@ -285,9 +285,9 @@
   }
   function refreshInlineAddCards(){
     $$('#works .ilui-inline-add').forEach(x=>x.remove());
-    if(currentRole!=='admin'||!adminMode)return;
-    ['#reels','#longs'].forEach(sel=>{const host=$(sel);if(host)host.insertAdjacentHTML('beforeend',`<button type="button" class="ilui-inline-add" data-ilui-quick="work" aria-label="Добавить работу"><span class="plus">＋</span></button>`)});
-    $$('#works [data-ilui-quick="work"]').forEach(b=>b.onclick=()=>openQuickAdd('work'));
+    if(!canUseEditorialMode()||!adminMode)return;
+    const host=$('#worksGrid');if(host&&!host.querySelector('[data-ilui-quick="work"]'))host.insertAdjacentHTML('beforeend',`<button type="button" class="ilui-inline-add work-add" data-ilui-quick="work" aria-label="Добавить работу"><span class="plus">＋</span></button>`);
+    $$('#works [data-ilui-quick="work"]').forEach(b=>{b.onclick=()=>openQuickAdd('work');if(!b.dataset.motionBound){b.dataset.motionBound='1';b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--mx',`${(e.clientX-r.left)/r.width*100}%`);b.style.setProperty('--my',`${(e.clientY-r.top)/r.height*100}%`);},{passive:true});}});
   }
 
   async function adminDashboard(){
@@ -561,7 +561,7 @@
   async function applyWorkImageLayouts(){
     if(!sb||!$('#works'))return;const [{data:works},{data:setting}]=await Promise.all([sb.from('works').select('id,kind,status').eq('status','published').order('sort').order('id'),sb.from('settings').select('value').eq('key','work_layout').maybeSingle()]);const layout=setting?.value||{};if(!works)return;
     const apply=(el,id)=>{const z=layout[String(id)]||{};el.style.backgroundSize=z.fit==='contain'?'contain':z.fit==='fill'?'100% 100%':z.fit==='none'?'auto':z.fit==='scale-down'?'contain':'cover';el.style.backgroundPosition=z.position||'center';el.style.borderRadius=(Number(z.radius??14))+'px';el.style.boxShadow=z.shadow?'0 8px 24px #0008':'none';el.style.outline=z.border?`1px solid ${z.borderColor||'#c6a16b'}`:'none';el.style.border='0';el.style.filter='none';};
-    $$('#works .card,#works .rc').forEach(el=>{const idx=Number(el.dataset.i),w=works[idx];if(w)apply(el.querySelector('.th')||el,w.id);});
+    $$('#works .portfolio-work-card,#works .rc').forEach(el=>{const idx=Number(el.dataset.i),w=works[idx],target=el.querySelector('.portfolio-work-thumb')||el.querySelector('.th');if(w&&target)apply(target,w.id);});
   }
   let workLayoutObserver=null;
   function watchWorkCards(){if(!$('#works')||workLayoutObserver)return;workLayoutObserver=new MutationObserver(()=>{clearTimeout(watchWorkCards.timer);watchWorkCards.timer=setTimeout(applyWorkImageLayouts,120);});workLayoutObserver.observe($('#works'),{childList:true,subtree:true});applyWorkImageLayouts();}
@@ -586,7 +586,7 @@
     if(!window.matchMedia?.('(hover:hover) and (pointer:fine)').matches||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     if($('#iluiBladeCursor'))return;
     const cursor=document.createElement('div');cursor.id='iluiBladeCursor';cursor.className='ilui-blade-cursor';cursor.setAttribute('aria-hidden','true');
-    cursor.innerHTML='<svg viewBox="0 0 32 38" fill="none"><path d="M4 31 21.8 4.7l5.4 3.8L9.7 34.4 4 31Z" fill="#d8dce2" stroke="#68707a" stroke-width="1.2"/><path d="m21.8 4.7 5.4 3.8 1.9-2.7-5.4-3.8-1.9 2.7Z" fill="#f6f7f8" stroke="#68707a" stroke-width="1"/><path d="m4 31 5.7 3.4-4.8 1.1L4 31Z" fill="#30353b"/><path d="m9.7 34.4 17.5-25.9" stroke="#fff" stroke-opacity=".8" stroke-width=".8"/></svg>';
+    cursor.innerHTML='<svg viewBox="0 0 42 46" fill="none"><path class="cursor-arrow" d="M3 2.5 5.8 34l8-7.3 5.5 13 5.8-2.5-5.8-13.1 11-.7L3 2.5Z" fill="url(#iluiCursorArrow)" stroke="#f8f5ee" stroke-width="1.25" stroke-linejoin="round"/><path d="M23 30.2 34.4 14l4.1 2.9-11.4 16.2-4.1-2.9Z" fill="url(#iluiCursorBlade)" stroke="#737984" stroke-width="1"/><path d="m34.4 14 3.8-2.1 2.4 2-2.1 3-4.1-2.9Z" fill="#f5f7f9" stroke="#737984" stroke-width=".8"/><path d="m25.4 33.1 2.8 2.6-3.6.1.8-2.7Z" fill="#9da3ad"/><defs><linearGradient id="iluiCursorArrow" x1="3" y1="3" x2="24" y2="39"><stop stop-color="var(--ilui-accent-2,#f0c8d5)"/><stop offset="1" stop-color="var(--ilui-accent,#d9668d)"/></linearGradient><linearGradient id="iluiCursorBlade" x1="23" y1="14" x2="39" y2="34"><stop stop-color="#fff"/><stop offset="1" stop-color="#929aa5"/></linearGradient></defs></svg>';
     document.body.append(cursor);document.body.classList.add('ilui-blade-cursor-on');let x=-100,y=-100,raf=0;
     const move=e=>{x=e.clientX;y=e.clientY;if(!raf)raf=requestAnimationFrame(()=>{cursor.style.transform=`translate3d(${x+7}px,${y+4}px,0) rotate(-8deg)`;cursor.classList.add('is-visible');raf=0;});};
     document.addEventListener('pointermove',move,{passive:true});document.addEventListener('pointerdown',()=>cursor.classList.add('is-pressed'),true);document.addEventListener('pointerup',()=>cursor.classList.remove('is-pressed'),true);document.addEventListener('pointerover',e=>{cursor.style.opacity=e.target.closest('input,textarea,[contenteditable=true],select')?'0':'1';},true);document.addEventListener('pointerleave',()=>cursor.classList.remove('is-visible'));
