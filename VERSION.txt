@@ -1,1 +1,1 @@
-ILUI STUDIO 10.9.4 — branding, multilingual UI, visual styles, favicon editor and signup OTP UI
+ILUI STUDIO 10.9.5 — Signup without email confirmation

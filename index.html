@@ -254,27 +254,51 @@ function showAuthError(message,flowId=authFlowId){
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(au.classList.contains('o'))closeAuthOverlay();closeReviewProfile();}});
 function authBox(h){authFlowId++;$('#abx').className='ab ilui-auth-dialog';$('#abx').innerHTML='<button type="button" class="ilui-auth-close" aria-label="Закрыть окно">×</button>'+h;au.classList.add('o');au.setAttribute('aria-hidden','false');document.body.classList.add('ilui-modal-open');$('#abx .ilui-auth-close').onclick=closeAuthOverlay;}
-function signupOtpForm(email){
- authBox(`<h3>Подтвердите почту</h3><p class="ilui-auth-muted">Мы отправили одноразовый код на <b>${esc(email)}</b>. Введите код из письма, чтобы завершить регистрацию.</p><input class="fld" id="signupOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Код из письма"><div class="er" id="fr" role="status" aria-live="polite"></div><button class="sb" id="verifySignup">Подтвердить почту</button><button type="button" id="resendSignup" class="ilui-auth-secondary">Отправить код повторно</button>`);
- const flow=authFlowId;
- $('#verifySignup').onclick=async()=>{const token=$('#signupOtp').value.trim().replace(/\s/g,'');const msg=$('#fr');const btn=$('#verifySignup');if(!/^\d{6,8}$/.test(token)){msg.textContent='Введите код из письма (6–8 цифр).';return;}btn.disabled=true;msg.textContent='Проверяем код…';try{const {data,error}=await sb.auth.verifyOtp({email,token,type:'signup'});if(error)throw error;if(!data?.session&&!data?.user)throw new Error('Код принят, но Supabase не вернул подтверждённую учётную запись. Обновите страницу и попробуйте войти.');closeAuthOverlay();if(data.user)await setU(data.user);}catch(e){if(flow===authFlowId)msg.textContent=e.message||'Не удалось подтвердить адрес.';}finally{if(flow===authFlowId)btn.disabled=false;}};
- $('#resendSignup').onclick=async()=>{const btn=$('#resendSignup'),msg=$('#fr');btn.disabled=true;try{const {error}=await sb.auth.resend({type:'signup',email});if(error)throw error;msg.textContent='Новый код отправлен. Проверьте входящие и папку «Спам».';}catch(e){msg.textContent=e.message||'Не удалось отправить код.';}finally{btn.disabled=false;}};
+// Best-effort email-domain validation. This checks that the domain has mail routing
+// (MX) or a valid fallback address record; it cannot prove that an individual mailbox exists.
+async function checkEmailDomain(email){
+ const domain=(email.split('@')[1]||'').toLowerCase();
+ if(!domain||domain.length>253||!domain.includes('.')||domain.split('.').some(x=>!x||x.length>63||! /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/i.test(x)))
+  return {valid:false,reason:'Проверьте домен электронной почты.'};
+ const lookup=async type=>{
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),4500);
+  try{
+   const url='https://dns.google/resolve?name='+encodeURIComponent(domain)+'&type='+type;
+   const response=await fetch(url,{signal:controller.signal,headers:{accept:'application/dns-json'},cache:'no-store'});
+   if(!response.ok)throw new Error('DNS lookup failed');
+   return await response.json();
+  }finally{clearTimeout(timeout);}
+ };
+ try{
+  const mx=await lookup('MX');
+  if(mx.Status===3)return {valid:false,reason:'Домен этой почты не существует.'};
+  if((mx.Answer||[]).some(a=>a.type===15))return {valid:true};
+  const [a,aaaa]=await Promise.all([lookup('A'),lookup('AAAA')]);
+  if((a.Answer||[]).some(x=>x.type===1)||(aaaa.Answer||[]).some(x=>x.type===28))return {valid:true};
+  if(mx.Status===0)return {valid:false,reason:'У этого домена не обнаружены почтовые серверы. Проверьте адрес.'};
+  return {valid:null,reason:'Не удалось проверить домен почты.'};
+ }catch(_){return {valid:null,reason:'Проверка домена временно недоступна.'};}
 }
 function loginForm(reg){
- authBox(`<h3>${reg?'Регистрация':'Вход'}</h3>${reg?'<input class="fld" id="fn" placeholder="Ник" maxlength="30" autocomplete="nickname">':''}<input class="fld" id="fe" type="email" placeholder="Почта" autocomplete="email"><input class="fld" id="fp" type="password" placeholder="Пароль (от 6 символов)" autocomplete="${reg?'new-password':'current-password'}"><div class="er" id="fr" role="status" aria-live="polite"></div><button class="sb" id="go">${reg?'Создать аккаунт':'Войти'}</button><button id="sw" type="button" style="color:var(--mut);font-size:13px;text-align:left">${reg?'Уже есть аккаунт':'Создать аккаунт'}</button>`);
+ authBox(`<h3>${reg?'Регистрация':'Вход'}</h3>${reg?'<input class="fld" id="fn" placeholder="Ник" maxlength="30" autocomplete="nickname">':''}<input class="fld" id="fe" type="email" placeholder="Почта" autocomplete="email"><input class="fld" id="fp" type="password" placeholder="Пароль (от 8 символов для регистрации)" autocomplete="${reg?'new-password':'current-password'}"><div class="er" id="fr" role="status" aria-live="polite"></div><button class="sb" id="go">${reg?'Создать аккаунт':'Войти'}</button><button id="sw" type="button" style="color:var(--mut);font-size:13px;text-align:left">${reg?'Уже есть аккаунт':'Создать аккаунт'}</button>`);
  $('#sw').onclick=()=>loginForm(!reg);
  $('#go').onclick=async()=>{
   const e=$('#fe').value.trim().toLowerCase(),p=$('#fp').value, nick=$('#fn')?.value.trim()||'',btn=$('#go'),msg=$('#fr');
   if(!e||!/^\S+@\S+\.\S+$/.test(e)){msg.textContent='Введите корректный адрес электронной почты.';return;}
   if(reg&&(nick.length<2||nick.length>30)){msg.textContent='Ник должен содержать от 2 до 30 символов.';return;}
-  if(p.length<6){msg.textContent='Пароль должен содержать не менее 6 символов.';return;}
-  btn.disabled=true;msg.textContent=reg?'Создаём аккаунт…':'Выполняем вход…';
+  if(reg&&p.length<8){msg.textContent='Для нового аккаунта пароль должен содержать не менее 8 символов.';return;}
+  if(!reg&&!p){msg.textContent='Введите пароль.';return;}
+  btn.disabled=true;msg.textContent=reg?'Проверяем домен и создаём аккаунт…':'Выполняем вход…';
   try{
    if(reg){
-    const {data,error}=await sb.auth.signUp({email:e,password:p,options:{data:{nick},emailRedirectTo:location.origin+'/'}});
+    const domainCheck=await checkEmailDomain(e);
+    if(domainCheck.valid===false)throw new Error(domainCheck.reason);
+    if(domainCheck.valid===null)msg.textContent='Не удалось проверить почтовый домен. Продолжаем регистрацию с проверкой формата адреса…';
+    const {data,error}=await sb.auth.signUp({email:e,password:p,options:{data:{nick}}});
     if(error)throw error;
     if(data?.session){closeAuthOverlay();if(data.user)await setU(data.user);return;}
-    signupOtpForm(e);
+    throw new Error('Аккаунт создан, но Supabase всё ещё требует подтверждение почты. Открой Supabase → Authentication → Sign In / Providers → Email и выключи Confirm email, затем попробуй войти.');
    }else{
     const {data,error}=await sb.auth.signInWithPassword({email:e,password:p});
     if(error)throw error;closeAuthOverlay();if(data?.user)await setU(data.user);
