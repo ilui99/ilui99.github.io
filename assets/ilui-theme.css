@@ -393,3 +393,25 @@ header.s .logo-mask{width:110px!important;height:57.34px!important;min-width:110
  .ilui-editor-toolbar .ed-group{gap:8px!important}
 }
 @media(max-width:360px){.ilui-editor-toolbar .ilui-ed-tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important}.ilui-editor-toolbar .ed-group{grid-template-columns:minmax(0,1fr)!important}.ilui-editor-toolbar .ed-group>strong,.ilui-editor-toolbar .ed-group>small,.ilui-editor-toolbar .ed-group>input[type=search],.ilui-editor-toolbar .ed-group>#iluiEditorLayers{grid-column:1}}
+
+
+/* ILUI Stage 4–5: resizable editor, stable responsive controls, and non-distorting logo sizing. */
+.ilui-editor-toolbar{box-sizing:border-box!important;width:min(var(--ilui-editor-width,360px),calc(100vw - 24px));min-width:300px;max-width:min(680px,calc(100vw - 24px));resize:none;overflow:hidden;contain:layout style;}
+.ilui-editor-toolbar .ilui-ed-body{min-width:0;overflow-x:hidden;overscroll-behavior:contain;}
+.ilui-editor-toolbar .ed-group{min-width:0;grid-template-columns:repeat(2,minmax(0,1fr));}
+.ilui-editor-toolbar .ed-group>*{min-width:0;max-width:100%;}
+.ilui-editor-toolbar button{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.25;}
+.ilui-editor-toolbar input,.ilui-editor-toolbar select,.ilui-editor-toolbar textarea{min-width:0;max-width:100%;box-sizing:border-box;}
+.ilui-editor-resize-grip{position:absolute;z-index:20;left:0;top:50%;width:12px;height:76px;transform:translateY(-50%);border-radius:0 8px 8px 0;background:linear-gradient(90deg,#d9b47c66,#d9b47c12);border:1px solid #d9b47c55;border-left:0;cursor:ew-resize;touch-action:none;}
+.ilui-editor-resize-grip:after{content:'⋮';position:absolute;inset:0;display:grid;place-items:center;color:#e7cda0;font-size:16px;}
+.ilui-editor-toolbar .ed-animations{display:grid;grid-template-columns:minmax(0,1fr)!important;}
+.ilui-editor-toolbar .ed-animations label{display:grid;grid-template-columns:minmax(0,1fr)!important;}
+.ilui-editor-toolbar .ed-animations input,.ilui-editor-toolbar .ed-animations select,.ilui-editor-toolbar .ed-animations textarea{width:100%;min-width:0;}
+.logo,.logo-mask,header .logo{box-sizing:border-box;max-width:100%;transform-origin:center center;}
+.logo img,header img.logo{display:block;max-width:100%;height:auto;object-fit:contain;}
+.logo-mask{background-repeat:no-repeat;background-position:center;background-size:contain;}
+@media(max-width:760px){.ilui-editor-toolbar{left:auto!important;right:8px!important;bottom:8px!important;top:auto!important;width:min(var(--ilui-editor-width,390px),calc(100vw - 16px))!important;min-width:min(280px,calc(100vw - 16px));max-width:calc(100vw - 16px);max-height:64vh!important;padding:10px!important;}.ilui-editor-toolbar .ed-group{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:10px!important;}.ilui-editor-toolbar .ed-group button{min-height:36px;font-size:11px;}.ilui-editor-toolbar .ilui-ed-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));}.ilui-editor-toolbar .ilui-ed-tabs button{min-width:0;white-space:normal;overflow-wrap:anywhere;}.ilui-editor-resize-grip{left:0;top:50%;width:10px;height:58px;}}
+@media(max-width:360px){.ilui-editor-toolbar .ed-group{grid-template-columns:minmax(0,1fr)!important;}.ilui-editor-toolbar .ilui-ed-tabs{grid-template-columns:repeat(3,minmax(0,1fr));}}
+
+.logo,header .logo,.top .logo,.logo-mask{transition:transform .28s cubic-bezier(.2,.7,.2,1),filter .28s ease;will-change:transform;backface-visibility:hidden;}
+.logo:hover,header .logo:hover,.top .logo:hover,.logo-mask:hover{transform:translateY(-2px) rotate(-1.5deg) scale(1.035);filter:drop-shadow(0 5px 14px #d9b47c35);}
