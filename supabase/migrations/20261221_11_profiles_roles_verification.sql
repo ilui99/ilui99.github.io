@@ -212,7 +212,7 @@ BEGIN
      AND (last_seen_at IS NULL OR last_seen_at < now()-interval '5 minutes');
 END;
 $$;
-REVOKE ALL ON FUNCTION public.ilui_touch_profile_activity() FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.ilui_touch_profile_activity() FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.ilui_touch_profile_activity() TO authenticated;
 
 CREATE OR REPLACE FUNCTION public.ilui_set_profile_role(p_user_id uuid,p_role text,p_enabled boolean)
@@ -240,7 +240,7 @@ BEGIN
   RETURN true;
 END;
 $$;
-REVOKE ALL ON FUNCTION public.ilui_set_profile_role(uuid,text,boolean) FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.ilui_set_profile_role(uuid,text,boolean) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.ilui_set_profile_role(uuid,text,boolean) TO authenticated;
 
 CREATE OR REPLACE FUNCTION public.ilui_set_profile_verified(p_user_id uuid,p_verified boolean)
@@ -268,7 +268,7 @@ BEGIN
   RETURN true;
 END;
 $$;
-REVOKE ALL ON FUNCTION public.ilui_set_profile_verified(uuid,boolean) FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.ilui_set_profile_verified(uuid,boolean) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.ilui_set_profile_verified(uuid,boolean) TO authenticated;
 
 CREATE OR REPLACE FUNCTION public.ilui_profile_stats(p_user_id uuid)

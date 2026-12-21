@@ -42,3 +42,7 @@ This is a source-code and migration review of the ILUI project files. It is not 
 ## Data preservation
 
 The migrations add fields/tables/indexes and replace selected RLS policies/grants. They do not drop review/profile/staff data or existing core tables. Migration 10 only removes the old unique constraint/index on `(kind, user_id)` so a user can leave multiple reviews in a category, and creates the new reply/reaction tables. Always retain a project backup before applying SQL.
+
+## Anonymous RPC grant hotfix
+
+If the privilege audit reports that `anon` can execute a protected profile/activity/reaction RPC, run `supabase/migrations/20261221_11a_fix_anon_rpc_grants.sql` after migration 11 and before rerunning the read-only audit. It explicitly revokes any legacy direct grants from `anon` as well as `PUBLIC`, then restores `EXECUTE` only to `authenticated` and verifies both sides. It does not change table rows, RLS, Storage policies, or user data.

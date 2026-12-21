@@ -96,13 +96,18 @@ BEGIN
     END IF;
   END LOOP;
 
-  IF has_function_privilege('anon','public.ilui_set_profile_role(uuid,text,boolean)','EXECUTE')
-     OR has_function_privilege('anon','public.ilui_set_profile_verified(uuid,boolean)','EXECUTE')
-     OR has_function_privilege('anon','public.ilui_is_review_moderator()','EXECUTE')
-     OR has_function_privilege('anon','public.ilui_touch_profile_activity()','EXECUTE')
-     OR EXISTS (SELECT 1 FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='public' AND p.proname='ilui_toggle_review_reaction' AND has_function_privilege('anon',p.oid,'EXECUTE')) THEN
-    RAISE EXCEPTION 'Security audit failed: anonymous role/verification RPC execution is permitted.';
-  END IF;
+  FOR fn IN
+    SELECT p.oid::regprocedure AS signature, p.oid
+      FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
+     WHERE n.nspname='public'
+       AND p.proname IN ('ilui_set_profile_role','ilui_set_profile_verified',
+                         'ilui_is_review_moderator','ilui_touch_profile_activity',
+                         'ilui_toggle_review_reaction')
+  LOOP
+    IF has_function_privilege('anon',fn.oid,'EXECUTE') THEN
+      RAISE EXCEPTION 'Security audit failed: anon can execute %.',fn.signature;
+    END IF;
+  END LOOP;
 
   IF NOT EXISTS (SELECT 1 FROM pg_policies WHERE schemaname='public' AND tablename='review_reactions' AND cmd='SELECT') THEN
     RAISE EXCEPTION 'Security audit failed: public read access to real reactions is missing.';
