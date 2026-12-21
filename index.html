@@ -105,7 +105,7 @@ body.ed [contenteditable]{outline:1px dashed #D9824366}
 .rv .nm{font-weight:600}.rv .dt{color:var(--mut);font-size:12px}.rv p{grid-column:2/4;color:var(--w)}.rv .ac{display:flex;gap:10px;align-items:center}.heart{color:#ffffff44}.heart.on{color:#E0566B}.ac button{font-size:13px;color:var(--mut)}
 #au{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:#000000cc;padding:18px}#au.o{display:grid}.ab{width:min(380px,100%);background:#101010;border:1px solid #D9824344;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;color:#F3F1ED}.ab h3{font:500 18px var(--f)}.ab .er{color:#e0566b;font-size:13px;min-height:18px}
 @media(max-width:860px){.ribbon{left:0;right:0}.dc{display:none}}
-.profile-avatar-edit{display:flex;align-items:center;gap:12px;margin:8px 0}.profile-avatar-edit img,.profile-avatar-edit div{width:76px;height:76px;border-radius:50%;object-fit:cover;background:#24211d;border:1px solid #c6a16b66}.profile-avatar-edit div{display:grid;place-items:center;color:#e8b46e;font-weight:800;font-size:24px}.profile-file-label{display:grid;gap:6px;color:var(--mut);font-size:12px}</style><link rel="stylesheet" href="assets/ilui-theme.css?v=10.9.1-stage45"><link rel="icon" type="image/x-icon" href="/favicon.ico?v=10.9.1-stage45"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=10.9.1-stage45"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=10.9.1-stage45"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=10.9.1-stage45"></head><body>
+.profile-avatar-edit{display:flex;align-items:center;gap:12px;margin:8px 0}.profile-avatar-edit img,.profile-avatar-edit div{width:76px;height:76px;border-radius:50%;object-fit:cover;background:#24211d;border:1px solid #c6a16b66}.profile-avatar-edit div{display:grid;place-items:center;color:#e8b46e;font-weight:800;font-size:24px}.profile-file-label{display:grid;gap:6px;color:var(--mut);font-size:12px}</style><link rel="stylesheet" href="assets/ilui-theme.css?v=10.9.1-stage4-7-r1"><link rel="icon" type="image/x-icon" href="/favicon.ico?v=10.9.1-stage4-7-r1"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=10.9.1-stage4-7-r1"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=10.9.1-stage4-7-r1"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=10.9.1-stage4-7-r1"></head><body>
 <header id="hd"><a href="#hero" aria-label="ILUI"><span class="logo logo-mask" role="img" aria-label="ILUI"></span></a>
 <nav><a href="#works">Портфолио</a><a href="#previews">Превью</a><a href="#shop">Услуги</a><a href="#about">Обо мне</a><a href="#contact">Контакты</a></nav>
 <div style="display:flex;gap:10px"><button class="tg" id="auBtn">Войти</button><a class="tg" id="tgTop" href="https://t.me/illka99" target="_blank" rel="noopener">Telegram</a></div></header>
@@ -244,30 +244,178 @@ const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
 function cleanReviewMarkup(raw){
  const doc=new DOMParser().parseFromString(String(raw||''),'text/html');
  const allowed=new Set(['B','STRONG','I','EM','U','S','DEL','BLOCKQUOTE','BR','P','DIV']);
- const walk=node=>{[...node.childNodes].forEach(child=>{if(child.nodeType===1){if(!allowed.has(child.tagName)){child.replaceWith(...child.childNodes);return;}[...child.attributes].forEach(attr=>child.removeAttribute(attr.name));walk(child);}else if(child.nodeType!==3){child.remove();}})};walk(doc.body);return doc.body.innerHTML.trim();
+ const sanitize=node=>{[...node.childNodes].forEach(child=>{if(child.nodeType===1){sanitize(child);if(!allowed.has(child.tagName)){child.replaceWith(...child.childNodes);return;}[...child.attributes].forEach(attr=>child.removeAttribute(attr.name));}else if(child.nodeType!==3){child.remove();}})};
+ sanitize(doc.body);return doc.body.innerHTML.trim();
+}
+const reviewEmojiSet=['👍','❤️','🔥','👏','😊','😂','🎉','✨','🙏','💯','😎','🤝','😍','💪','🥳','✅'];
+const expandedReviewThreads=new Set();
+const expandedReplyBranches=new Set();
+function reviewRichMarkup(body,placeholder='Напишите сообщение…',extra=''){
+ const toolbar=`<div class="ilui-rich-controls"><div class="ilui-rich-emoji" hidden>${reviewEmojiSet.map(x=>`<button type="button" data-rich-emoji="${x}" aria-label="${x}">${x}</button>`).join('')}</div><div class="ilui-rich-toolbar" role="toolbar" aria-label="Форматирование сообщения"><button type="button" data-rich-command="bold" title="Жирный" aria-label="Жирный"><b>B</b></button><button type="button" data-rich-command="italic" title="Курсив" aria-label="Курсив"><i>I</i></button><button type="button" data-rich-command="underline" title="Подчёркивание" aria-label="Подчёркивание"><u>U</u></button><button type="button" data-rich-command="strikeThrough" title="Зачёркивание" aria-label="Зачёркивание"><s>S</s></button><button type="button" data-rich-command="formatBlock" data-rich-value="blockquote" title="Цитата" aria-label="Цитата">❝</button><button type="button" data-rich-emoji-toggle aria-expanded="false" title="Эмодзи" aria-label="Эмодзи">☺</button></div></div>`;
+ return `<div class="ilui-rich-composer ${extra}"><div class="ilui-rich-editor" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="${esc(placeholder)}">${cleanReviewMarkup(body||'')}</div>${toolbar}</div>`;
+}
+function bindReviewRichEditor(host){
+ const editor=host.querySelector('.ilui-rich-editor');if(!editor)return null;
+ let savedRange=null;
+ const saveSelection=()=>{
+  const selection=window.getSelection();
+  if(!selection||!selection.rangeCount)return;
+  const range=selection.getRangeAt(0);
+  if(editor.contains(range.startContainer)&&editor.contains(range.endContainer))savedRange=range.cloneRange();
+ };
+ const restoreSelection=()=>{
+  editor.focus({preventScroll:true});
+  if(!savedRange)return;
+  try{const selection=window.getSelection();selection.removeAllRanges();selection.addRange(savedRange);}catch(_){savedRange=null;}
+ };
+ ['keyup','mouseup','input','touchend','blur'].forEach(type=>editor.addEventListener(type,saveSelection));
+ host.querySelectorAll('[data-rich-command]').forEach(btn=>{
+  btn.addEventListener('mousedown',e=>e.preventDefault());
+  btn.addEventListener('touchstart',saveSelection,{passive:true});
+  btn.addEventListener('click',()=>{
+   restoreSelection();
+   const command=btn.dataset.richCommand;
+   try{document.execCommand(command,false,btn.dataset.richValue||null);}catch(e){console.warn('Review formatting command failed:',command,e);}
+   saveSelection();
+  });
+ });
+ const toggle=host.querySelector('[data-rich-emoji-toggle]'),picker=host.querySelector('.ilui-rich-emoji');
+ if(toggle&&picker)toggle.onclick=()=>{picker.hidden=!picker.hidden;toggle.setAttribute('aria-expanded',String(!picker.hidden));};
+ host.querySelectorAll('[data-rich-emoji]').forEach(btn=>{
+  btn.addEventListener('mousedown',e=>e.preventDefault());
+  btn.addEventListener('touchstart',saveSelection,{passive:true});
+  btn.onclick=()=>{restoreSelection();try{document.execCommand('insertText',false,btn.dataset.richEmoji);}catch(_){editor.append(document.createTextNode(btn.dataset.richEmoji));}saveSelection();picker.hidden=true;toggle?.setAttribute('aria-expanded','false');};
+ });
+ editor.addEventListener('keydown',e=>{if(e.key==='Escape'&&picker&&!picker.hidden){picker.hidden=true;toggle?.setAttribute('aria-expanded','false');}});
+ return editor;
 }
 function reviewComposer(f,k,initial={}){
- let sel=Number(initial.rating)||0,editingId=initial.id||null;
- f.innerHTML=me?`<div class="pick">${[1,2,3,4,5].map(i=>`<button type="button" data-v="${i}" class="${i<=sel?'on':''}" aria-label="${i}">★</button>`).join('')}</div><div class="ilui-review-tools"><button type="button" data-review-panel="emoji" aria-label="Эмодзи">☺</button><button type="button" data-review-panel="format" aria-label="Форматирование">Aa</button><span class="ilui-review-editing">${editingId?'Редактирование своего отзыва':''}</span></div><div class="ilui-review-pop" data-review-pop="emoji" hidden>${['👍','❤️','🔥','👏','😊','😂','🎉','✨','🙏','💯','😎','🤝'].map(x=>`<button type="button" data-emoji="${x}">${x}</button>`).join('')}</div><div class="ilui-review-pop" data-review-pop="format" hidden><button type="button" data-format="bold"><b>Жирный</b></button><button type="button" data-format="italic"><i>Курсив</i></button><button type="button" data-format="underline"><u>Подчёркнутый</u></button><button type="button" data-format="strikeThrough"><s>Зачёркнутый</s></button><button type="button" data-format="formatBlock" data-value="blockquote">Цитата</button></div><div class="ilui-review-editor" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="Расскажите о впечатлениях…">${cleanReviewMarkup(initial.body||'')}</div><div class="er" style="color:#e0566b"></div><div class="ilui-review-actions"><button type="button" class="sb">${editingId?'Сохранить изменения':'Отправить отзыв'}</button>${editingId?'<button type="button" data-review-cancel>Отмена</button>':''}</div>`:'<span>Чтобы оставить отзыв, <a href="#" class="lg" style="color:var(--o)">войдите в аккаунт</a>.</span>';
+ const editingId=initial.id||null;
+ if(editingId&&initial.user_id!==me?.id){f.innerHTML='<p>Редактировать можно только собственный отзыв.</p>';return;}
+ let sel=Number(initial.rating)||0;
+ f.classList.add('ilui-review-compose-root');
+ f.innerHTML=me?`<div class="ilui-review-composer-head"><b>${editingId?'Редактирование отзыва':'Оставить отзыв'}</b><span>Оценка</span></div><div class="pick" role="group" aria-label="Оценка от 1 до 5">${[1,2,3,4,5].map(i=>`<button type="button" data-v="${i}" class="${i<=sel?'on':''}" aria-label="${i} из 5" aria-pressed="${i<=sel}">★</button>`).join('')}</div>${reviewRichMarkup(initial.body||'','Расскажите о впечатлениях…','ilui-review-rich') }<div class="er ilui-review-error" role="status"></div><div class="ilui-review-actions"><button type="button" class="sb">${editingId?'Сохранить изменения':'Отправить отзыв'}</button>${editingId?'<button type="button" data-review-cancel>Отмена</button>':''}</div>`:'<span>Чтобы оставить отзыв, <a href="#" class="lg" style="color:var(--o)">войдите в аккаунт</a>.</span>';
  if(!me){f.querySelector('.lg').onclick=e=>{e.preventDefault();$('#auBtn').click()};return;}
- const editor=f.querySelector('.ilui-review-editor'),err=f.querySelector('.er');
- f.querySelectorAll('.pick button').forEach(btn=>btn.onclick=()=>{sel=+btn.dataset.v;f.querySelectorAll('.pick button').forEach(x=>x.classList.toggle('on',+x.dataset.v<=sel));});
- f.querySelectorAll('[data-review-panel]').forEach(btn=>btn.onclick=()=>{f.querySelectorAll('[data-review-pop]').forEach(pop=>pop.hidden=pop.dataset.reviewPop!==btn.dataset.reviewPanel?true:!pop.hidden)});
- f.querySelectorAll('[data-emoji]').forEach(btn=>btn.onclick=()=>{editor.focus();document.execCommand('insertText',false,btn.dataset.emoji);});
- f.querySelectorAll('[data-format]').forEach(btn=>btn.onclick=()=>{editor.focus();document.execCommand(btn.dataset.format,false,btn.dataset.value||null);});
+ const editor=bindReviewRichEditor(f),err=f.querySelector('.er');
+ f.querySelectorAll('.pick button').forEach(btn=>btn.onclick=()=>{sel=+btn.dataset.v;f.querySelectorAll('.pick button').forEach(x=>{const on=+x.dataset.v<=sel;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on));});});
  f.querySelector('[data-review-cancel]')?.addEventListener('click',()=>reviewComposer(f,k));
- f.querySelector('.sb').onclick=async()=>{const body=cleanReviewMarkup(editor.innerHTML);const plain=editor.innerText.trim();if(!sel||!plain)return err.textContent='Поставьте оценку и напишите пару слов.';if(plain.length>4000)return err.textContent='Максимальная длина отзыва — 4000 символов.';const btn=f.querySelector('.sb');btn.disabled=true;const payload={rating:sel,body};const result=editingId?await sb.from('reviews').update(payload).eq('id',editingId).eq('user_id',me.id):await sb.from('reviews').insert({...payload,user_id:me.id,kind:k});btn.disabled=false;if(result.error){err.textContent='Не получилось сохранить отзыв: '+result.error.message;return;}await loadK(f.closest('.rev'));};
+ f.querySelector('.sb').onclick=async()=>{
+  const body=cleanReviewMarkup(editor.innerHTML),plain=editor.innerText.trim();
+  if(!sel||!plain)return err.textContent='Поставьте оценку и напишите пару слов.';
+  if(plain.length>4000)return err.textContent='Максимальная длина отзыва — 4000 символов.';
+  const btn=f.querySelector('.sb');btn.disabled=true;err.textContent='Сохраняем…';
+  const payload={rating:sel,body};
+  const result=editingId
+   ?await sb.from('reviews').update(payload).eq('id',editingId).eq('user_id',me.id).select('id').maybeSingle()
+   :await sb.from('reviews').insert({...payload,user_id:me.id,kind:k}).select('id').single();
+  btn.disabled=false;
+  if(result.error){err.textContent='Не получилось сохранить отзыв: '+result.error.message;return;}
+  if(!result.data?.id){err.textContent='Изменение не сохранено: сервер не подтвердил право на эту запись.';return;}
+  await loadK(f.closest('.rev'));
+ };
 }
-async function loadK(sec){const k=sec.dataset.k;const [rv,lk]=await Promise.all([sb.from('reviews').select('id,user_id,rating,body,created_at,edited_at,edited_by,profiles(nick,avatar_url,socials)').eq('kind',k).order('created_at',{ascending:false}),sb.from('author_likes').select('review_id')]);
- const L=new Set((lk.data||[]).map(x=>x.review_id)),R=rv.data||[],avg=R.length?R.reduce((a,x)=>a+x.rating,0)/R.length:0;
+function reviewProfileButton(userId,profile,variant='name'){
+ const nick=profile?.nick||'Пользователь',avatar=safeUrl(profile?.avatar_url);
+ return `<button type="button" class="ilui-review-user ${variant==='avatar'?'is-avatar':''}" data-profile-id="${esc(userId||'')}" title="Открыть профиль ${esc(nick)}">${avatar?`<img src="${esc(avatar)}" alt="">`:`<span class="ilui-review-initial">${esc((nick.trim().charAt(0)||'П').toUpperCase())}</span>`}${variant==='name'?`<span>${esc(nick)}</span>`:''}</button>`;
+}
+function ensureReviewProfileModal(){
+ if(document.getElementById('iluiReviewProfileModal'))return;
+ document.body.insertAdjacentHTML('beforeend','<div id="iluiReviewProfileModal" class="ilui-review-profile-modal" hidden><section role="dialog" aria-modal="true" aria-labelledby="iluiReviewProfileTitle"><button type="button" class="ilui-profile-close" aria-label="Закрыть">×</button><div class="ilui-profile-content"><p>Загружаем профиль…</p></div></section></div>');
+ const modal=document.getElementById('iluiReviewProfileModal');modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('.ilui-profile-close'))modal.hidden=true;});
+}
+async function openReviewProfile(userId){
+ if(!userId)return;ensureReviewProfileModal();const modal=document.getElementById('iluiReviewProfileModal'),content=modal.querySelector('.ilui-profile-content');modal.hidden=false;content.innerHTML='<p>Загружаем профиль…</p>';
+ const {data,error}=await sb.from('profiles').select('id,nick,avatar_url,socials').eq('id',userId).maybeSingle();
+ if(error||!data){content.innerHTML='<p>Профиль недоступен.</p>';return;}
+ const avatar=safeUrl(data.avatar_url),socials=String(data.socials||'').split(/\s+/).map(safeUrl).filter(Boolean);
+ content.innerHTML=`<div class="ilui-profile-avatar">${avatar?`<img src="${esc(avatar)}" alt="">`:`<span>${esc((data.nick||'П').trim().charAt(0).toUpperCase())}</span>`}</div><h3 id="iluiReviewProfileTitle">${esc(data.nick||'Пользователь')}</h3>${socials.length?`<div class="ilui-profile-socials">${socials.map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">Ссылка ${i+1}</a>`).join('')}</div>`:'<p>Пользователь пока не добавил ссылки на соцсети.</p>'}`;
+}
+function renderReplyNode(reply,children,profiles,depth=0){
+ const p=profiles.get(reply.user_id)||{},own=reply.user_id===me?.id,kids=children.get(String(reply.id))||[];
+ const edited=reply.edited_at?'<small class="ilui-review-edited">изменено</small>':'';
+ const branchOpen=expandedReplyBranches.has(String(reply.id));
+ const childMarkup=kids.length?`<button type="button" class="ilui-reply-branch-toggle" data-reply-branch-toggle="${esc(reply.id)}" aria-expanded="${branchOpen}">${branchOpen?'Скрыть':'Показать'} ответы (${kids.length})</button><div class="ilui-reply-children" ${branchOpen?'':'hidden'}>${kids.map(k=>renderReplyNode(k,children,profiles,depth+1)).join('')}</div>`:'';
+ return `<article class="ilui-reply-node" data-reply-id="${esc(reply.id)}" style="--reply-depth:${Math.min(depth,4)}"><div class="ilui-reply-main">${reviewProfileButton(reply.user_id,p,'avatar')}<div class="ilui-reply-content"><div class="ilui-reply-meta">${reviewProfileButton(reply.user_id,p)}<time>${new Date(reply.created_at).toLocaleString('ru-RU')}</time>${edited}</div><div class="ilui-review-body">${cleanReviewMarkup(reply.body)}</div><div class="ilui-reply-actions"><button type="button" data-reply-to="${esc(reply.id)}">Ответить</button>${own?`<button type="button" data-reply-edit="${esc(reply.id)}">Изменить</button>`:''}${own||role==='admin'||role==='moderator'?`<button type="button" data-reply-delete="${esc(reply.id)}">Удалить</button>`:''}</div></div></div><div class="ilui-reply-composer-slot"></div>${childMarkup}</article>`;
+}
+function openReplyComposer(host,review,profiles,targetReply=null,editingReply=null){
+ if(!host)return;const old=host.querySelector('.ilui-reply-composer');if(old){old.remove();return;}
+ document.querySelectorAll('.ilui-reply-composer').forEach(x=>x.remove());
+ const profile=targetReply?profiles.get(targetReply.user_id):review.profiles||{};
+ const prefix='@'+(profile?.nick||'пользователь')+' ';
+ const initial=editingReply?.body||(targetReply||!editingReply?`<p>${esc(prefix)}</p>`:'');
+ host.innerHTML=`<div class="ilui-reply-composer">${me?reviewRichMarkup(initial,'Напишите ответ…','ilui-reply-rich'):'<p>Чтобы ответить, <button type="button" class="ilui-inline-login">войдите в аккаунт</button>.</p>'}<div class="er ilui-review-error" role="status"></div><div class="ilui-review-actions"><button type="button" class="sb" ${me?'':'disabled'}>${editingReply?'Сохранить ответ':'Отправить ответ'}</button><button type="button" data-reply-cancel>Отмена</button></div></div>`;
+ if(!me){host.querySelector('.ilui-inline-login').onclick=()=>$('#auBtn').click();}
+ else{
+  const editor=bindReviewRichEditor(host),err=host.querySelector('.er');
+  host.querySelector('.sb').onclick=async()=>{
+   const body=cleanReviewMarkup(editor.innerHTML),plain=editor.innerText.trim();if(!plain)return err.textContent='Напишите текст ответа.';if(plain.length>2000)return err.textContent='Максимальная длина ответа — 2000 символов.';
+   const btn=host.querySelector('.sb');btn.disabled=true;err.textContent='Сохраняем…';
+   let result;
+   if(editingReply)result=await sb.from('review_replies').update({body}).eq('id',editingReply.id).eq('user_id',me.id).select('id').maybeSingle();
+   else result=await sb.from('review_replies').insert({review_id:review.id,parent_id:targetReply?.id||null,reply_to_user_id:targetReply?.user_id||review.user_id,user_id:me.id,body}).select('id').single();
+   btn.disabled=false;if(result.error){err.textContent='Не удалось сохранить ответ: '+result.error.message;return;}if(!result.data?.id){err.textContent='Сервер не подтвердил право на изменение этого ответа.';return;}
+   expandedReviewThreads.add(String(review.id));if(targetReply)expandedReplyBranches.add(String(targetReply.id));await loadK(host.closest('.rev'));
+  };
+ }
+ host.querySelector('[data-reply-cancel]').onclick=()=>host.innerHTML='';
+}
+async function loadK(sec){
+ if(!sb||!sec)return;const k=sec.dataset.k;
+ let rv=await sb.from('reviews').select('id,user_id,rating,body,created_at,edited_at,edited_by,profiles(nick,avatar_url,socials)').eq('kind',k).order('created_at',{ascending:false});
+ let reviewEditColumns=true;
+ if(rv.error && /edited_at|edited_by|column/i.test(rv.error.message||'')){
+  reviewEditColumns=false;
+  rv=await sb.from('reviews').select('id,user_id,rating,body,created_at,profiles(nick,avatar_url,socials)').eq('kind',k).order('created_at',{ascending:false});
+ }
+ if(rv.error){sec.querySelector('.rl').innerHTML=`<p class="ilui-review-error">Не удалось загрузить отзывы: ${esc(rv.error.message)}</p>`;return;}
+ const R=rv.data||[];
+ const reviewIds=R.map(x=>x.id);
+ const [lk,rx,replyRes]=await Promise.all([
+  reviewIds.length?sb.from('author_likes').select('review_id').in('review_id',reviewIds):Promise.resolve({data:[],error:null}),
+  reviewIds.length?sb.from('review_reactions').select('review_id,user_id,reaction').in('review_id',reviewIds):sb.from('review_reactions').select('review_id,user_id,reaction').limit(0),
+  reviewIds.length?sb.from('review_replies').select('id,review_id,parent_id,user_id,reply_to_user_id,body,created_at,edited_at').in('review_id',reviewIds).order('created_at',{ascending:true}):sb.from('review_replies').select('id,review_id,parent_id,user_id,reply_to_user_id,body,created_at,edited_at').limit(0)
+ ]);
+ const migrationReady=!rx.error&&!replyRes.error;const featuresReady=migrationReady&&reviewEditColumns;
+ const L=new Set((lk.data||[]).map(x=>String(x.review_id))),reactions=rx.data||[],replies=replyRes.data||[];
+ const avg=R.length?R.reduce((a,x)=>a+Number(x.rating||0),0)/R.length:0;
  sec.querySelector('.sum').innerHTML=R.length?`<span class="st">${stars(Math.round(avg))}</span><div class="bar"><i style="width:${avg/5*100}%"></i></div><span>${avg.toFixed(1)} · ${R.length}</span>`:'<span style="color:var(--mut)">Пока нет отзывов</span>';
  reviewComposer(sec.querySelector('.rf'),k);
- const editorIds=[...new Set(R.map(x=>x.edited_by).filter(Boolean))];let editors={};if(editorIds.length){const {data}=await sb.from('profiles').select('id,nick').in('id',editorIds);(data||[]).forEach(x=>editors[x.id]=x.nick);}
- sec.querySelector('.rl').innerHTML=R.map(x=>{const p=x.profiles||{},a=safeUrl(p.avatar_url),own=x.user_id===me?.id,edited=x.edited_at?`<div class="ilui-review-edited">изменено by ${esc(editors[x.edited_by]||p.nick||'автор')} · ${new Date(x.edited_at).toLocaleString('ru')}</div>`:'';return `<article class="rv">${a?`<img src="${esc(a)}" alt="">`:`<div class="av">${esc((p.nick||'П').trim().slice(0,1).toUpperCase())}</div>`}<div class="ilui-review-content"><div><span class="nm">${esc(p.nick||'Пользователь')}</span> <span class="st">${stars(x.rating)}</span></div><div class="dt">${new Date(x.created_at).toLocaleDateString('ru')}${p.socials?' · '+String(p.socials).split(/\s+/).map(u=>safeUrl(u)?`<a href="${esc(u)}" target="_blank" rel="noopener" style="color:var(--gold)">ссылка</a>`:'').join(''):''}</div><div class="ilui-review-body">${cleanReviewMarkup(x.body)}</div>${edited}</div><div class="ac">${(role==='admin'||role==='moderator')?`<button class="heart ${L.has(x.id)?'on':''}" data-l="${x.id}" aria-label="Лайк автора">♥</button>`:L.has(x.id)?'<span class="heart on" title="Лайк автора">♥</span>':''}${own?`<button class="ilui-review-edit" data-review-edit="${x.id}" title="Изменить свой отзыв" aria-label="Изменить свой отзыв">✎</button>`:''}${role||own?`<button data-d="${x.id}">Удалить</button>`:''}</div></article>`}).join('');
- sec.querySelectorAll('[data-review-edit]').forEach(b=>b.onclick=()=>{const x=R.find(r=>String(r.id)===b.dataset.reviewEdit);if(x&&x.user_id===me?.id)reviewComposer(sec.querySelector('.rf'),k,x);});
- sec.querySelectorAll('[data-l]').forEach(b=>b.onclick=async()=>{const id=+b.dataset.l;await(L.has(id)?sb.from('author_likes').delete().eq('review_id',id):sb.from('author_likes').insert({review_id:id}));loadK(sec)});
- sec.querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{const id=+b.dataset.d;const item=R.find(x=>x.id===id);if(item&&item.user_id!==me?.id&&role!=='admin'&&role!=='moderator')return;if(confirm('Удалить отзыв?')){await sb.from('reviews').delete().eq('id',id);loadK(sec)}});
+ const authorIds=[...new Set([...R.map(x=>x.user_id),...reactions.map(x=>x.user_id),...replies.map(x=>x.user_id),...R.map(x=>x.edited_by).filter(Boolean)])];
+ const profiles=new Map();
+ R.forEach(x=>{if(x.profiles)profiles.set(String(x.user_id),x.profiles);});
+ if(authorIds.length){const pr=await sb.from('profiles').select('id,nick,avatar_url,socials').in('id',authorIds);(pr.data||[]).forEach(p=>profiles.set(String(p.id),p));}
+ const groupedReplies=new Map();replies.forEach(r=>{const key=String(r.review_id);if(!groupedReplies.has(key))groupedReplies.set(key,[]);groupedReplies.get(key).push(r);});
+ const groupedReactions=new Map();reactions.forEach(r=>{const key=String(r.review_id);if(!groupedReactions.has(key))groupedReactions.set(key,[]);groupedReactions.get(key).push(r);});
+ const edits=authorIds.length?Object.fromEntries(authorIds.map(id=>[id,profiles.get(String(id))?.nick||'автор'])):{};
+ const threadError=(!migrationReady||!reviewEditColumns)?'<p class="ilui-review-migration-note">Новые функции отзывов ещё не активированы полностью. Выполни SQL-миграцию <b>20261221_10_reviews_replies_reactions.sql</b> из папки supabase/migrations в Supabase → SQL Editor.</p>':'';
+ sec.querySelector('.rl').innerHTML=threadError+R.map(x=>{
+  const p=x.profiles||{},own=x.user_id===me?.id,a=safeUrl(p.avatar_url),edited=x.edited_at?`<div class="ilui-review-edited">изменено ${esc(edits[x.edited_by]||p.nick||'автор')} · ${new Date(x.edited_at).toLocaleString('ru-RU')}</div>`:'';
+  const reactionsForReview=groupedReactions.get(String(x.id))||[],mine=reactionsForReview.find(r=>r.user_id===me?.id)?.reaction;
+  const likes=reactionsForReview.filter(r=>r.reaction==='like'),dislikes=reactionsForReview.filter(r=>r.reaction==='dislike');
+  const reactionActors=[...likes.map(r=>({...r,profile:profiles.get(String(r.user_id))||{}})),...dislikes.map(r=>({...r,profile:profiles.get(String(r.user_id))||{}}))];
+  const repliesForReview=groupedReplies.get(String(x.id))||[],children=new Map();repliesForReview.forEach(r=>{const key=r.parent_id?String(r.parent_id):'root';if(!children.has(key))children.set(key,[]);children.get(key).push(r);});
+  const roots=children.get('root')||[],replyMarkup=roots.map(r=>renderReplyNode(r,children,profiles,0)).join('');
+  const rootCount=repliesForReview.length,expanded=expandedReviewThreads.has(String(x.id));
+  return `<article class="rv ilui-review-card" data-review-id="${esc(x.id)}"><div class="ilui-review-author">${reviewProfileButton(x.user_id,p,'avatar')}<div class="ilui-review-author-meta">${reviewProfileButton(x.user_id,p)}<time>${new Date(x.created_at).toLocaleDateString('ru-RU')}</time></div></div><div class="ilui-review-content"><div class="ilui-review-title"><span class="st">${stars(Number(x.rating)||0)}</span><span class="ilui-review-rating-label">${Number(x.rating)||0}/5</span></div><div class="ilui-review-body">${cleanReviewMarkup(x.body)}</div>${edited}</div><div class="ac">${(role==='admin'||role==='moderator')?`<button class="heart ${L.has(String(x.id))?'on':''}" data-author-like="${esc(x.id)}" aria-label="Отметка автора">♥</button>`:L.has(String(x.id))?'<span class="heart on" title="Отметка автора">♥</span>':''}${own?`<button class="ilui-review-edit" data-review-edit="${esc(x.id)}" title="Изменить свой отзыв" aria-label="Изменить свой отзыв">✎</button>`:''}${own||role==='admin'||role==='moderator'?`<button data-review-delete="${esc(x.id)}">Удалить</button>`:''}</div><div class="ilui-review-footer"><div class="ilui-review-reactions"><button type="button" data-review-reaction="like" data-review-id="${esc(x.id)}" aria-pressed="${mine==='like'}" class="${mine==='like'?'is-active':''}" ${featuresReady?'':'disabled'}>👍 <span>${likes.length}</span></button><button type="button" data-review-reaction="dislike" data-review-id="${esc(x.id)}" aria-pressed="${mine==='dislike'}" class="${mine==='dislike'?'is-active':''}" ${featuresReady?'':'disabled'}>👎 <span>${dislikes.length}</span></button><button type="button" class="ilui-reaction-people-toggle" data-reaction-people="${esc(x.id)}" ${reactionActors.length?'':'disabled'}>Кто реагировал</button></div><div class="ilui-reaction-actors" data-reaction-actors="${esc(x.id)}" ${reactionActors.length?'':'hidden'}>${reactionActors.map(r=>`<span class="ilui-reaction-actor">${reviewProfileButton(r.user_id,r.profile,'avatar')}<button type="button" data-profile-id="${esc(r.user_id)}">${esc(r.profile.nick||'Пользователь')}</button><small>${r.reaction==='like'?'👍':'👎'}</small></span>`).join('')}</div><div class="ilui-review-thread"><div class="ilui-review-thread-actions"><button type="button" class="ilui-reply-toggle" data-replies-toggle="${esc(x.id)}" aria-expanded="${expanded}" ${featuresReady?'':'disabled'}>${rootCount?`${expanded?'Скрыть':'Показать'} ответы (${rootCount})`:'Ответы (0)'}</button><button type="button" class="ilui-reply-add" data-review-add-reply="${esc(x.id)}" ${featuresReady?'':'disabled'}>Ответить</button></div><div class="ilui-review-replies" data-replies="${esc(x.id)}" ${expanded&&rootCount?'':'hidden'}>${replyMarkup}</div><div class="ilui-reply-composer-slot"></div></div></div></article>`;
+ }).join('')||'<p class="ilui-review-empty">Пока нет отзывов. Станьте первым, кто поделится впечатлениями.</p>';
+ if(!migrationReady){sec.querySelector('.rl').dataset.migration='missing';}
+ sec.onclick=async e=>{
+  const profile=e.target.closest('[data-profile-id]');if(profile){openReviewProfile(profile.dataset.profileId);return;}
+  const edit=e.target.closest('[data-review-edit]');if(edit){const x=R.find(r=>String(r.id)===edit.dataset.reviewEdit);if(x&&x.user_id===me?.id)reviewComposer(sec.querySelector('.rf'),k,x);return;}
+  const del=e.target.closest('[data-review-delete]');if(del){const x=R.find(r=>String(r.id)===del.dataset.reviewDelete);if(!x||!(x.user_id===me?.id||role==='admin'||role==='moderator'))return;if(confirm('Удалить свой отзыв?')){const result=await sb.from('reviews').delete().eq('id',x.id);if(result.error)alert('Не удалось удалить отзыв: '+result.error.message);else await loadK(sec);}return;}
+  const authorLike=e.target.closest('[data-author-like]');if(authorLike){if(!(role==='admin'||role==='moderator'))return;const id=authorLike.dataset.authorLike,has=L.has(String(id));const result=await(has?sb.from('author_likes').delete().eq('review_id',id):sb.from('author_likes').insert({review_id:id}));if(result.error)alert(result.error.message);else await loadK(sec);return;}
+  const reaction=e.target.closest('[data-review-reaction]');if(reaction){if(!me){$('#auBtn').click();return;}const id=reaction.dataset.reviewId,type=reaction.dataset.reviewReaction;const result=await sb.rpc('ilui_toggle_review_reaction',{p_review_id:id,p_reaction:type});if(result.error)alert('Не удалось сохранить реакцию: '+result.error.message);else await loadK(sec);return;}
+  const people=e.target.closest('[data-reaction-people]');if(people){const box=sec.querySelector(`[data-reaction-actors="${CSS.escape(people.dataset.reactionPeople)}"]`);if(box)box.hidden=!box.hidden;return;}
+  const toggle=e.target.closest('[data-replies-toggle]');if(toggle){const id=toggle.dataset.repliesToggle,box=sec.querySelector(`[data-replies="${CSS.escape(id)}"]`);if(!box)return;box.hidden=!box.hidden;expandedReviewThreads[box.hidden?'delete':'add'](String(id));const count=(groupedReplies.get(String(id))||[]).length;toggle.setAttribute('aria-expanded',String(!box.hidden));toggle.textContent=count?`${box.hidden?'Показать':'Скрыть'} ответы (${count})`:'Ответы (0)';return;}
+  const addRootReply=e.target.closest('[data-review-add-reply]');if(addRootReply){if(!featuresReady)return;if(!me){$('#auBtn').click();return;}const review=R.find(r=>String(r.id)===addRootReply.dataset.reviewAddReply),article=addRootReply.closest('.ilui-review-card');if(review)openReplyComposer(article?.querySelector('.ilui-reply-composer-slot'),review,profiles);return;}
+  const branchToggle=e.target.closest('[data-reply-branch-toggle]');if(branchToggle){const id=String(branchToggle.dataset.replyBranchToggle),node=branchToggle.nextElementSibling;if(!node)return;node.hidden=!node.hidden;if(node.hidden)expandedReplyBranches.delete(id);else expandedReplyBranches.add(id);branchToggle.setAttribute('aria-expanded',String(!node.hidden));branchToggle.textContent=`${node.hidden?'Показать':'Скрыть'} ответы (${node.querySelectorAll(':scope > .ilui-reply-node').length})`;return;}
+  const replyTo=e.target.closest('[data-reply-to]');if(replyTo){const node=replyTo.closest('.ilui-reply-node'),article=replyTo.closest('.ilui-review-card'),review=R.find(r=>String(r.id)===article?.dataset.reviewId),target=(groupedReplies.get(String(review?.id))||[]).find(r=>String(r.id)===replyTo.dataset.replyTo);if(target)openReplyComposer(node?.querySelector('.ilui-reply-composer-slot'),review,profiles,target);return;}
+  const replyEdit=e.target.closest('[data-reply-edit]');if(replyEdit){const node=replyEdit.closest('.ilui-reply-node'),article=replyEdit.closest('.ilui-review-card'),review=R.find(r=>String(r.id)===article?.dataset.reviewId),target=(groupedReplies.get(String(review?.id))||[]).find(r=>String(r.id)===replyEdit.dataset.replyEdit);if(target&&target.user_id===me?.id)openReplyComposer(node?.querySelector('.ilui-reply-composer-slot'),review,profiles,null,target);return;}
+  const replyDelete=e.target.closest('[data-reply-delete]');if(replyDelete){const article=replyDelete.closest('.ilui-review-card'),review=R.find(r=>String(r.id)===article?.dataset.reviewId),target=(groupedReplies.get(String(review?.id))||[]).find(r=>String(r.id)===replyDelete.dataset.replyDelete);if(target&&(target.user_id===me?.id||role==='admin'||role==='moderator')&&confirm('Удалить ответ?')){const result=await sb.from('review_replies').delete().eq('id',target.id);if(result.error)alert(result.error.message);else await loadK(sec);}return;}
+  if(e.target.closest('[data-reply-cancel]')){e.target.closest('.ilui-reply-composer')?.remove();}
+ };
 }
+
 const loadAll=()=>document.querySelectorAll('.rev').forEach(loadK);
 async function setU(u){me=u;role=null;if(u){const r=await sb.from('staff').select('role').eq('user_id',u.id).maybeSingle();role=r.data?.role||null}$('#auBtn').textContent=me?'Профиль':'Войти';loadAll()}
 if(sb){sb.auth.getSession().then(({data})=>setU(data.session?.user||null));sb.auth.onAuthStateChange((_,s)=>setU(s?.user||null))}
@@ -328,5 +476,5 @@ window.addEventListener('ilui:works-updated',async()=>{await loadSite();window.d
 async function setU(u){me=u;role=null;if(u){const r=await sb.from('staff').select('role').eq('user_id',u.id).maybeSingle();role=r.data?.role||null}$('#auBtn').textContent=me?'Профиль':'Войти';loadAll()}
 loadSite();
 </script>
-<script src="assets/ilui-enhancements.js?v=10.9.1-stage45"></script>
-<script src="assets/ilui-theme.js?v=10.9.1-stage45"></script></body></html>
+<script src="assets/ilui-enhancements.js?v=10.9.1-stage4-7-r1"></script>
+<script src="assets/ilui-theme.js?v=10.9.1-stage4-7-r1"></script></body></html>
