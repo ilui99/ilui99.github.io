@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /orders
+Disallow: /orders.html
+
+Sitemap: https://ilui99.github.io/sitemap.xml
