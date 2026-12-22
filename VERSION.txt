@@ -1,2 +1,1 @@
-ILUI STUDIO 10.9.12 — Home Portfolio Preview Removed
-Based on 10.9.11 full fixpack.
+ILUI STUDIO 10.9.13 — Premiere Pro & After Effects logo positioning and scaling
