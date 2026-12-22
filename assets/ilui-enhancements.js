@@ -97,7 +97,13 @@
     order.id='iluiOrderNav';order.href='/order';order.textContent='ЗАКАЗАТЬ';order.classList.add('btn','cta-order','ilui-nav-order-cta');
     $$('a',headerNav).filter(a=>a!==order&&(a.getAttribute('href')||'').replace(/\/$/,'')==='/order').forEach(a=>a.remove());
   }
-  const telegramAction=$('#tgTop');if(telegramAction&&telegramAction.parentElement!==document.body){document.body.append(telegramAction);telegramAction.style.setProperty('position','fixed','important');telegramAction.style.setProperty('top','14px','important');telegramAction.style.setProperty('right','22px','important');telegramAction.style.setProperty('left','auto','important');telegramAction.style.setProperty('transform','none','important');}
+  function installHeaderActionDock(){
+    const account=$('#auBtn'),telegram=$('#tgTop');if(!account&&!telegram)return;
+    let dock=$('#iluiHeaderActions');if(!dock){dock=document.createElement('div');dock.id='iluiHeaderActions';dock.className='ilui-header-actions';document.body.append(dock);}
+    [account,telegram].filter(Boolean).forEach(node=>{if(node.parentElement!==dock)dock.append(node);});
+    account?.setAttribute('data-ilui-object','header-profile');telegram?.setAttribute('data-ilui-object','header-telegram');
+  }
+  installHeaderActionDock();
   const footer=$('footer'); if(footer) footer.innerHTML='© ILUI. Все права защищены. <span>Авторские права на оригинальные графические материалы, дизайн и контент принадлежат ILUI.</span> <span id="iluiUnp"></span>';
 
   // Enhancement CSS is loaded as a render-blocking stylesheet from <head> to avoid FOUC.
@@ -165,7 +171,9 @@
     const title=isService?'Добавить услугу':'Добавить работу в портфолио';
     const fields=isService?`<label>Название услуги *<input id="iqTitle" maxlength="160" required></label><label>Краткое описание<textarea id="iqDesc" maxlength="5000"></textarea></label><label>Полное описание<textarea id="iqFull" maxlength="10000"></textarea></label><div class="ilui-admin-grid"><label>Цена<input id="iqPrice" placeholder="По запросу или сумма"></label><label>Валюта<select id="iqCurrency"><option value="RUB">RUB — ₽</option><option value="USD">USD — $</option><option value="EUR">EUR — €</option><option value="BYN">BYN — бел. рубль</option></select></label></div><label>Изображение<input id="iqFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label>`:`<label>Название работы *<input id="iqTitle" maxlength="160" required></label><label>Формат<select id="iqKind"><option value="long">Длинный ролик 16:9</option><option value="reel">Reels 9:16</option></select></label><label>Описание<textarea id="iqDesc" maxlength="5000"></textarea></label><label>Ссылка на видео<input id="iqUrl" type="url" placeholder="https://youtu.be/..."></label><label>Обложка (необязательно)<input id="iqFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><small class="ilui-cms-note">Для длинного ролика — 1280 × 720 px (16:9). Для Reels — 1080 × 1920 px (9:16). PNG, JPG или WEBP.</small></label>`;
     document.body.insertAdjacentHTML('beforeend',`<div class="ilui-quick-modal" id="iluiQuickModal"><form class="ilui-quick-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3 style="margin:0">${title}</h3><button type="button" class="ilui-btn" data-iq-close>×</button></div>${fields}<div class="ilui-quick-error" id="iqError"></div><div class="ilui-quick-actions"><button type="submit" class="ilui-btn" id="iqSave">Добавить</button><button type="button" class="ilui-btn" data-iq-close>Отмена</button></div></form></div>`);
-    const modal=$('#iluiQuickModal');modal.querySelectorAll('[data-iq-close]').forEach(b=>b.onclick=quickModalClose);modal.addEventListener('click',e=>{if(e.target===modal)quickModalClose()});
+    const modal=$('#iluiQuickModal'),quickCard=modal.querySelector('.ilui-quick-card');modal.querySelectorAll('[data-iq-close]').forEach(b=>b.onclick=quickModalClose);modal.addEventListener('click',e=>{if(e.target===modal)quickModalClose()});
+    quickCard?.addEventListener('pointermove',e=>{const r=quickCard.getBoundingClientRect();quickCard.style.setProperty('--ilui-mx',`${e.clientX-r.left}px`);quickCard.style.setProperty('--ilui-my',`${e.clientY-r.top}px`);},{passive:true});
+    quickCard?.addEventListener('pointerleave',()=>{quickCard.style.setProperty('--ilui-mx','50%');quickCard.style.setProperty('--ilui-my','50%');},{passive:true});
     modal.querySelector('form').onsubmit=async e=>{e.preventDefault();const btn=$('#iqSave'),err=$('#iqError');btn.disabled=true;btn.textContent='Сохраняем…';err.textContent='';try{
       const t=$('#iqTitle').value.trim();if(!t)throw Error('Укажи название.');if(!isService&&!safe($('#iqUrl').value.trim()))throw Error('Добавь ссылку на видео (https://).');const file=$('#iqFile').files[0];let image=null;if(file)image=await quickUpload(file);
       if(isService&&!image)throw Error('Для услуги нужно добавить изображение.');
@@ -506,16 +514,44 @@
 
   function installRibbonMotion(){
     const ribbon=$('.ribbon'),stage=ribbon?.closest('.stage');
-    if(!ribbon||!stage||ribbon.dataset.iluiMotion==='2')return;
-    ribbon.dataset.iluiMotion='2';
-    ribbon.addEventListener('pointermove',e=>{if(ribbon.dataset.dragging==='1')return;const r=ribbon.getBoundingClientRect();if(!r.width||!r.height)return;ribbon.style.setProperty('--mx',`${(e.clientX-r.left)/r.width*100}%`);ribbon.style.setProperty('--my',`${(e.clientY-r.top)/r.height*100}%`);},{passive:true});
+    if(!ribbon||!stage||ribbon.dataset.iluiMotion==='3')return;
+    ribbon.dataset.iluiMotion='3';
+    const initialRect=ribbon.getBoundingClientRect(),initialStage=stage.getBoundingClientRect();
+    ribbon.classList.add('ilui-floating-ribbon');
+    // The ribbon is detached from the hero stacking/overflow context. It is an independent page layer.
+    document.body.append(ribbon);
+    const set=(name,value)=>ribbon.style.setProperty(name,String(value),'important');
+    const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+    const stageRect=()=>stage.getBoundingClientRect();
+    const defaultLayout={
+      x:(initialRect.left-initialStage.left)/Math.max(1,initialStage.width),
+      y:(initialRect.top-initialStage.top)/Math.max(1,initialStage.height),
+      w:initialRect.width/Math.max(1,initialStage.width),
+      h:initialRect.height/Math.max(1,initialStage.height)
+    };
+    const toDocumentPoint=(x,y)=>({left:window.scrollX+x,top:window.scrollY+y});
+    const apply=(layout)=>{
+      const sr=stageRect(),vw=Math.max(320,window.innerWidth),vh=Math.max(320,window.innerHeight);
+      const width=clamp(Number(layout.w||defaultLayout.w)*Math.max(1,sr.width),260,Math.max(260,vw-24));
+      const height=clamp(Number(layout.h||defaultLayout.h)*Math.max(1,sr.height),150,Math.max(150,Math.min(vh*.78,window.innerHeight-24)));
+      const desiredLeft=sr.left+window.scrollX+Number(layout.x||0)*sr.width;
+      const desiredTop=sr.top+window.scrollY+Number(layout.y||0)*sr.height;
+      const doc=toDocumentPoint(clamp(desiredLeft-window.scrollX,12,Math.max(12,vw-width-12)),clamp(desiredTop-window.scrollY,12,Math.max(12,vh-height-12)));
+      set('position','absolute');set('z-index','2147482002');set('left',doc.left+'px');set('top',doc.top+'px');set('right','auto');set('bottom','auto');set('width',width+'px');set('height',height+'px');set('min-width','260px');set('min-height','150px');set('max-width','none');set('max-height','none');set('margin','0');set('transform','none');set('translate','none');set('contain','none');set('overflow','visible');set('box-sizing','border-box');
+    };
+    const currentLayout=()=>{
+      const sr=stageRect(),rr=ribbon.getBoundingClientRect();
+      return {x:(rr.left-sr.left)/Math.max(1,sr.width),y:(rr.top-sr.top)/Math.max(1,sr.height),w:rr.width/Math.max(1,sr.width),h:rr.height/Math.max(1,sr.height)};
+    };
+    const save=async()=>{
+      const data=currentLayout();try{localStorage.setItem('ilui-home-ribbon-layout-v1',JSON.stringify(data));}catch(_){}
+      if(sb&&window.ILUI?.isEditorialMode?.()){try{const {error}=await sb.from('settings').upsert({key:'home_portfolio_window',value:data},{onConflict:'key'});if(error)console.warn('Ribbon layout saved locally; cloud save failed:',error.message);}catch(err){console.warn('Ribbon cloud save failed:',err?.message||err);}}
+    };
+    let layout=defaultLayout;try{const local=JSON.parse(localStorage.getItem('ilui-home-ribbon-layout-v1')||'null');if(local&&['x','y','w','h'].every(k=>Number.isFinite(Number(local[k]))))layout=local;}catch(_){}
+    apply(layout);
+    if(sb)sb.from('settings').select('value').eq('key','home_portfolio_window').maybeSingle().then(({data,error})=>{if(!error&&data?.value){layout=data.value;apply(layout);try{localStorage.setItem('ilui-home-ribbon-layout-v1',JSON.stringify(layout));}catch(_){}}}).catch(()=>{});
+    ribbon.addEventListener('pointermove',e=>{if(ribbon.dataset.dragging==='1')return;const r=ribbon.getBoundingClientRect();if(r.width&&r.height){ribbon.style.setProperty('--mx',`${(e.clientX-r.left)/r.width*100}%`);ribbon.style.setProperty('--my',`${(e.clientY-r.top)/r.height*100}%`);}},{passive:true});
     ribbon.addEventListener('pointerleave',()=>{ribbon.style.setProperty('--mx','50%');ribbon.style.setProperty('--my','50%');},{passive:true});
-    const read=()=>{try{const x=JSON.parse(localStorage.getItem('ilui-home-ribbon-layout-v1')||'null');if(x&&Number.isFinite(x.x)&&Number.isFinite(x.y)&&Number.isFinite(x.w)&&Number.isFinite(x.h))apply(x);}catch(_){}};
-    const setRibbonProp=(name,value)=>ribbon.style.setProperty(name,String(value),'important');
-    const apply=x=>{const sw=Math.max(1,stage.clientWidth),sh=Math.max(1,stage.clientHeight);const w=Math.max(270,Math.min(sw*1.22,x.w*sw)),h=Math.max(160,Math.min(sh*.9,x.h*sh));const left=Math.max(-sw*.10,Math.min(sw-w+sw*.10,x.x*sw)),top=Math.max(-sh*.05,Math.min(sh-h+sh*.08,x.y*sh));setRibbonProp('position','absolute');setRibbonProp('left',left+'px');setRibbonProp('top',top+'px');setRibbonProp('right','auto');setRibbonProp('bottom','auto');setRibbonProp('width',w+'px');setRibbonProp('height',h+'px');setRibbonProp('max-width','none');setRibbonProp('max-height','none');setRibbonProp('transform','none');};
-    const save=async()=>{const sr=stage.getBoundingClientRect(),rr=ribbon.getBoundingClientRect();const data={x:(rr.left-sr.left)/Math.max(1,sr.width),y:(rr.top-sr.top)/Math.max(1,sr.height),w:Math.min(1.22,rr.width/Math.max(1,sr.width)),h:Math.min(.9,rr.height/Math.max(1,sr.height))};try{localStorage.setItem('ilui-home-ribbon-layout-v1',JSON.stringify(data));}catch(_){}if(sb&&window.ILUI?.isEditorialMode?.()){try{const {error}=await sb.from('settings').upsert({key:'home_portfolio_window',value:data},{onConflict:'key'});if(error)console.warn('Ribbon layout was saved locally; cloud save failed:',error.message);}catch(err){console.warn('Ribbon cloud save failed:',err?.message||err);}}};
-    read();
-    if(sb){sb.from('settings').select('value').eq('key','home_portfolio_window').maybeSingle().then(({data,error})=>{if(!error&&data?.value){apply(data.value);try{localStorage.setItem('ilui-home-ribbon-layout-v1',JSON.stringify(data.value));}catch(_){}}}).catch(()=>{});}
     const mountControls=()=>{
       const editable=!!window.ILUI?.isEditorialMode?.();
       let move=ribbon.querySelector('.ilui-ribbon-move-handle'),resize=ribbon.querySelector('.ilui-ribbon-resize-handle');
@@ -524,11 +560,12 @@
       move.hidden=!editable;resize.hidden=!editable;
       if(move.dataset.bound==='1')return;move.dataset.bound='1';
       let active=null;
-      const begin=(event,mode)=>{if(!window.ILUI?.isEditorialMode?.())return;event.preventDefault();event.stopPropagation();const rr=ribbon.getBoundingClientRect(),sr=stage.getBoundingClientRect();active={mode,id:event.pointerId,startX:event.clientX,startY:event.clientY,left:rr.left-sr.left,top:rr.top-sr.top,width:rr.width,height:rr.height,stageWidth:sr.width,stageHeight:sr.height};ribbon.dataset.dragging='1';(mode==='move'?move:resize).setPointerCapture?.(event.pointerId);};
-      const update=event=>{if(!active||event.pointerId!==active.id)return;const dx=event.clientX-active.startX,dy=event.clientY-active.startY,sr=stage.getBoundingClientRect();let left=active.left,top=active.top,w=active.width,h=active.height;if(active.mode==='move'){left=Math.max(-sr.width*.10,Math.min(sr.width-w+sr.width*.10,active.left+dx));top=Math.max(-sr.height*.05,Math.min(sr.height-h+sr.height*.08,active.top+dy));}else{w=Math.max(270,Math.min(sr.width*1.22,active.width+dx));h=Math.max(160,Math.min(sr.height*.9,active.height+dy));}setRibbonProp('left',left+'px');setRibbonProp('top',top+'px');setRibbonProp('right','auto');setRibbonProp('bottom','auto');setRibbonProp('width',w+'px');setRibbonProp('height',h+'px');};
+      const begin=(event,mode)=>{if(!window.ILUI?.isEditorialMode?.())return;event.preventDefault();event.stopPropagation();const rr=ribbon.getBoundingClientRect();active={mode,id:event.pointerId,startX:event.clientX,startY:event.clientY,left:rr.left,top:rr.top,width:rr.width,height:rr.height};ribbon.dataset.dragging='1';(mode==='move'?move:resize).setPointerCapture?.(event.pointerId);};
+      const update=event=>{if(!active||event.pointerId!==active.id)return;const dx=event.clientX-active.startX,dy=event.clientY-active.startY,vw=window.innerWidth,vh=window.innerHeight;let left=active.left,top=active.top,width=active.width,height=active.height;if(active.mode==='move'){left=clamp(active.left+dx,12,Math.max(12,vw-active.width-12));top=clamp(active.top+dy,12,Math.max(12,vh-active.height-12));}else{width=clamp(active.width+dx,260,Math.max(260,vw-24));height=clamp(active.height+dy,150,Math.max(150,vh-24));left=clamp(active.left,12,Math.max(12,vw-width-12));top=clamp(active.top,12,Math.max(12,vh-height-12));}const doc=toDocumentPoint(left,top);set('left',doc.left+'px');set('top',doc.top+'px');set('right','auto');set('bottom','auto');set('width',width+'px');set('height',height+'px');};
       const end=async event=>{if(!active)return;if(event&&event.pointerId!==active.id)return;active=null;delete ribbon.dataset.dragging;await save();};
       move.addEventListener('pointerdown',e=>begin(e,'move'));resize.addEventListener('pointerdown',e=>begin(e,'resize'));
-      window.addEventListener('pointermove',update,{passive:false});window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);window.addEventListener('resize',()=>{const v=(()=>{try{return JSON.parse(localStorage.getItem('ilui-home-ribbon-layout-v1')||'null')}catch(_){return null}})();if(v)apply(v);});
+      window.addEventListener('pointermove',update,{passive:false});window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);
+      window.addEventListener('resize',()=>{const v=(()=>{try{return JSON.parse(localStorage.getItem('ilui-home-ribbon-layout-v1')||'null')}catch(_){return null}})()||currentLayout();apply(v);});
     };
     mountControls();window.addEventListener('ilui:admin-mode-change',mountControls);
   }
@@ -542,16 +579,30 @@
       move:'<path d="M14 2 10 6h3v5h-5V8l-4 4 4 4v-3h5v5h-3l4 4 4-4h-3v-5h5v3l4-4-4-4v3h-5V6h3z" fill="url(#cursorGradient)" stroke="rgba(255,255,255,.9)" stroke-width=".8" stroke-linejoin="round"/>',
       resize:'<path d="M4 4v7h2V7.4l5.2 5.2 1.4-1.4L7.4 6H11V4H4Zm16 16h-7v-2h3.6l-5.2-5.2 1.4-1.4 5.2 5.2V13h2v7Z" fill="url(#cursorGradient)" stroke="rgba(255,255,255,.9)" stroke-width=".8" stroke-linejoin="round"/>',
       zoom:'<circle cx="11" cy="11" r="7" fill="none" stroke="url(#cursorGradient)" stroke-width="2.4"/><path d="m16.5 16.5 5 5M11 7.5v7M7.5 11h7" stroke="url(#cursorGradient)" stroke-width="2" stroke-linecap="round"/>',
-      help:'<circle cx="12" cy="12" r="9.5" fill="url(#cursorGradient)"/><path d="M9.6 9a2.5 2.5 0 1 1 4.5 1.5c-1.1 1.2-2.1 1.4-2.1 3" stroke="#101114" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17" r="1" fill="#101114"/>'
+      help:'<circle cx="12" cy="12" r="9.5" fill="url(#cursorGradient)"/><path d="M9.6 9a2.5 2.5 0 1 1 4.5 1.5c-1.1 1.2-2.1 1.4-2.1 3" stroke="#101114" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17" r="1" fill="#101114"/>',
+      wait:'<circle cx="13" cy="17" r="9" fill="none" stroke="url(#cursorGradient)" stroke-width="2.4" stroke-dasharray="38 18"/><path d="M13 12v5l3 2" stroke="url(#cursorGradient)" stroke-width="2" stroke-linecap="round"/>',
+      progress:'<path d="M2 1.5 4.4 29.5 10.1 23.8 14.1 32 18.1 30.1 14.1 21.8 24.2 21.1 2 1.5Z" fill="url(#cursorGradient)" stroke="rgba(255,255,255,.92)" stroke-width="1.15"/><circle cx="21" cy="25" r="5" fill="none" stroke="url(#cursorGradient)" stroke-width="2" stroke-dasharray="18 9"/>',
+      notAllowed:'<circle cx="13" cy="13" r="10" stroke="#e56d70" stroke-width="2"/><path d="m6 6 14 14" stroke="#e56d70" stroke-width="2" stroke-linecap="round"/>',
+      grab:'<path d="M8 13V6a2 2 0 0 1 4 0v5-7a2 2 0 0 1 4 0v8-5a2 2 0 0 1 4 0v9c0 7-5 10-10 7l-5-4a2 2 0 0 1 3-3l2 1" fill="url(#cursorGradient)" stroke="rgba(255,255,255,.9)" stroke-width="1.2" stroke-linejoin="round"/>',
+      grabbing:'<path d="M7 9h14l-2 14H9L7 9Z" fill="url(#cursorGradient)" stroke="rgba(255,255,255,.9)" stroke-width="1.3"/><path d="M11 9V5a2 2 0 0 1 4 0v4" stroke="rgba(255,255,255,.9)" stroke-width="1.4"/>',
+      crosshair:'<circle cx="13" cy="16" r="8" fill="none" stroke="url(#cursorGradient)" stroke-width="1.8"/><path d="M13 3v7M13 22v7M0 16h7M19 16h7" stroke="url(#cursorGradient)" stroke-width="1.7" stroke-linecap="round"/>',
+      copy:'<path d="M7 8V3h14v18h-5M3 8h13v18H3z" fill="none" stroke="url(#cursorGradient)" stroke-width="2" stroke-linejoin="round"/>',
+      alias:'<path d="M2 1.5 4.4 29.5 10.1 23.8 14.1 32 18.1 30.1 14.1 21.8 24.2 21.1 2 1.5Z" fill="url(#cursorGradient)" stroke="rgba(255,255,255,.92)" stroke-width="1.15"/><path d="M20 6h6M23 3v6" stroke="url(#cursorGradient)" stroke-width="1.8" stroke-linecap="round"/>',
+      text:'<path d="M5 4h16M13 4v24M8 28h10" stroke="url(#cursorGradient)" stroke-width="2.2" stroke-linecap="round"/>',
+      zoomIn:'<circle cx="11" cy="11" r="7" fill="none" stroke="url(#cursorGradient)" stroke-width="2.4"/><path d="m16.5 16.5 5 5M11 7.5v7M7.5 11h7" stroke="url(#cursorGradient)" stroke-width="2" stroke-linecap="round"/>',
+      zoomOut:'<circle cx="11" cy="11" r="7" fill="none" stroke="url(#cursorGradient)" stroke-width="2.4"/><path d="m16.5 16.5 5 5M7.5 11h7" stroke="url(#cursorGradient)" stroke-width="2" stroke-linecap="round"/>',
+      colResize:'<path d="m8 5-5 7 5 7M18 5l5 7-5 7M13 2v22" stroke="url(#cursorGradient)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+      rowResize:'<path d="m5 8 7-5 7 5M5 18l7 5 7-5M12 2v22" stroke="url(#cursorGradient)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+      cell:'<path d="M3 3h22v26H3zM14 3v26M3 16h22" fill="none" stroke="url(#cursorGradient)" stroke-width="1.7"/><path d="M8 9h5v5H8z" fill="url(#cursorGradient)"/>'
     };
     const render=state=>{const chosen=icons[state]||icons.arrow;cursor.dataset.state=state;cursor.innerHTML=`<svg viewBox="0 0 28 34" fill="none" aria-hidden="true"><defs><linearGradient id="cursorGradient" x1="2" y1="2" x2="24" y2="30"><stop stop-color="var(--ilui-accent-2,#f0c8d5)"/><stop offset="1" stop-color="var(--ilui-accent,#d9668d)"/></linearGradient></defs>${chosen}<path class="ilui-cursor-spark" d="M22 2v4M20 4h4" stroke="var(--ilui-accent-2,#f0c8d5)" stroke-width="1.1" stroke-linecap="round"/></svg>`;};
     render('arrow');document.body.append(cursor);document.body.classList.add('ilui-blade-cursor-on');
     let raf=0,x=-80,y=-80,lastState='arrow';
-    const move=e=>{x=e.clientX;y=e.clientY;if(!raf)raf=requestAnimationFrame(()=>{cursor.style.setProperty('--cx',`${x-2}px`);cursor.style.setProperty('--cy',`${y-1.5}px`);if(lastState!=='text')cursor.classList.add('is-visible');raf=0;});};
-    const stateFor=target=>{if(target.closest('input,textarea,[contenteditable="true"],select'))return 'text';if(target.closest('[data-zoom],.viewer-stage.zoomed,[data-cursor="zoom"]'))return 'zoom';if(target.closest('[data-help],.help,[data-cursor="help"]'))return 'help';if(target.closest('[data-move],.ilui-ed-head,.ilui-editor-selected,[data-cursor="move"]'))return 'move';if(target.closest('[data-resize],.ilui-editor-handle,[data-cursor="resize"]'))return 'resize';if(target.closest('a,button,[role="button"],summary'))return 'pointer';return 'arrow';};
-    const updateState=e=>{const next=stateFor(e.target);if(next===lastState)return;lastState=next;render(next);if(next==='text')cursor.classList.remove('is-visible');else cursor.classList.add('is-visible');};
+    const move=e=>{x=e.clientX;y=e.clientY;if(!raf)raf=requestAnimationFrame(()=>{cursor.style.setProperty('--cx',`${x-2}px`);cursor.style.setProperty('--cy',`${y-1.5}px`);cursor.classList.add('is-visible');raf=0;});};
+    const stateFor=target=>{if(!(target instanceof Element))return 'arrow';const custom=target.closest('[data-cursor]')?.getAttribute('data-cursor');if(custom&&icons[custom])return custom;if(target.closest('input,textarea,[contenteditable="true"],select'))return 'text';if(target.closest('[aria-busy="true"],.is-loading,.loading,[data-loading="true"]'))return 'wait';if(target.closest(':disabled,[aria-disabled="true"]'))return 'notAllowed';if(target.closest('[data-zoom-in]'))return 'zoomIn';if(target.closest('[data-zoom-out]'))return 'zoomOut';if(target.closest('[data-zoom],.viewer-stage.zoomed'))return 'zoom';if(target.closest('[data-help],.help'))return 'help';if(target.closest('[data-cursor="crosshair"]'))return 'crosshair';if(target.closest('[data-move],.ilui-ed-head,.ilui-editor-selected'))return target.closest('[data-dragging="1"]')?'grabbing':'move';if(target.closest('[data-resize],.ilui-editor-handle'))return 'resize';if(target.closest('[draggable="true"]'))return 'grab';if(target.closest('[data-copy],a[download]'))return 'copy';if(target.closest('td,th,[role="gridcell"]'))return 'cell';if(target.closest('[data-cursor="colResize"],.col-resize'))return 'colResize';if(target.closest('[data-cursor="rowResize"],.row-resize'))return 'rowResize';if(target.closest('[data-cursor="alias"],.alias-link'))return 'alias';if(target.closest('a,button,[role="button"],summary,label'))return 'pointer';return 'arrow';};
+    const updateState=e=>{const next=stateFor(e.target);if(next===lastState)return;lastState=next;render(next);cursor.classList.add('is-visible');};
     document.addEventListener('pointermove',move,{passive:true});document.addEventListener('pointerover',updateState,true);document.addEventListener('pointerdown',()=>cursor.classList.add('is-pressed'),true);document.addEventListener('pointerup',()=>cursor.classList.remove('is-pressed'),true);document.addEventListener('pointercancel',()=>cursor.classList.remove('is-pressed'),true);
-    window.addEventListener('blur',()=>cursor.classList.remove('is-visible','is-pressed'));window.addEventListener('pointerleave',()=>cursor.classList.remove('is-visible'));document.addEventListener('pointerleave',()=>cursor.classList.remove('is-visible'));document.addEventListener('pointerenter',()=>{if(lastState!=='text')cursor.classList.add('is-visible')});document.addEventListener('mousemove',e=>{if(!raf)move(e);},{passive:true});
+    window.addEventListener('blur',()=>cursor.classList.remove('is-visible','is-pressed'));window.addEventListener('pointerleave',()=>cursor.classList.remove('is-visible'));document.addEventListener('pointerleave',()=>cursor.classList.remove('is-visible'));document.addEventListener('pointerenter',()=>{cursor.classList.add('is-visible')});document.addEventListener('mousemove',e=>{if(!raf)move(e);},{passive:true});
     if(matchMedia('(prefers-reduced-motion: reduce)').matches)cursor.classList.add('is-reduced-motion');
   }
 

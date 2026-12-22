@@ -410,3 +410,97 @@ body{font-family:var(--b,'Manrope',system-ui,sans-serif);}
 #au .ilui-profile-role-request select.ilui-badge-role-select option{background:#181818!important;color:#fff!important;}
 :root[data-theme="light"] #au .ilui-profile-role-request select.ilui-badge-role-select,:root[data-theme="light"] #au .ilui-profile-role-request select.ilui-badge-role-select option{background:#fff!important;color:#171513!important;}
 #au .ilui-profile-actions #go{min-width:136px!important;min-height:44px!important;padding-inline:22px!important;}
+
+
+/* ILUI 10.9.9 — targeted UI polish. Keep Motion Original typography and current color themes. */
+/* Role labels: semantic text must remain visible inside gradient badge shells. */
+.ilui-review-role .ilui-role-label,
+.ilui-profile-badge .ilui-role-label{
+  display:inline-block!important;visibility:visible!important;opacity:1!important;
+  color:inherit!important;-webkit-text-fill-color:currentColor!important;
+  background:none!important;-webkit-background-clip:border-box!important;
+  font:inherit!important;line-height:1!important;white-space:nowrap!important;
+  position:relative!important;z-index:2!important;text-shadow:none!important;
+}
+.ilui-review-role-client,.ilui-profile-badge.ilui-role-client{color:#25111b!important;min-width:48px;justify-content:center}
+.ilui-review-role-critic,.ilui-profile-badge.ilui-role-critic{color:#17212a!important;min-width:48px;justify-content:center}
+.ilui-review-role-author,.ilui-profile-badge.ilui-role-author{min-width:52px;justify-content:center}
+.ilui-review-role-moderator,.ilui-profile-badge.ilui-role-moderator{min-width:72px;justify-content:center}
+.ilui-review-role-critic::before,.ilui-review-role-critic::after,.ilui-profile-badge.ilui-role-critic::before,.ilui-profile-badge.ilui-role-critic::after{--role-glow:#b6cbd8!important;background:#dce8ef!important;box-shadow:0 0 8px 2px #b6cbd8!important}
+.ilui-role-name-critic>span:first-child,.ilui-profile-name-critic .ilui-role-display-name{background:linear-gradient(100deg,#ecf1f5,#a5b7c2,#f0f4f7,#7d929e);background-size:240% 100%;background-clip:text;-webkit-background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent!important;font-weight:900!important;animation:ilui-role-name-shimmer 7.5s linear infinite}
+.ilui-role-name-critic>span:first-child::after{content:"";position:absolute;right:-4px;top:0;width:3px;height:3px;border-radius:50%;background:#c9d8e1;box-shadow:0 0 8px #c9d8e1;animation:ilui-name-dust 3s ease-in-out infinite;pointer-events:none}
+.ilui-role-liked-critic,.ilui-role-disliked-critic{background:linear-gradient(100deg,#eef3f6,#9badb9,#dce6ec,#718592);background-size:220% 100%;background-clip:text;-webkit-background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent!important;animation:ilui-role-letter-shimmer 7.5s linear infinite!important;position:relative!important;font-family:'Cinzel',Georgia,serif!important;font-weight:900!important;letter-spacing:.1em!important}
+.ilui-role-liked-critic::after,.ilui-role-disliked-critic::after{content:"✦";position:absolute;right:-8px;top:-4px;color:#cbd9e1;-webkit-text-fill-color:#cbd9e1;font-size:8px;filter:drop-shadow(0 0 5px #aabfcb);animation:ilui-name-dust 3s ease-in-out infinite}
+
+/* Reviews: avatar stays in the first column; name, verified mark and date align to its right. */
+.rv.ilui-review-card>.ilui-review-author{display:flex!important;align-items:flex-start!important;justify-content:flex-start!important;gap:12px!important;min-width:0!important}
+.rv.ilui-review-card>.ilui-review-author>.ilui-review-avatar-column,
+.ilui-reply-main>.ilui-review-avatar-column{flex:0 0 58px!important;width:58px!important;min-width:58px!important;max-width:58px!important;margin:0!important;align-items:center!important}
+.rv.ilui-review-card>.ilui-review-author>.ilui-review-avatar-column>.ilui-review-user.is-avatar,
+.ilui-reply-main>.ilui-review-avatar-column>.ilui-review-user.is-avatar{width:48px!important;height:48px!important;flex:0 0 48px!important;border-radius:50%!important;overflow:hidden!important}
+.rv.ilui-review-card>.ilui-review-author>.ilui-review-author-meta{display:flex!important;align-items:center!important;justify-content:flex-start!important;flex:1 1 auto!important;min-width:0!important;gap:8px!important;flex-wrap:wrap!important;padding:7px 0 0!important;overflow:visible!important}
+.ilui-review-user-name{display:inline-flex!important;align-items:center!important;gap:6px!important;max-width:100%!important;font-size:15px!important;line-height:1.25!important;font-weight:800!important;white-space:normal!important;text-align:left!important}
+.ilui-review-user-name>span:first-child{font-size:inherit!important;font-weight:inherit!important;line-height:inherit!important}
+.ilui-review-author-meta time,.ilui-reply-meta time{display:inline-flex!important;align-items:center!important;flex:0 0 auto!important;margin:0!important;font-size:11px!important;line-height:1.3!important}
+.ilui-review-author-meta .ilui-verified-tick,.ilui-reply-meta .ilui-verified-tick{display:inline-grid!important;flex:0 0 16px!important;vertical-align:middle!important;margin:0!important}
+.ilui-reply-main{display:flex!important;align-items:flex-start!important;gap:12px!important}
+.ilui-reply-content{flex:1 1 auto!important;min-width:0!important;padding:5px 0 0!important}
+.ilui-reply-meta{display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:wrap!important;min-width:0!important}
+.ilui-reply-meta .ilui-review-user-name{font-size:14px!important}
+.ilui-review-role{margin-top:2px!important}
+
+/* Privileged reaction notes: CRITIC is a role label, not a face-chip. */
+.ilui-role-liked-note,.ilui-role-disliked-note{display:flex!important;align-items:center!important;gap:5px!important;flex-wrap:wrap!important;min-height:17px}
+.ilui-role-liked-note .ilui-role-liked-critic,.ilui-role-disliked-note .ilui-role-disliked-critic{font-size:10px!important}
+
+/* Detached hero ribbon: not clipped by #hero/.stage ancestors and always above hero artwork. */
+body>.ribbon.ilui-floating-ribbon{position:absolute!important;z-index:2147483000!important;display:flex!important;flex-direction:column!important;overflow:visible!important;contain:none!important;clip-path:none!important;max-width:none!important;max-height:none!important;isolation:isolate!important;box-sizing:border-box!important;border-radius:24px!important;transform:none!important;}
+body>.ribbon.ilui-floating-ribbon .rtrack{display:flex!important;align-items:center!important;gap:12px!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;box-sizing:border-box!important;overflow-x:auto!important;overflow-y:hidden!important;padding:14px!important;scrollbar-width:thin!important;overscroll-behavior-x:contain!important}
+body>.ribbon.ilui-floating-ribbon .rc{flex:0 0 auto!important;max-height:100%!important}
+body>.ribbon.ilui-floating-ribbon .ilui-ribbon-move-handle{position:absolute!important;left:12px!important;top:10px!important;z-index:20!important;cursor:grab!important;touch-action:none!important;align-items:center!important;gap:7px!important;padding:6px 10px!important;border-radius:999px!important;background:#111b!important;border:1px solid #ffffff30!important;color:#fff!important}
+body>.ribbon.ilui-floating-ribbon .ilui-ribbon-resize-handle{position:absolute!important;right:7px!important;bottom:7px!important;z-index:21!important;width:30px!important;height:30px!important;display:grid!important;place-items:center!important;cursor:nwse-resize!important;touch-action:none!important;background:#111c!important;border:1px solid #ffffff45!important;border-radius:10px!important;color:#fff!important}
+body>.ribbon.ilui-floating-ribbon .ilui-ribbon-resize-handle svg{width:17px!important;height:17px!important}
+body>.ribbon.ilui-floating-ribbon .ilui-ribbon-move-handle[hidden],body>.ribbon.ilui-floating-ribbon .ilui-ribbon-resize-handle[hidden]{display:none!important}
+body>.ribbon.ilui-floating-ribbon .pi,
+#worksGrid .portfolio-work-thumb .portfolio-work-play{position:absolute!important;right:10px!important;bottom:10px!important;left:auto!important;top:auto!important;width:20px!important;height:20px!important;min-width:20px!important;min-height:20px!important;display:grid!important;place-items:center!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;color:#fff!important;z-index:5!important;pointer-events:none!important}
+body>.ribbon.ilui-floating-ribbon .pi svg,#worksGrid .portfolio-work-thumb .portfolio-work-play svg{width:19px!important;height:19px!important;filter:drop-shadow(0 1px 4px #000c)!important}
+#worksGrid[data-current-filter="reel"]{grid-template-columns:repeat(auto-fill,minmax(140px,176px))!important;justify-content:center!important;align-items:start!important;gap:12px!important;column-gap:12px!important;row-gap:14px!important}
+#worksGrid[data-current-filter="reel"] .portfolio-work-card.is-vertical{width:100%!important;max-width:176px!important;min-width:0!important;margin:0!important}
+#worksGrid[data-current-filter="reel"] .portfolio-work-card.is-vertical .portfolio-work-thumb{width:100%!important;aspect-ratio:9/16!important;height:auto!important;max-height:none!important}
+#worksGrid[data-current-filter="reel"] .portfolio-work-card.is-vertical .portfolio-work-thumb img{width:100%!important;height:100%!important;object-fit:cover!important}
+#worksGrid[data-current-filter="reel"] .work-add,#worksGrid[data-current-filter="reel"] .ilui-inline-add.work-add{width:100%!important;max-width:176px!important;min-width:0!important;min-height:0!important;height:auto!important;aspect-ratio:9/16!important;align-self:start!important;grid-column:auto!important}
+
+/* Service quick-add: glass panel with a cursor-following soft highlight. */
+.ilui-quick-modal{background:rgba(3,5,8,.58)!important;backdrop-filter:blur(18px) saturate(125%)!important}
+.ilui-quick-card{position:relative!important;isolation:isolate!important;overflow:hidden!important;background:linear-gradient(145deg,rgba(29,34,39,.78),rgba(12,16,21,.83))!important;border:1px solid rgba(225,205,171,.34)!important;backdrop-filter:blur(28px) saturate(145%)!important;box-shadow:0 28px 90px #0009,inset 0 1px 0 #ffffff24!important}
+.ilui-quick-card::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(260px circle at var(--ilui-mx,50%) var(--ilui-my,50%),rgba(232,199,146,.17),transparent 72%);opacity:.95;transition:opacity .2s ease}
+.ilui-quick-card>*{position:relative;z-index:1}
+.ilui-quick-card h3{color:#f4e8d3;text-shadow:0 1px 16px #0008}
+
+/* Header right actions: same baseline, consistent gap and no scroll drift. */
+#iluiHeaderActions{position:fixed!important;top:17px!important;right:28px!important;z-index:2147483001!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-end!important;gap:30px!important;min-height:38px!important;width:auto!important;max-width:calc(100vw - 30px)!important;white-space:nowrap!important;pointer-events:auto!important}
+#iluiHeaderActions #auBtn,#iluiHeaderActions #tgTop{position:static!important;inset:auto!important;float:none!important;transform:none!important;translate:none!important;margin:0!important;align-self:center!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:34px!important;line-height:1.2!important;white-space:nowrap!important;flex:0 0 auto!important}
+#iluiHeaderActions #auBtn{order:1!important}
+#iluiHeaderActions #tgTop{order:2!important}
+@media(max-width:760px){#iluiHeaderActions{top:10px!important;right:12px!important;gap:12px!important;min-height:32px!important}}
+
+/* Smooth out hero character hover and return motion. */
+#hero .stage #base,#hero .stage #hand{transition:translate .58s cubic-bezier(.2,.75,.2,1),scale .58s cubic-bezier(.2,.75,.2,1)!important;will-change:translate,scale!important}
+
+/* Flags on Preview and Order pages; SVG artwork is used instead of OS emoji glyphs. */
+.ilui-page-language-switcher{display:inline-flex!important;align-items:center!important;gap:7px!important;margin-left:auto!important;flex:0 0 auto!important}
+.ilui-page-lang-button{width:34px!important;height:27px!important;display:grid!important;place-items:center!important;padding:3px!important;border:1px solid transparent!important;border-radius:8px!important;background:transparent!important;opacity:.7!important;transition:transform .22s ease,opacity .22s ease,box-shadow .22s ease,border-color .22s ease!important;cursor:pointer!important}
+.ilui-page-lang-button svg{width:27px!important;height:18px!important;border-radius:3px!important;display:block!important;box-shadow:0 1px 4px #0008!important}
+.ilui-page-lang-button:hover{opacity:1!important;transform:translateY(-1px) scale(1.06)!important}
+.ilui-page-lang-button.is-active{opacity:1!important;border-color:var(--ilui-accent,#c6a16b)!important;box-shadow:0 0 0 2px var(--ilui-soft,#ffffff18),0 0 15px var(--ilui-glow,#c6a16b33)!important;animation:iluiFlagPulse 3.2s ease-in-out infinite}
+@keyframes iluiFlagPulse{0%,100%{filter:drop-shadow(0 0 1px var(--ilui-glow,#c6a16b22))}50%{filter:drop-shadow(0 0 7px var(--ilui-glow,#c6a16b66))}}
+@media(max-width:540px){.ilui-page-language-switcher{gap:4px!important}.ilui-page-lang-button{width:30px!important;height:25px!important}}
+
+/* Keep text caret as an actual I-beam while the custom SVG shows the themed text-cursor glyph. */
+@media(hover:hover) and (pointer:fine){body.ilui-blade-cursor-on input,body.ilui-blade-cursor-on textarea,body.ilui-blade-cursor-on select,body.ilui-blade-cursor-on [contenteditable="true"]{cursor:none!important}}
+.ilui-blade-cursor[data-state="wait"] svg,.ilui-blade-cursor[data-state="progress"] svg{animation:iluiCursorTurn 1.25s linear infinite}
+.ilui-blade-cursor[data-state="grab"]{filter:drop-shadow(0 3px 6px var(--ilui-glow,#0008))}
+.ilui-blade-cursor[data-state="notAllowed"]{filter:drop-shadow(0 2px 5px #d45b5b88)}
+@keyframes iluiCursorTurn{to{rotate:360deg}}
+@media(prefers-reduced-motion:reduce){.ilui-page-lang-button.is-active,.ilui-blade-cursor[data-state="wait"] svg,.ilui-blade-cursor[data-state="progress"] svg{animation:none!important}#hero .stage #base,#hero .stage #hand{transition:none!important}}
+.ilui-blade-cursor[data-state="text"]{opacity:1!important;}
