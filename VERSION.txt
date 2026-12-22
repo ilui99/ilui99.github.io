@@ -1,1 +1,1 @@
-ILUI STUDIO 10.9.17 — custom PNG stage objects and animation support
+ILUI STUDIO 10.9.18 — stable build, Adobe stage logos removed
