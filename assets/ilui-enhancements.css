@@ -559,3 +559,75 @@ body>.ribbon.ilui-floating-ribbon>.arr.l{left:8px!important}body>.ribbon.ilui-fl
 /* Add-work tile follows the active video format: vertical tab 9:16, horizontal tab 16:9. */
 #worksGrid>.work-add.is-vertical{width:min(100%,210px)!important;min-height:0!important;aspect-ratio:9/16!important;justify-self:center!important;align-self:start!important}
 #worksGrid>.work-add.is-horizontal{width:100%!important;min-height:0!important;aspect-ratio:16/9!important;justify-self:stretch!important;align-self:start!important}
+
+
+/* ILUI 10.9.11 — final interaction/layout correction layer. */
+/* Portfolio window: one consistent media height, stable titles, clipped glass highlight. */
+body>.ribbon.ilui-floating-ribbon{z-index:9800!important;overflow:hidden!important;isolation:isolate!important;clip-path:inset(0 round 22px)!important;contain:paint!important;}
+body>.ribbon.ilui-floating-ribbon::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.15),transparent 72%);opacity:0;transition:opacity .32s ease;}
+body>.ribbon.ilui-floating-ribbon:hover::before{opacity:1;}
+body>.ribbon.ilui-floating-ribbon>.rtrack{position:relative!important;z-index:1!important;align-items:stretch!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-behavior:smooth!important;scroll-snap-type:x proximity!important;padding:14px 42px 12px!important;}
+body>.ribbon.ilui-floating-ribbon>.rtrack>.rc{display:flex!important;flex:0 0 auto!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:8px!important;width:clamp(126px,11vw,168px)!important;height:206px!important;min-height:206px!important;max-height:206px!important;overflow:hidden!important;scroll-snap-align:start!important;text-align:left!important;}
+body>.ribbon.ilui-floating-ribbon>.rtrack>.rc .th{position:relative!important;display:block!important;flex:0 0 174px!important;width:100%!important;height:174px!important;min-height:174px!important;max-height:174px!important;aspect-ratio:auto!important;overflow:hidden!important;border-radius:13px!important;}
+body>.ribbon.ilui-floating-ribbon>.rtrack>.rc .th img{position:absolute!important;inset:0!important;display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;}
+body>.ribbon.ilui-floating-ribbon>.rtrack>.rc>b{display:block!important;position:relative!important;z-index:2!important;flex:0 0 auto!important;width:100%!important;min-height:18px!important;margin:0!important;padding:0 2px!important;overflow:hidden!important;color:var(--ilui-text,#fff)!important;font:650 11px/1.45 var(--b,Manrope,sans-serif)!important;text-overflow:ellipsis!important;white-space:nowrap!important;text-align:left!important;}
+body>.ribbon.ilui-floating-ribbon>.rtrack>.rc{transition:transform .42s cubic-bezier(.2,.75,.2,1),filter .42s ease!important;transform:translateY(0)!important;}
+body>.ribbon.ilui-floating-ribbon>.rtrack>.rc:hover{transform:translateY(-5px)!important;filter:brightness(1.06)!important;}
+body>.ribbon.ilui-floating-ribbon>.rtrack>.rc .pi{right:9px!important;bottom:9px!important;left:auto!important;top:auto!important;width:18px!important;height:18px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#fff!important;}
+body>.ribbon.ilui-floating-ribbon>.rtrack>.rc .pi svg{width:18px!important;height:18px!important;fill:#fff!important;filter:drop-shadow(0 1px 3px #000b)!important;}
+body>.ribbon.ilui-floating-ribbon>.arr{z-index:5!important;display:grid!important;place-items:center!important;width:26px!important;height:38px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:var(--ilui-text,#fff)!important;opacity:.82!important;transition:transform .22s ease,opacity .22s ease!important;}
+body>.ribbon.ilui-floating-ribbon>.arr:hover{opacity:1!important;transform:translateY(-50%) translateX(var(--arr-nudge,0)) scale(1.08)!important;}
+body>.ribbon.ilui-floating-ribbon>.arr.l{--arr-nudge:-2px!important;left:8px!important}body>.ribbon.ilui-floating-ribbon>.arr.n{--arr-nudge:2px!important;right:8px!important}
+body>.ribbon.ilui-floating-ribbon>.arr svg{width:21px!important;height:21px!important;stroke:currentColor!important;stroke-width:1.8!important;fill:none!important;}
+:root[data-theme="light"] body>.ribbon.ilui-floating-ribbon::before{background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.52),transparent 72%)}
+/* Keep the glass window above hero artwork but below every editor / modal surface. */
+#iluiEditorToolbar,#iluiEditorSaveDock,.ilui-editor-save-dock,#set,#au,.ilui-quick-modal,.ilui-review-profile-modal{z-index:2147483000!important;}
+/* The custom cursor replaces every browser cursor, including editor drag/resize handles and settings controls. */
+@media(hover:hover) and (pointer:fine){body.ilui-blade-cursor-on,body.ilui-blade-cursor-on *{cursor:none!important;}body.ilui-blade-cursor-on input,body.ilui-blade-cursor-on textarea,body.ilui-blade-cursor-on [contenteditable="true"]{caret-color:var(--ilui-text,#fff)!important;}}
+.ilui-blade-cursor{width:22px!important;height:27px!important;will-change:transform!important;transition:opacity .12s ease!important;}
+.ilui-blade-cursor svg{width:22px!important;height:27px!important;overflow:visible!important;}
+/* Reviews: ordinary members stay regular; staff / role-bearing accounts get emphasis. */
+.ilui-review-user-name{font-weight:500!important;}
+.ilui-review-user-name.ilui-role-name-author,.ilui-review-user-name.ilui-role-name-moderator,.ilui-review-user-name.ilui-role-name-client,.ilui-review-user-name.ilui-role-name-critic{font-weight:800!important;}
+.ilui-review-user-name .ilui-verified-tick{width:15px!important;height:15px!important;min-width:15px!important;min-height:15px!important;flex:0 0 15px!important;border-radius:50%!important;aspect-ratio:1/1!important;display:inline-grid!important;place-items:center!important;line-height:1!important;font-size:9px!important;margin-inline:2px!important;vertical-align:middle!important;}
+.ilui-review-author-meta,.ilui-reply-meta{column-gap:9px!important;row-gap:5px!important;}
+.ilui-review-author-meta time,.ilui-reply-meta time{white-space:nowrap!important;}
+/* Avatar crop stays visually responsive while dragging, rather than moving only the hidden crop values. */
+#au .ilui-avatar-crop-stage{background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.1),rgba(8,10,13,.96))!important;touch-action:none!important;user-select:none!important;cursor:grab!important;}
+#au .ilui-avatar-crop-stage img{display:block!important;opacity:1!important;visibility:visible!important;object-fit:cover!important;transform-origin:center center!important;transition:none!important;}
+#au .ilui-avatar-crop-stage>span{z-index:2!important;pointer-events:none!important;text-shadow:0 1px 8px #000!important;}
+#au .ilui-avatar-crop-stage.is-dragging img{filter:brightness(1.06)!important;}
+/* Settings and editor controls use the same restrained glass language. */
+#gear,#set,.ilui-editor-toolbar,.ilui-editor-save-dock{border:1px solid color-mix(in srgb,var(--ilui-border,rgba(255,255,255,.2)) 70%,transparent)!important;border-radius:18px!important;backdrop-filter:blur(24px) saturate(145%)!important;-webkit-backdrop-filter:blur(24px) saturate(145%)!important;box-shadow:0 18px 54px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.08)!important;}
+#set button,#set select,#set input,#set .ilui-btn,.ilui-editor-toolbar button,.ilui-editor-save-dock button{border-radius:11px!important;transition:background .2s ease,border-color .2s ease,transform .2s cubic-bezier(.2,.7,.2,1)!important;}
+#set button:hover,#set .ilui-btn:hover,.ilui-editor-toolbar button:hover,.ilui-editor-save-dock button:hover{transform:translateY(-1px)!important;}
+#iluiAdminModeToggle[data-identity="MODERATOR"] .ilui-mode-label.is-user,#iluiAdminModeToggle:not(.is-admin-active) .ilui-mode-label{color:#d9dde3!important;}
+/* File picker button is localized by the site's language dictionary. */
+input[type="file"]::file-selector-button{font:600 12px/1.2 var(--b,Manrope,sans-serif)!important;border:1px solid var(--ilui-border,rgba(255,255,255,.2))!important;border-radius:9px!important;padding:8px 11px!important;margin-right:10px!important;background:rgba(255,255,255,.08)!important;color:inherit!important;}
+
+input[type="file"]{color:transparent!important;max-width:100%!important;}
+input[type="file"]::file-selector-button{color:var(--ilui-text,#fff)!important;}
+.ilui-file-status{display:block!important;margin-top:5px!important;color:var(--ilui-muted,#999)!important;font:500 11px/1.45 var(--b,Manrope,sans-serif)!important;overflow-wrap:anywhere!important;}
+
+.ilui-media-manager{position:fixed!important;inset:0!important;z-index:2147483200!important;display:grid!important;place-items:center!important;padding:20px!important;background:rgba(4,6,9,.62)!important;backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important;}
+.ilui-media-manager-card{width:min(900px,96vw)!important;max-height:min(88vh,900px)!important;overflow:auto!important;padding:20px!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:22px!important;background:linear-gradient(145deg,rgba(30,34,40,.94),rgba(12,15,19,.96))!important;box-shadow:0 28px 100px #0009,inset 0 1px #ffffff16!important;color:#f4f3f1!important;}
+.ilui-media-manager-card>header{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;margin-bottom:14px!important;}
+.ilui-media-manager-card>header small{font-size:9px!important;letter-spacing:.18em!important;opacity:.62!important;}
+.ilui-media-manager-card>header h3{margin:3px 0 0!important;font:700 18px/1.25 var(--h,Unbounded,sans-serif)!important;}
+.ilui-media-manager-card nav{display:flex!important;gap:8px!important;margin:12px 0 16px!important;}
+.ilui-media-manager-card nav button,.ilui-media-close{border:1px solid #ffffff20!important;border-radius:11px!important;padding:9px 14px!important;background:#ffffff08!important;color:inherit!important;}
+.ilui-media-manager-card nav button.is-active{background:rgba(255,255,255,.14)!important;border-color:#ffffff38!important;}
+.ilui-media-close{width:36px!important;height:36px!important;padding:0!important;font-size:22px!important;}
+.ilui-media-manager-content{min-height:120px!important;}
+
+.ilui-media-manager-trigger{position:relative!important;z-index:10001!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;margin-left:8px!important;padding:8px 13px!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:12px!important;background:rgba(255,255,255,.07)!important;color:var(--ilui-text,#fff)!important;font:650 11px/1 var(--b,Manrope,sans-serif)!important;backdrop-filter:blur(14px)!important;}
+.ilui-media-manager-trigger[hidden]{display:none!important;}
+@media(max-width:650px){.ilui-media-manager-card{padding:14px!important;max-height:92vh!important}.ilui-media-manager-card nav{flex-wrap:wrap!important}}
+
+.ilui-review-thread-actions button::before,.ilui-review-thread-actions button::after,.ilui-reply-actions button::before,.ilui-reply-actions button::after{content:none!important;display:none!important;}
+.ilui-review-thread-actions button,.ilui-reply-actions button{box-shadow:none!important;}
+body>.ribbon.ilui-floating-ribbon>.arr{font:400 26px/1 var(--b,Manrope,sans-serif)!important;}
+#iluiAdminModeToggle[data-identity="MODERATOR"]:not(.is-admin-active){background:linear-gradient(145deg,rgba(230,234,239,.92),rgba(154,164,176,.86))!important;border:1px solid rgba(255,255,255,.6)!important;color:#252a31!important;box-shadow:0 5px 18px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.8)!important;}
+#iluiAdminModeToggle[data-identity="MODERATOR"]:not(.is-admin-active) .ilui-mode-label{color:#252a31!important;-webkit-text-fill-color:#252a31!important;font-weight:750!important;}
+/* Review body copy aligns beneath the author text column, not beneath the avatar. */
+.rv.ilui-review-card>.ilui-review-content{margin-left:70px!important;min-width:0!important;}

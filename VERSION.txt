@@ -1,3 +1,2 @@
-ILUI STUDIO 10.9.10 — Full Fix Pack
-Visual baseline: Motion Original from 10.9.4
-Base: ILUI 10.9.9.1 targeted polish + 10.9.9.2 small cursor
+ILUI STUDIO 10.9.11 — Portfolio Glass & Scoped Moderator Fix
+Based on 10.9.10 full fixpack.
