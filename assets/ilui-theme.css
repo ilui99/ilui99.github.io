@@ -1596,3 +1596,10 @@ html.ilui-booting body{opacity:0;visibility:hidden}html:not(.ilui-booting) body{
 :root[data-theme="light"] .ilui-editor-toolbar .ed-group strong{color:var(--ilui-accent,#9a642f)!important}
 :root[data-theme="light"] .ilui-editor-toolbar button,:root[data-theme="light"] .ilui-editor-toolbar label{color:#171513!important;background:#f4f1eb!important;border-color:#17151320!important}
 
+
+
+/* ILUI 10.9.6 hotfix1: restore visible settings control and native pointer. */
+#gear{position:fixed!important;left:16px!important;right:auto!important;bottom:calc(16px + env(safe-area-inset-bottom,0px))!important;display:grid!important;place-items:center!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;z-index:2147482000!important}
+#set{z-index:2147482001!important}
+@media(max-width:860px){#gear{left:14px!important;right:auto!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important}}
+/* Native cursor remains active and precise; no CSS cursor:none is enabled without the overlay. */
