@@ -1,4 +1,2 @@
-ILUI STUDIO 10.9.7 — RESTORATION HOTFIX
-Base: ILUI STUDIO 10.9.6 hotfix1
-Motion Original typography baseline: restored from ILUI STUDIO 10.9.4
-No SQL migration. No auth/session storage clearing.
+ILUI STUDIO 10.9.8-stability6 — focused stability patch
+Visual baseline: Motion Original from 10.9.4

@@ -1459,15 +1459,6 @@ html.ilui-booting body{opacity:1!important;visibility:visible!important}html:not
 
 
 /* ILUI 10.9.4 — global visual styles, resizing, responsive portfolio and accessible cursor. */
-:root[data-visual-style="gothic"]{--ilui-accent:#a58ab8;--ilui-accent-2:#e0c6ef;--ilui-accent-rgb:165,138,184;--ilui-soft:#a58ab833;--ilui-glow:#a58ab866;--ilui-motion-ease:cubic-bezier(.16,.82,.2,1)}
-:root[data-visual-style="gothic"] body{background-image:radial-gradient(850px 520px at 78% 0,rgba(107,70,132,.17),transparent),radial-gradient(700px 520px at 10% 75%,rgba(91,35,57,.13),transparent)!important}
-:root[data-visual-style="prism"]{--ilui-accent:#7a74ed;--ilui-accent-2:#68d7d1;--ilui-accent-rgb:122,116,237;--ilui-soft:#8b79ed38;--ilui-glow:#8b79ed75}
-:root[data-visual-style="prism"] .btn,:root[data-visual-style="prism"] .sb,:root[data-visual-style="prism"] .ilui-work-tab.is-active{background:linear-gradient(105deg,#8a6cf0,#e26bb5,#56cbd0)!important;border-color:transparent!important;color:#fff!important}
-:root[data-visual-style="monarch"]{--ilui-accent:#b9945b;--ilui-accent-2:#f1ddb0;--ilui-accent-rgb:185,148,91;--ilui-soft:#b9945b2c;--ilui-glow:#b9945b70;--ilui-motion-ease:cubic-bezier(.2,.68,.18,1)}
-:root[data-visual-style="monarch"] .btn,:root[data-visual-style="monarch"] .sb{background:linear-gradient(110deg,#9b7747,#e5ce9c)!important;color:#21180d!important;border-color:#e8d3a8!important}
-:root[data-visual-style="neon-pulse"]{--ilui-accent:#30d8de;--ilui-accent-2:#e05be9;--ilui-accent-rgb:48,216,222;--ilui-soft:#30d8de38;--ilui-glow:#30d8de80}
-:root[data-visual-style="neon-pulse"] body{background-image:radial-gradient(800px 500px at 80% 5%,#e05be923,transparent),radial-gradient(700px 500px at 10% 70%,#30d8de18,transparent)!important}
-:root[data-visual-style="neon-pulse"] .btn,:root[data-visual-style="neon-pulse"] .sb{background:linear-gradient(105deg,#29cdd6,#b34be4)!important;color:#080a12!important;border-color:transparent!important}
 
 /* Keep the hero carousel above the character while allowing safe manual resizing. */
 #hero.hero{overflow:visible!important}
@@ -1512,7 +1503,7 @@ html.ilui-booting body{opacity:1!important;visibility:visible!important}html:not
 .ilui-auth-secondary{background:transparent!important;color:var(--ilui-page-muted,#aaa)!important;border:1px solid transparent!important}
 :root[data-theme="light"] .ilui-auth-secondary{color:#5e554b!important}
 
-@media(prefers-reduced-motion:reduce){:root[data-visual-style] *,#hero .stage .ribbon,.ilui-blade-cursor::before,.ilui-blade-cursor::after{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){#hero .stage .ribbon,.ilui-blade-cursor::before,.ilui-blade-cursor::after{animation:none!important;transition:none!important}}
 
 
 
@@ -1556,10 +1547,6 @@ html.ilui-booting body{opacity:1!important;visibility:visible!important}html:not
 .ilui-profile-name-client .ilui-role-display-name,.ilui-profile-name-client{background:linear-gradient(100deg,#ffe0eb,#e77ca7,#b93670,#f5a9c8);background-size:230% 100%;background-clip:text;-webkit-background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent!important;font-weight:900!important;animation:iluiRoleBadgeFlow 7s linear infinite}
 .ilui-profile-name-critic .ilui-role-display-name,.ilui-profile-name-critic{background:linear-gradient(100deg,#eff7fb,#9cb2c0,#617987,#d8e7ef);background-size:230% 100%;background-clip:text;-webkit-background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent!important;font-weight:900!important;animation:iluiRoleBadgeFlow 8s linear infinite}
 .ilui-profile-name-client .ilui-role-display-name::after,.ilui-profile-name-critic .ilui-role-display-name::after{content:" ✦";font-size:.58em;display:inline-block;vertical-align:top;animation:iluiRoleDust 2.8s ease-in-out infinite}
-:root[data-visual-style="gothic"] .ilui-review-card,:root[data-visual-style="gothic"] .ilui-profile-modal{background:linear-gradient(145deg,#17121b,#0d0a11)!important;border-color:#7d668d55!important}
-:root[data-visual-style="prism"] .ilui-profile-modal,:root[data-visual-style="prism"] .ilui-review-card{background:linear-gradient(145deg,#1b1830,#111421)!important;border-image:linear-gradient(120deg,#8b7cff,#ec70c1,#54d6d1) 1!important}
-:root[data-visual-style="monarch"] .ilui-profile-modal,:root[data-visual-style="monarch"] .ilui-review-card{box-shadow:0 8px 24px #0002!important;border-radius:8px!important}
-:root[data-visual-style="neon-pulse"] .ilui-profile-modal,:root[data-visual-style="neon-pulse"] .ilui-review-card{box-shadow:0 0 0 1px #30d8de18,0 0 22px #30d8de12!important}
 :root[data-theme="light"] .ilui-editor-toolbar{background:rgba(250,249,246,.98)!important;color:#171513!important;border-color:#17151325!important}
 :root[data-theme="light"] .ilui-editor-toolbar .ilui-ed-head,:root[data-theme="light"] .ilui-editor-toolbar .ed-group{background:#fff!important;color:#171513!important;border-color:#17151318!important}
 :root[data-theme="light"] .ilui-editor-toolbar .ed-group strong{color:var(--ilui-accent,#9a642f)!important}

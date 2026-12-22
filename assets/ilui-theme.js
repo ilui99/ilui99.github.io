@@ -8,10 +8,7 @@ const legacy=document.querySelector('#th');
 if(legacy){legacy.value=saved;legacy.addEventListener('change',()=>{apply(legacy.value);try{localStorage.setItem('th',legacy.value)}catch(_){}})}
 if(!legacy&&!document.querySelector('.ilui-theme-switch')){const wrap=document.createElement('label');wrap.className='ilui-theme-switch';wrap.innerHTML='<span>Тема</span><select aria-label="Цветовая тема">'+names.map(([v,n])=>`<option value="${v}">${n}</option>`).join('')+'</select>';const select=wrap.querySelector('select');select.value=saved;select.addEventListener('change',()=>apply(select.value));document.body.append(wrap);}
 
-const styleKey='ilui-visual-style';
-const applyVisualStyle=v=>{const allowed=['gothic','prism','monarch','neon-pulse'];v=allowed.includes(v)?v:'';if(v)root.dataset.visualStyle=v;else delete root.dataset.visualStyle;try{localStorage.setItem(styleKey,v)}catch(_){}const select=document.querySelector('#visualStyle');if(select)select.value=v;document.dispatchEvent(new CustomEvent('ilui:visual-style-change',{detail:{style:v}}));};
-let visualStyle='';try{visualStyle=localStorage.getItem(styleKey)||''}catch(_){}applyVisualStyle(visualStyle);
-const styleSelect=document.querySelector('#visualStyle');if(styleSelect){styleSelect.value=visualStyle;styleSelect.addEventListener('change',()=>applyVisualStyle(styleSelect.value));}
+try{localStorage.removeItem('ilui-visual-style')}catch(_){}delete root.dataset.visualStyle;
 window.__ILUI_THEME_READY__=true;document.dispatchEvent(new Event('ilui:theme-ready'));
 // Interactive tilt is delegated so all logos (home, previews, order) behave consistently.
 const resetLogo=logo=>{logo.style.setProperty('--logo-rx','0deg');logo.style.setProperty('--logo-ry','0deg');};
