@@ -1,1 +1,1 @@
-ILUI STUDIO 10.9.16 — Adobe logo default layout
+ILUI STUDIO 10.9.17 — custom PNG stage objects and animation support
