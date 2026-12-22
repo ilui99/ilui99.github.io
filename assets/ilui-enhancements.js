@@ -538,63 +538,6 @@
     records.forEach(a=>{let nodes=[];try{nodes=$$(a.selector);}catch(e){return;}if(!nodes.length)return;if(a.trigger==='load')nodes.forEach(el=>run(a,el));else if(a.trigger==='view'&&'IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){run(a,e.target);io.unobserve(e.target);}}),{threshold:.15});nodes.forEach(el=>io.observe(el));}else if(a.trigger==='hover'||a.trigger==='click'){nodes.forEach(el=>installAnimationTrigger(el,a,run));}});
   }
 
-  function installRibbonMotion(){
-    const ribbon=$('.ribbon'),stage=ribbon?.closest('.stage');
-    if(!ribbon||!stage||ribbon.dataset.iluiMotion==='3')return;
-    ribbon.dataset.iluiMotion='3';
-    const initialRect=ribbon.getBoundingClientRect(),initialStage=stage.getBoundingClientRect();
-    ribbon.classList.add('ilui-floating-ribbon');
-    // The ribbon is detached from the hero stacking/overflow context. It is an independent page layer.
-    document.body.append(ribbon);
-    const set=(name,value)=>ribbon.style.setProperty(name,String(value),'important');
-    const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
-    const stageRect=()=>stage.getBoundingClientRect();
-    const defaultLayout={
-      x:(initialRect.left-initialStage.left)/Math.max(1,initialStage.width),
-      y:(initialRect.top-initialStage.top)/Math.max(1,initialStage.height),
-      w:initialRect.width/Math.max(1,initialStage.width),
-      h:initialRect.height/Math.max(1,initialStage.height)
-    };
-    const toDocumentPoint=(x,y)=>({left:window.scrollX+x,top:window.scrollY+y});
-    const apply=(layout)=>{
-      const sr=stageRect(),vw=Math.max(320,window.innerWidth),vh=Math.max(320,window.innerHeight);
-      const width=clamp(Number(layout.w||defaultLayout.w)*Math.max(1,sr.width),260,Math.max(260,vw-24));
-      const height=clamp(Number(layout.h||defaultLayout.h)*Math.max(1,sr.height),150,Math.max(150,Math.min(vh*.78,window.innerHeight-24)));
-      const desiredLeft=sr.left+window.scrollX+Number(layout.x||0)*sr.width;
-      const desiredTop=sr.top+window.scrollY+Number(layout.y||0)*sr.height;
-      const doc=toDocumentPoint(clamp(desiredLeft-window.scrollX,12,Math.max(12,vw-width-12)),clamp(desiredTop-window.scrollY,12,Math.max(12,vh-height-12)));
-      set('position','absolute');set('z-index','9800');set('left',doc.left+'px');set('top',doc.top+'px');set('right','auto');set('bottom','auto');set('width',width+'px');set('height',height+'px');set('min-width','260px');set('min-height','150px');set('max-width','none');set('max-height','none');set('margin','0');set('transform','none');set('translate','none');set('contain','none');set('overflow','visible');set('box-sizing','border-box');
-    };
-    const currentLayout=()=>{
-      const sr=stageRect(),rr=ribbon.getBoundingClientRect();
-      return {x:(rr.left-sr.left)/Math.max(1,sr.width),y:(rr.top-sr.top)/Math.max(1,sr.height),w:rr.width/Math.max(1,sr.width),h:rr.height/Math.max(1,sr.height)};
-    };
-    const save=async()=>{
-      const data=currentLayout();try{localStorage.setItem('ilui-home-ribbon-layout-v1',JSON.stringify(data));}catch(_){}
-      if(sb&&window.ILUI?.isEditorialMode?.()){try{const {error}=await sb.from('settings').upsert({key:'home_portfolio_window',value:data},{onConflict:'key'});if(error)console.warn('Ribbon layout saved locally; cloud save failed:',error.message);}catch(err){console.warn('Ribbon cloud save failed:',err?.message||err);}}
-    };
-    let layout=defaultLayout;try{const local=JSON.parse(localStorage.getItem('ilui-home-ribbon-layout-v1')||'null');if(local&&['x','y','w','h'].every(k=>Number.isFinite(Number(local[k]))))layout=local;}catch(_){}
-    apply(layout);
-    if(sb)sb.from('settings').select('value').eq('key','home_portfolio_window').maybeSingle().then(({data,error})=>{if(!error&&data?.value){layout=data.value;apply(layout);try{localStorage.setItem('ilui-home-ribbon-layout-v1',JSON.stringify(layout));}catch(_){}}}).catch(()=>{});
-    ribbon.addEventListener('pointermove',e=>{if(ribbon.dataset.dragging==='1')return;const r=ribbon.getBoundingClientRect();if(r.width&&r.height){ribbon.style.setProperty('--mx',`${(e.clientX-r.left)/r.width*100}%`);ribbon.style.setProperty('--my',`${(e.clientY-r.top)/r.height*100}%`);}},{passive:true});
-    ribbon.addEventListener('pointerleave',()=>{ribbon.style.setProperty('--mx','50%');ribbon.style.setProperty('--my','50%');},{passive:true});
-    const mountControls=()=>{
-      const editable=!!window.ILUI?.isAuthorMode?.();
-      let move=ribbon.querySelector('.ilui-ribbon-move-handle'),resize=ribbon.querySelector('.ilui-ribbon-resize-handle');
-      if(!move){move=document.createElement('button');move.type='button';move.className='ilui-ribbon-move-handle';move.setAttribute('aria-label','Переместить окно портфолио');move.title='Перетащить окно портфолио';move.innerHTML='<span>⋮⋮</span><b>Положение окна</b>';ribbon.append(move);}
-      if(!resize){resize=document.createElement('button');resize.type='button';resize.className='ilui-ribbon-resize-handle';resize.setAttribute('aria-label','Изменить размер окна портфолио');resize.title='Изменить размер';resize.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M9 15l6-6M13 15l2-2"/></svg>';ribbon.append(resize);}
-      move.hidden=!editable;resize.hidden=!editable;
-      if(move.dataset.bound==='1')return;move.dataset.bound='1';
-      let active=null;
-      const begin=(event,mode)=>{if(!window.ILUI?.isAuthorMode?.())return;event.preventDefault();event.stopPropagation();const rr=ribbon.getBoundingClientRect();active={mode,id:event.pointerId,startX:event.clientX,startY:event.clientY,left:rr.left,top:rr.top,width:rr.width,height:rr.height};ribbon.dataset.dragging='1';(mode==='move'?move:resize).setPointerCapture?.(event.pointerId);};
-      const update=event=>{if(!active||event.pointerId!==active.id)return;const dx=event.clientX-active.startX,dy=event.clientY-active.startY,vw=window.innerWidth,vh=window.innerHeight;let left=active.left,top=active.top,width=active.width,height=active.height;if(active.mode==='move'){left=clamp(active.left+dx,12,Math.max(12,vw-active.width-12));top=clamp(active.top+dy,12,Math.max(12,vh-active.height-12));}else{width=clamp(active.width+dx,260,Math.max(260,vw-24));height=clamp(active.height+dy,150,Math.max(150,vh-24));left=clamp(active.left,12,Math.max(12,vw-width-12));top=clamp(active.top,12,Math.max(12,vh-height-12));}const doc=toDocumentPoint(left,top);set('left',doc.left+'px');set('top',doc.top+'px');set('right','auto');set('bottom','auto');set('width',width+'px');set('height',height+'px');};
-      const end=async event=>{if(!active)return;if(event&&event.pointerId!==active.id)return;active=null;delete ribbon.dataset.dragging;await save();};
-      move.addEventListener('pointerdown',e=>begin(e,'move'));resize.addEventListener('pointerdown',e=>begin(e,'resize'));
-      window.addEventListener('pointermove',update,{passive:false});window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);
-      window.addEventListener('resize',()=>{const v=(()=>{try{return JSON.parse(localStorage.getItem('ilui-home-ribbon-layout-v1')||'null')}catch(_){return null}})()||currentLayout();apply(v);});
-    };
-    mountControls();window.addEventListener('ilui:admin-mode-change',mountControls);window.addEventListener('ilui:editor-state-change',mountControls);
-  }
 
   function installBladeCursor(){
     if(!matchMedia('(hover:hover) and (pointer:fine)').matches||$('#iluiBladeCursor'))return;
@@ -697,7 +640,6 @@
 
   // One global SVG cursor with the correct pointer hotspot; it never intercepts clicks.
   try{installBladeCursor();}catch(error){console.warn('ILUI custom cursor unavailable; native cursor retained:',error?.message||error);document.body.classList.remove('ilui-blade-cursor-on');$('#iluiBladeCursor')?.remove();}
-  installRibbonMotion();
   try{installLocalizedFileNames();}catch(error){console.warn('File labels could not be localized:',error?.message||error);}
   // Existing site script exposes auth state independently; refresh new controls after login.
   sb?.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;currentRole=null;currentProfileRoles=[];Promise.resolve().then(async()=>{if(currentUser){const r=await sb.from('staff').select('role').eq('user_id',currentUser.id).maybeSingle();currentRole=r.data?.role||null;await loadCurrentProfileRoles();}adminMode=canUseEditorialMode()&&readAdminModePreference();installAdminModeButton();installOrderNotifications();try{await loadHeroHandSetting();}catch(error){console.warn('ILUI hand setting unavailable:',error?.message||error);syncHeroHandToggle();}if(currentRole!=='admin'){$('#adminBtn')?.setAttribute('hidden','');$('#iluiOrdersNav')?.remove();}if($('#previewEditorLink'))$('#previewEditorLink').hidden=!isAuthor()||!adminMode;const b=$$('header button').find(x=>x.textContent==='Управление');if(b)b.hidden=currentRole!=='admin'||!adminMode;}).catch(error=>console.warn('ILUI auth state refresh failed:',error?.message||error));});
