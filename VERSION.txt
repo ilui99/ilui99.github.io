@@ -1,1 +1,1 @@
-ILUI STUDIO 10.9.15 — Adobe logo visibility fix
+ILUI STUDIO 10.9.16 — Adobe logo default layout
