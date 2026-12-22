@@ -183,14 +183,136 @@ Object.assign(dictionaries.be,{
  'Положение окна':'Становішча акна','Изменить размер':'Змяніць памер','Перетащи само изображение внутри рамки, чтобы выбрать кадр. Колесо мыши или кнопки +/− меняют масштаб.':'Перацягні выяву ўнутры рамкі, каб выбраць кадр. Кола мышы або кнопкі +/− змяняюць маштаб.','Российский рубль':'Расійскі рубель','Доллар США':'Долар ЗША','Евро':'Еўра','Белорусский рубль':'Беларускі рубель','Курс временно недоступен':'Курс часова недаступны','Введи свой УНП':'Увядзі свой УНП','Юридическая информация и контакты':'Юрыдычная інфармацыя і кантакты','Сохранено.':'Захавана.','Сохраняем…':'Захоўваем…','Дополнительные секции главной':'Дадатковыя секцыі галоўнай старонкі','Название секции':'Назва секцыі','Тип подборки':'Тып падборкі','Коллаж превью':'Калаж прэв’ю','Коллаж видеороликов':'Калаж відэаролікаў','Карточки услуг':'Карткі паслуг','Количество элементов':'Колькасць элементаў','Создать секцию':'Стварыць секцыю','Пока нет дополнительных секций.':'Пакуль няма дадатковых секцый.','Укажи название секции.':'Укажы назву секцыі.','Персонаж страницы заказа':'Персанаж старонкі замовы','Сохранить персонажа':'Захаваць персанажа','Пользователи и состояние сайта':'Карыстальнікі і стан сайта','Обновить список':'Абнавіць спіс','Загружаем показатели…':'Загрузка паказчыкаў…','Загружаем пользователей…':'Загрузка карыстальнікаў…','Пользователей не найдено.':'Карыстальнікаў не знойдзена.','Регистрация:':'Рэгістрацыя:','Последний вход:':'Апошні ўваход:','нет данных':'няма звестак','Аккаунт активен':'Акаўнт актыўны','Снять блокировку':'Зняць блакіроўку','Заблокировать':'Заблакіраваць','Аккаунт заблокирован.':'Акаўнт заблакаваны.','Блокировка снята.':'Блакіроўка знята.','Сохранить брендинг':'Захаваць брэндынг','Брендинг сохранён. Для обновления поискового сниппета отправь страницы на переиндексацию в Search Console.':'Брэндынг захаваны. Каб абнавіць пошукавы фрагмент, запытай паўторную індэксацыю ў Search Console.','Не удалось прочитать настройки:':'Не ўдалося прачытаць налады:','Для favicon выбери PNG или ICO.':'Для favicon абяры PNG або ICO.','Иконка должна быть квадратной, желательно 512×512 px.':'Значок павінен быць квадратным, пажадана 512×512 px.','Файл не должен превышать 4 МБ.':'Файл не павінен перавышаць 4 МБ.'
 });
 
+
+Object.assign(dictionaries.en,{
+ 'Напишите сообщение…':'Write a message…','Напишите ответ…':'Write a reply…','Ответить':'Reply','Изменить':'Edit','Удалить':'Delete','Показать ответы':'Show replies','Скрыть ответы':'Hide replies','Ответы':'Replies','Кто реагировал':'Who reacted','Понравилось':'Liked by','Не одобрено':'Disapproved by','Загрузи своё превью':'Upload your thumbnail','Загрузи превью и оцени его по критериям.':'Upload a thumbnail and rate it using the criteria.','Название ролика будет здесь':'Video title will appear here','Название ролика':'Video title','Напиши название, с которым зритель увидит ролик':'Enter the title viewers will see','Коротко: что зритель должен понять из превью?':'Briefly describe what viewers should understand from the thumbnail','Главная идея / интрига':'Main idea / hook','ПРОТЕСТИРОВАТЬ СВОЮ ПРЕВЬЮ':'TEST YOUR THUMBNAIL','ПРОВЕРИТЬ ПРЕВЬЮ НА ТЕЛЕФОНЕ':'PREVIEW ON PHONE','Тест превью':'Thumbnail test','Самооценка:':'Self-assessment:','Идея выглядит убедительно. Проверь, не теряется ли она на маленьком размере.':'The idea looks convincing. Make sure it remains clear at a small size.','Есть потенциал, но стоит усилить самые слабые критерии.':'There is potential, but the weakest criteria need improvement.','Попробуй упростить композицию и сделать главный объект/идею заметнее.':'Try simplifying the composition and making the main subject or idea more prominent.','Понятность идеи':'Clarity of the idea','Главный объект':'Main subject','Читаемость в миниатюре':'Readability at thumbnail size','Желание кликнуть':'Click appeal','Таймкод на превью':'Timestamp on thumbnail','Вид макета':'Layout appearance','Тёмная':'Dark','Светлая':'Light','Сбросить тест':'Reset test','Описание':'Description','Название':'Title','Категория':'Category','← На главную':'← Home','На главную':'Home','Управление превью':'Manage thumbnails','Редактировать страницу превью ↗':'Edit thumbnail page ↗','Изменить':'Edit','Удалить превью?':'Delete this thumbnail?','Добавить':'Add','Подробнее об услуге':'More about this service','По запросу':'On request','RUB — Российский рубль':'RUB — Russian ruble','USD — Доллар США':'USD — US dollar','EUR — Евро':'EUR — Euro','BYN — бел. рубль':'BYN — Belarusian ruble','Русский':'Russian','Беларуская':'Belarusian','Курс временно недоступен':'Exchange rate temporarily unavailable','Пользователь пока не добавил ссылки на соцсети.':'This user has not added social links yet.','отзывов':'reviews','ответов':'replies','получено лайков':'likes received','получено дизлайков':'dislikes received','поставлено лайков':'likes given','поставлено дизлайков':'dislikes given','средняя оценка':'average rating','Сейчас активен':'Active now','Был активен':'Last active','Активность пока не зафиксирована':'No activity recorded yet','Статусы CLIENT / CRITIC':'CLIENT / CRITIC badges','Эти статусы визуальные и не дают прав модерации.':'These are visual badges and do not grant moderation permissions.','Выдать CLIENT':'Grant CLIENT','Снять CLIENT':'Remove CLIENT','Выдать CRITIC':'Grant CRITIC','Снять CRITIC':'Remove CRITIC','Положение окна':'Window position','Изменить размер':'Resize','Колесо мыши — масштаб':'Mouse wheel — zoom','Перетаскивание — перемещение':'Drag — move','← → — соседнее изображение':'← → — previous/next image','Esc — закрыть':'Esc — close','© ILUI. Все права защищены.':'© ILUI. All rights reserved.','Авторские права на оригинальные графические материалы, дизайн и контент принадлежат ILUI.':'Copyright of original graphic materials, design and content belongs to ILUI.','Канал Telegram':'Telegram channel','Написать в Telegram':'Message on Telegram','Обо мне':'About me','Отдельная галерея дизайна YouTube-превью.':'A dedicated gallery of YouTube thumbnail designs.','Добавить превью':'Add thumbnail','Название':'Title','Описание':'Description','URL изображения':'Image URL','Добавить':'Add','Добавляем…':'Adding…','Превью добавлено.':'Thumbnail added.','Укажи название.':'Enter a title.','Добавь изображение.':'Add an image.','Не удалось добавить превью:':'Could not add thumbnail:','Рекомендуемый размер:':'Recommended size:','строго 16:9':'exactly 16:9','Скругление по умолчанию':'Default corner radius','Режим миниатюры':'Thumbnail mode','Обычный просмотр':'Normal view','Галерея':'Gallery','Сбросить масштаб':'Reset zoom','Закрыть':'Close','Вид макета':'Layout view','Тёмная':'Dark','Светлая':'Light','Загрузи своё превью':'Upload your thumbnail','Название ролика':'Video title','Таймкод на превью':'Timestamp on thumbnail','ПРОТЕСТИРОВАТЬ СВОЮ ПРЕВЬЮ':'TEST YOUR THUMBNAIL','Тест превью':'Thumbnail test','Оцени каждый пункт от 1 до 5. Итог — инструмент самооценки, а не прогноз реального CTR.':'Rate each item from 1 to 5. This is a self-assessment tool, not a prediction of real CTR.','Личная тестовая зона: загруженное изображение остаётся только в этой вкладке и не публикуется на сайте и не отправляется в Supabase.':'Private test area: the uploaded image stays in this tab and is not published or sent to Supabase.','ПРОВЕРИТЬ ПРЕВЬЮ НА ТЕЛЕФОНЕ':'CHECK THUMBNAIL ON PHONE','Настроить иконки шкал и ползунок':'Customize rating icons and slider','Сбросить тест':'Reset test','Понятность идеи':'Clarity of the idea','Главный объект':'Main subject','Читаемость в миниатюре':'Readability at thumbnail size','Желание кликнуть':'Click appeal','По умолчанию':'Default','Канал Telegram':'Telegram channel','Написать в Telegram':'Message on Telegram','← На главную':'← Home','Главная':'Home','Отправить заявку':'Submit request','Имя или никнейм':'Name or username','Контактные данные':'Contact details','Расскажи о задаче':'Tell us about the project','Подробное описание':'Detailed description','Желаемый результат':'Desired result','Сроки':'Timeline','Референсы':'References','Проверь заказ':'Review your request','Выбери, куда отправить готовую заявку. Сайт подготовит сообщение — проверь его и нажми «Отправить» в Telegram или почте.':'Choose where to send the completed request. The site will prepare a message—review it and send it via Telegram or email.'
+});
+Object.assign(dictionaries.be,{
+ 'Напишите сообщение…':'Напішыце паведамленне…','Напишите ответ…':'Напішыце адказ…','Ответить':'Адказаць','Изменить':'Змяніць','Удалить':'Выдаліць','Показать ответы':'Паказаць адказы','Скрыть ответы':'Схаваць адказы','Ответы':'Адказы','Кто реагировал':'Хто адрэагаваў','Понравилось':'Спадабалася','Не одобрено':'Не ўхвалена','Загрузи своё превью':'Загрузі сваё прэв’ю','Загрузи превью и оцени его по критериям.':'Загрузі прэв’ю і ацані яго па крытэрыях.','Название ролика будет здесь':'Назва роліка будзе тут','Название ролика':'Назва роліка','Напиши название, с которым зритель увидит ролик':'Напішы назву, якую ўбачыць глядач','Коротко: что зритель должен понять из превью?':'Коратка: што глядач павінен зразумець з прэв’ю?','Главная идея / интрига':'Галоўная ідэя / інтрыга','ПРОТЕСТИРОВАТЬ СВОЮ ПРЕВЬЮ':'ПРАТЭСТАВАЦЬ СВАЁ ПРЭВ’Ю','ПРОВЕРИТЬ ПРЕВЬЮ НА ТЕЛЕФОНЕ':'ПРАВЕРЫЦЬ ПРЭВ’Ю НА ТЭЛЕФОНЕ','Тест превью':'Тэст прэв’ю','Самооценка:':'Самаацэнка:','Идея выглядит убедительно. Проверь, не теряется ли она на маленьком размере.':'Ідэя выглядае пераканаўча. Правер, ці не губляецца яна ў малым памеры.','Есть потенциал, но стоит усилить самые слабые критерии.':'Ёсць патэнцыял, але варта ўзмацніць найслабейшыя крытэрыі.','Попробуй упростить композицию и сделать главный объект/идею заметнее.':'Паспрабуй спрасціць кампазіцыю і зрабіць галоўны аб’ект/ідэю больш прыкметнымі.','Понятность идеи':'Зразумеласць ідэі','Главный объект':'Галоўны аб’ект','Читаемость в миниатюре':'Чытэльнасць у мініяцюры','Желание кликнуть':'Жаданне націснуць','Таймкод на превью':'Таймкод на прэв’ю','Вид макета':'Выгляд макета','Тёмная':'Цёмная','Светлая':'Светлая','Сбросить тест':'Скінуць тэст','Описание':'Апісанне','Название':'Назва','Категория':'Катэгорыя','← На главную':'← На галоўную','На главную':'На галоўную','Управление превью':'Кіраванне прэв’ю','Редактировать страницу превью ↗':'Рэдагаваць старонку прэв’ю ↗','Подробнее об услуге':'Падрабязней пра паслугу','По запросу':'Па запыце','RUB — Российский рубль':'RUB — расійскі рубель','USD — Доллар США':'USD — долар ЗША','EUR — Евро':'EUR — еўра','BYN — бел. рубль':'BYN — бел. рубель','Русский':'Руская','Курс временно недоступен':'Курс часова недаступны','Пользователь пока не добавил ссылки на соцсети.':'Карыстальнік пакуль не дадаў спасылкі на сацыяльныя сеткі.','отзывов':'водгукаў','ответов':'адказаў','получено лайков':'атрымана лайкаў','получено дизлайков':'атрымана дызлайкаў','поставлено лайков':'пастаўлена лайкаў','поставлено дизлайков':'пастаўлена дызлайкаў','средняя оценка':'сярэдняя ацэнка','Сейчас активен':'Зараз актыўны','Был активен':'Быў актыўны','Активность пока не зафиксирована':'Актыўнасць пакуль не зафіксавана','Статусы CLIENT / CRITIC':'Статусы CLIENT / CRITIC','Эти статусы визуальные и не дают прав модерации.':'Гэтыя статусы толькі візуальныя і не даюць правоў мадэрацыі.','Выдать CLIENT':'Выдаць CLIENT','Снять CLIENT':'Зняць CLIENT','Выдать CRITIC':'Выдаць CRITIC','Снять CRITIC':'Зняць CRITIC','Положение окна':'Становішча акна','Изменить размер':'Змяніць памер','Колесо мыши — масштаб':'Кола мышы — маштаб','Перетаскивание — перемещение':'Перацягванне — перамяшчэнне','← → — соседнее изображение':'← → — суседняя выява','Esc — закрыть':'Esc — закрыць','© ILUI. Все права защищены.':'© ILUI. Усе правы абаронены.','Авторские права на оригинальные графические материалы, дизайн и контент принадлежат ILUI.':'Аўтарскія правы на арыгінальныя графічныя матэрыялы, дызайн і кантэнт належаць ILUI.','Канал Telegram':'Канал Telegram','Написать в Telegram':'Напісаць у Telegram','Обо мне':'Пра мяне','Отдельная галерея дизайна YouTube-превью.':'Асобная галерэя дызайну YouTube-прэв’ю.','Добавить превью':'Дадаць прэв’ю','Название':'Назва','Описание':'Апісанне','URL изображения':'URL выявы','Добавить':'Дадаць','Добавляем…':'Дадаём…','Превью добавлено.':'Прэв’ю дададзена.','Укажи название.':'Укажы назву.','Добавь изображение.':'Дадай выяву.','Не удалось добавить превью:':'Не ўдалося дадаць прэв’ю:','Рекомендуемый размер:':'Рэкамендаваны памер:','строго 16:9':'строга 16:9','Скругление по умолчанию':'Скругленне па змаўчанні','Режим миниатюры':'Рэжым мініяцюры','Обычный просмотр':'Звычайны прагляд','Галерея':'Галерэя','Сбросить масштаб':'Скінуць маштаб','Закрыть':'Закрыць','Вид макета':'Выгляд макета','Тёмная':'Цёмная','Светлая':'Светлая','Загрузи своё превью':'Загрузі сваё прэв’ю','Название ролика':'Назва роліка','Таймкод на превью':'Таймкод на прэв’ю','ПРОТЕСТИРОВАТЬ СВОЮ ПРЕВЬЮ':'ПРАТЭСТАВАЦЬ СВАЁ ПРЭВ’Ю','Тест превью':'Тэст прэв’ю','Оцени каждый пункт от 1 до 5. Итог — инструмент самооценки, а не прогноз реального CTR.':'Ацані кожны пункт ад 1 да 5. Гэта інструмент самаацэнкі, а не прагноз рэальнага CTR.','Личная тестовая зона: загруженное изображение остаётся только в этой вкладке и не публикуется на сайте и не отправляется в Supabase.':'Асабістая тэставая зона: загружаная выява застаецца толькі ў гэтай укладцы, не публікуецца на сайце і не адпраўляецца ў Supabase.','ПРОВЕРИТЬ ПРЕВЬЮ НА ТЕЛЕФОНЕ':'ПРАВЕРЫЦЬ ПРЭВ’Ю НА ТЭЛЕФОНЕ','Настроить иконки шкал и ползунок':'Наладзіць значкі шкал і паўзунок','Сбросить тест':'Скінуць тэст','Понятность идеи':'Зразумеласць ідэі','Главный объект':'Галоўны аб’ект','Читаемость в миниатюре':'Чытэльнасць у мініяцюры','Желание кликнуть':'Жаданне націснуць','Канал Telegram':'Канал Telegram','Написать в Telegram':'Напісаць у Telegram','← На главную':'← На галоўную','Главная':'Галоўная','Отправить заявку':'Адправіць заяўку','Имя или никнейм':'Імя або нікнейм','Контактные данные':'Кантактныя звесткі','Расскажи о задаче':'Раскажы пра задачу','Подробное описание':'Падрабязнае апісанне','Желаемый результат':'Жаданы вынік','Сроки':'Тэрміны','Референсы':'Рэферэнсы','Проверь заказ':'Правер заказ','Выбери, куда отправить готовую заявку. Сайт подготовит сообщение — проверь его и нажми «Отправить» в Telegram или почте.':'Абяры, куды адправіць гатовую заяўку. Сайт падрыхтуе паведамленне — правер яго і адпраў праз Telegram або пошту.'
+});
+
 let lang='ru';try{lang=localStorage.getItem('ilui-language')||'ru'}catch(_){}
-const originals=new WeakMap(), observerIgnore=new WeakSet();
-function translateTextNode(node){if(!node||node.nodeType!==Node.TEXT_NODE)return;const p=node.parentElement;if(!p||p.closest('script,style,textarea,input,[contenteditable="true"],.ilui-custom-review-content,.ilui-review-body,.ilui-user-content,[data-no-translate]'))return;const raw=originals.get(node)??node.nodeValue;const key=raw.trim();if(!key)return;const dict=dictionaries[lang]||{};let target=dict[key],matched=key;if(!target){const prefix=Object.keys(dict).filter(k=>k.length>0&&key.startsWith(k)&&(/\s|\(|\d/.test(key.charAt(k.length)))).sort((a,b)=>b.length-a.length)[0];if(prefix){matched=prefix;target=dict[prefix]+key.slice(prefix.length);}}if(target){if(!originals.has(node))originals.set(node,raw);node.nodeValue=raw.replace(key,target)}else if(originals.has(node)){node.nodeValue=originals.get(node)}}
-const attrOriginals=new WeakMap();
-function translateElementAttrs(el){if(!(el instanceof Element)||el.closest('[data-no-translate],.ilui-custom-review-content,.ilui-review-body,.ilui-user-content'))return;for(const attr of ['placeholder','title','aria-label','data-tooltip']){if(!el.hasAttribute(attr))continue;let saved=attrOriginals.get(el);if(!saved){saved={};attrOriginals.set(el,saved)}const raw=saved[attr]??el.getAttribute(attr);if(!(attr in saved))saved[attr]=raw;const translated=dictionaries[lang]?.[raw];if(translated)el.setAttribute(attr,translated);else if(lang==='ru')el.setAttribute(attr,raw);}}
+const originals=new WeakMap(), observerIgnore=new WeakSet(), attrOriginals=new WeakMap();
+const publicTextOriginals=new WeakMap(), publicTextQueue=[], publicTextCache=new Map(), publicTextPending=new WeakSet();
+let publicTranslateBusy=false;
+const publicTranslationTarget=()=>lang==='en'?'en':lang==='be'?'be':null;
+const hasNaturalLanguageText=value=>{const text=String(value||'').trim();if(!text||text.length<4)return false;const cyr=(text.match(/[А-ЯЁа-яё]{2,}/g)||[]),lat=(text.match(/[A-Za-z]{3,}/g)||[]);const words=cyr.length+lat.length;if(words>=2)return true;if(words===1&&text.length>=7&&!/^[A-Z0-9\s._-]+$/.test(text))return true;return false;};
+const detectPublicSourceLanguage=value=>/[А-ЯЁа-яё]/.test(String(value||''))?'ru':/[A-Za-z]{3,}/.test(String(value||''))?'en':'ru';
+function isPublicTranslatableNode(node){return !!node?.parentElement?.closest('[data-ilui-translate-content="public"]') && !node.parentElement.closest('input,textarea,[contenteditable="true"],[data-no-translate]');}
+function translateTextNode(node){
+ if(!node||node.nodeType!==Node.TEXT_NODE)return;
+ const p=node.parentElement;if(!p)return;
+ const publicNode=isPublicTranslatableNode(node);
+ if(p.closest('script,style,textarea,input,[contenteditable="true"],.ilui-custom-review-content,.ilui-user-content,[data-no-translate]')&&!publicNode)return;
+ const raw=originals.get(node)??node.nodeValue;
+ const key=raw.trim();
+ if(key){
+  const dict=dictionaries[lang]||{};let target=dict[key];
+  if(!target){const prefix=Object.keys(dict).filter(k=>k.length>0&&key.startsWith(k)&&(/\s|\(|\d/.test(key.charAt(k.length)))).sort((a,b)=>b.length-a.length)[0];if(prefix)target=dict[prefix]+key.slice(prefix.length);}
+  if(target){if(!originals.has(node))originals.set(node,raw);node.nodeValue=raw.replace(key,target);}
+  else if(originals.has(node))node.nodeValue=originals.get(node);
+ }
+ if(publicNode)queuePublicText(node,raw);
+}
+function splitForTranslation(text,maxBytes=440){const words=String(text).split(/(\s+)/);const chunks=[];let part='';const bytes=s=>new TextEncoder().encode(s).length;for(const token of words){if(part&&bytes(part+token)>maxBytes){chunks.push(part);part=token.trimStart();}else part+=token;}if(part)chunks.push(part);return chunks;}
+function queuePublicText(node,raw){
+ const target=publicTranslationTarget();
+ if(!target){if(publicTextOriginals.has(node)){node.nodeValue=publicTextOriginals.get(node);node.parentElement?.removeAttribute('data-translation-title');}return;}
+ if(!hasNaturalLanguageText(raw))return;
+ if(!publicTextOriginals.has(node))publicTextOriginals.set(node,raw);
+ const original=publicTextOriginals.get(node),source=detectPublicSourceLanguage(original);if(source===target)return;const key=target+'|'+source+'|'+original;
+ if(publicTextCache.has(key)){node.nodeValue=publicTextCache.get(key);node.parentElement?.setAttribute('title',target==='en'?'Auto-translated':'Аўтаматычны пераклад');return;}
+ if(publicTextPending.has(node))return;publicTextPending.add(node);
+ publicTextQueue.push({node,original,target,key});processPublicTextQueue();
+}
+async function requestPublicTranslation(text,target){
+ const chunks=splitForTranslation(text);const output=[];
+ for(const chunk of chunks){
+  const params=new URLSearchParams({q:chunk,langpair:detectPublicSourceLanguage(text)+'|'+target,mt:'1'});
+  const response=await fetch('https://api.mymemory.translated.net/get?'+params.toString(),{method:'GET',mode:'cors',credentials:'omit',cache:'force-cache'});
+  if(!response.ok)throw new Error('Translation service HTTP '+response.status);
+  const data=await response.json();if(data.responseStatus!==200||!data.responseData?.translatedText)throw new Error(data.responseDetails||'Translation unavailable');
+  const decoded=document.createElement('textarea');decoded.innerHTML=data.responseData.translatedText;output.push(decoded.value);
+ }
+ return output.join('');
+}
+async function processPublicTextQueue(){
+ if(publicTranslateBusy)return;publicTranslateBusy=true;
+ while(publicTextQueue.length){
+  const item=publicTextQueue.shift();
+  try{
+   if(!item.node.isConnected||publicTranslationTarget()!==item.target)continue;
+   let cache={};try{cache=JSON.parse(localStorage.getItem('ilui-public-translation-cache-v1')||'{}');}catch(_){}
+   if(cache[item.key]){publicTextCache.set(item.key,cache[item.key]);item.node.nodeValue=cache[item.key];continue;}
+   const today=new Date().toISOString().slice(0,10);let usage={date:today,chars:0};try{usage=JSON.parse(localStorage.getItem('ilui-translation-usage-v1')||'{}');}catch(_){}
+   if(usage.date!==today)usage={date:today,chars:0};
+   const cost=item.original.length;if(usage.chars+cost>4700)continue;
+   const translated=await requestPublicTranslation(item.original,item.target);
+   if(!item.node.isConnected||publicTranslationTarget()!==item.target)continue;
+   usage.chars+=cost;try{localStorage.setItem('ilui-translation-usage-v1',JSON.stringify(usage));}catch(_){}
+   publicTextCache.set(item.key,translated);cache[item.key]=translated;
+   const entries=Object.entries(cache);if(entries.length>900)cache=Object.fromEntries(entries.slice(-700));
+   try{localStorage.setItem('ilui-public-translation-cache-v1',JSON.stringify(cache));}catch(_){}
+   item.node.nodeValue=translated;item.node.parentElement?.setAttribute('title',item.target==='en'?'Auto-translated':'Аўтаматычны пераклад');
+  }catch(error){console.info('Public text translation skipped:',error?.message||error);}
+  finally{publicTextPending.delete(item.node);}
+  await new Promise(resolve=>setTimeout(resolve,320));
+ }
+ publicTranslateBusy=false;
+}
+function translateElementAttrs(el){
+ if(!(el instanceof Element)||el.closest('[data-no-translate],.ilui-custom-review-content,.ilui-user-content'))return;
+ for(const attr of ['placeholder','title','aria-label','data-tooltip','data-placeholder']){
+  if(!el.hasAttribute(attr))continue;
+  let saved=attrOriginals.get(el);if(!saved){saved={};attrOriginals.set(el,saved);}
+  const current=el.getAttribute(attr);
+  if(!saved[attr]|| (saved[attr].translated!==null && current!==saved[attr].translated)){saved[attr]={original:current,translated:null};}
+  const original=saved[attr].original,translated=dictionaries[lang]?.[original];
+  if(translated){el.setAttribute(attr,translated);saved[attr].translated=translated;}
+  else{el.setAttribute(attr,original);saved[attr].translated=original;}
+ }
+}
 function syncLanguageButtons(){document.querySelectorAll('.ilui-page-lang-button[data-lang-choice]').forEach(button=>{const active=button.dataset.langChoice===lang;button.classList.toggle('is-active',active);button.setAttribute('aria-pressed',String(active));});}
-function apply(root=document.body){if(!root)return;document.documentElement.lang=lang==='be'?'be':lang==='en'?'en':'ru';const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);nodes.forEach(translateTextNode);if(root instanceof Element)translateElementAttrs(root);root.querySelectorAll?.('[placeholder],[title],[aria-label],[data-tooltip]').forEach(translateElementAttrs);const select=document.querySelector('#lg');if(select&&select.value!==lang)select.value=lang;syncLanguageButtons();}
-function setLanguage(value){lang=['ru','en','be'].includes(value)?value:'ru';try{localStorage.setItem('ilui-language',lang)}catch(_){}apply();document.dispatchEvent(new CustomEvent('ilui:language-applied',{detail:{lang}}));}
+function apply(root=document.body){if(!root)return;document.documentElement.lang=lang==='be'?'be':lang==='en'?'en':'ru';const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);nodes.forEach(translateTextNode);if(root instanceof Element)translateElementAttrs(root);root.querySelectorAll?.('[placeholder],[title],[aria-label],[data-tooltip],[data-placeholder]').forEach(translateElementAttrs);const select=document.querySelector('#lg');if(select&&select.value!==lang)select.value=lang;syncLanguageButtons();}
+function setLanguage(value){lang=['ru','en','be'].includes(value)?value:'ru';try{localStorage.setItem('ilui-language',lang)}catch(_){}apply();document.querySelectorAll('[data-ilui-translate-content="public"] *').forEach(el=>{const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);while(walker.nextNode())translateTextNode(walker.currentNode);});document.dispatchEvent(new CustomEvent('ilui:language-applied',{detail:{lang}}));}
+
+Object.assign(dictionaries.en,{
+ 'Название':'Title','Описание':'Description','URL изображения':'Image URL',
+ 'Напиши название, с которым зритель увидит ролик':'Enter the title viewers will see',
+ 'Главная идея / интрига':'Main idea / hook','12:34':'12:34',
+ 'Как к тебе обращаться':'What should we call you?','@username':'@username','name@example.com':'name@example.com',
+ 'Discord или другой контакт':'Discord or another contact','Что нужно сделать?':'What needs to be done?',
+ 'Какой результат ты хочешь получить?':'What result are you looking for?',
+ 'Ссылки или описание примеров':'Links or descriptions of references',
+ 'Атмосфера, темп, визуальные ориентиры':'Mood, pace and visual references',
+ 'Ссылки на файлы, исходники, каналы':'Links to files, source footage or channels',
+ 'Если есть важные обстоятельства':'Any important timing details','Например, Т-Банк':'For example, T-Bank',
+ 'Выберите файл':'Choose a file','Перетащите изображение сюда':'Drag an image here',
+ 'Описание превью':'Thumbnail description','Название превью':'Thumbnail title',
+ 'Масштаб':'Zoom','Переместить':'Move','Увеличить':'Zoom in','Уменьшить':'Zoom out',
+ 'Перетащи изображение внутри рамки, чтобы выбрать кадр.':'Drag the image inside the frame to adjust the crop.',
+ 'Изменить аватар':'Change avatar','Выбрать аватарку':'Choose avatar','Редактировать кадрирование':'Adjust crop',
+ 'Пользователь':'User','Нет изображения':'No image','Загрузка…':'Loading…'
+});
+Object.assign(dictionaries.be,{
+ 'Название':'Назва','Описание':'Апісанне','URL изображения':'URL выявы',
+ 'Напиши название, с которым зритель увидит ролик':'Напішы назву, якую ўбачыць глядач',
+ 'Главная идея / интрига':'Галоўная ідэя / інтрыга','12:34':'12:34',
+ 'Как к тебе обращаться':'Як да цябе звяртацца?','@username':'@username','name@example.com':'name@example.com',
+ 'Discord или другой контакт':'Discord або іншы кантакт','Что нужно сделать?':'Што трэба зрабіць?',
+ 'Какой результат ты хочешь получить?':'Які вынік ты хочаш атрымаць?',
+ 'Ссылки или описание примеров':'Спасылкі або апісанне прыкладаў',
+ 'Атмосфера, темп, визуальные ориентиры':'Атмасфера, тэмп і візуальныя арыенціры',
+ 'Ссылки на файлы, исходники, каналы':'Спасылкі на файлы, зыходнікі або каналы',
+ 'Если есть важные обстоятельства':'Калі ёсць важныя абставіны','Например, Т-Банк':'Напрыклад, Т-Банк',
+ 'Выберите файл':'Абяры файл','Перетащите изображение сюда':'Перацягні выяву сюды',
+ 'Описание превью':'Апісанне прэв’ю','Название превью':'Назва прэв’ю',
+ 'Масштаб':'Маштаб','Переместить':'Перамясціць','Увеличить':'Павялічыць','Уменьшить':'Паменшыць',
+ 'Перетащи изображение внутри рамки, чтобы выбрать кадр.':'Перацягні выяву ўнутры рамкі, каб наладзіць абразанне.',
+ 'Изменить аватар':'Змяніць аватар','Выбрать аватарку':'Абраць аватар','Редактировать кадрирование':'Наладзіць абразанне',
+ 'Пользователь':'Карыстальнік','Нет изображения':'Няма выявы','Загрузка…':'Загрузка…'
+});
+
 window.ILUI_I18N={setLanguage,getLanguage:()=>lang,locale:()=>lang==='en'?'en-GB':lang==='be'?'be-BY':'ru-RU',apply};
 const observer=new MutationObserver(records=>{for(const r of records){if(r.type==='childList')r.addedNodes.forEach(n=>{if(n.nodeType===Node.TEXT_NODE)translateTextNode(n);else if(n.nodeType===Node.ELEMENT_NODE)apply(n)});}});
 if(document.body){apply();observer.observe(document.body,{subtree:true,childList:true});}

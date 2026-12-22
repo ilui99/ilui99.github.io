@@ -504,3 +504,58 @@ body>.ribbon.ilui-floating-ribbon .pi svg,#worksGrid .portfolio-work-thumb .port
 @keyframes iluiCursorTurn{to{rotate:360deg}}
 @media(prefers-reduced-motion:reduce){.ilui-page-lang-button.is-active,.ilui-blade-cursor[data-state="wait"] svg,.ilui-blade-cursor[data-state="progress"] svg{animation:none!important}#hero .stage #base,#hero .stage #hand{transition:none!important}}
 .ilui-blade-cursor[data-state="text"]{opacity:1!important;}
+
+
+/* ILUI 10.9.10 — consolidated final interaction layer. */
+/* Profile and auth dialogs must always appear above the detached hero portfolio ribbon. */
+.ilui-review-profile-modal{z-index:2147483600!important;isolation:isolate!important}
+#au{z-index:2147483500!important;isolation:isolate!important}
+.ilui-review-profile-modal>section,#au .ab.ilui-auth-dialog{position:relative!important;z-index:1!important}
+body>.ribbon.ilui-floating-ribbon{z-index:2147482000!important;max-width:calc(100vw - 24px)!important;max-height:calc(100dvh - 24px)!important;overflow:visible!important;clip-path:none!important;contain:none!important}
+body>.ribbon.ilui-floating-ribbon .rtrack{overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior:contain!important}
+/* Circle geometry is enforced for every review avatar and reaction face. */
+.ilui-review-avatar-column .ilui-review-user.is-avatar,.ilui-review-user.is-avatar,.ilui-review-liker{width:48px!important;height:48px!important;min-width:48px!important;max-width:48px!important;aspect-ratio:1/1!important;flex:0 0 48px!important;border-radius:50%!important;overflow:hidden!important;clip-path:circle(50%)!important;padding:0!important;display:grid!important;place-items:center!important}
+.ilui-review-avatar-column .ilui-review-user.is-avatar img,.ilui-review-user.is-avatar img,.ilui-review-liker img{display:block!important;width:100%!important;height:100%!important;min-width:100%!important;max-width:none!important;aspect-ratio:1/1!important;object-fit:cover!important;object-position:center!important;border-radius:50%!important}
+.ilui-review-author-meta,.ilui-reply-meta{display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:wrap!important;min-width:0!important}
+.ilui-review-author-meta .ilui-review-user-name,.ilui-reply-meta .ilui-review-user-name{font-size:15px!important;font-weight:850!important;line-height:1.25!important}
+.ilui-review-role .ilui-role-label,.ilui-profile-badge .ilui-role-label{display:inline-block!important;opacity:1!important;visibility:visible!important;color:inherit!important;-webkit-text-fill-color:currentColor!important;font-size:9px!important;font-weight:900!important;letter-spacing:.07em!important;line-height:1!important;white-space:nowrap!important}
+.ilui-review-role-client,.ilui-review-role-critic{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:52px!important;padding:3px 7px!important}
+/* Smaller cursor; click animation is applied to the SVG only, never to its hotspot container. */
+.ilui-blade-cursor{width:24px!important;height:29px!important;transform:translate3d(var(--cx,-100px),var(--cy,-100px),0)!important;transform-origin:0 0!important;pointer-events:none!important}
+.ilui-blade-cursor svg{width:100%!important;height:100%!important;transform:scale(1)!important;transform-origin:2px 1.5px!important;transition:transform .16s cubic-bezier(.2,.8,.2,1),filter .16s ease!important}
+.ilui-blade-cursor.is-clicked svg{transform:scale(.88)!important;filter:brightness(1.18) drop-shadow(0 0 5px var(--ilui-glow,#d9824344))!important}
+.ilui-blade-cursor.is-pressed{transform:translate3d(var(--cx,-100px),var(--cy,-100px),0)!important}
+@media(hover:hover) and (pointer:fine){body.ilui-blade-cursor-on,body.ilui-blade-cursor-on * ,body.ilui-blade-cursor-on *::before,body.ilui-blade-cursor-on *::after{cursor:none!important}}
+.ilui-review-body[data-ilui-translate-content="public"]{overflow-wrap:anywhere}
+.ilui-viewer-help{position:absolute!important;left:50%!important;bottom:14px!important;transform:translateX(-50%)!important;z-index:10!important;display:flex!important;justify-content:center!important;gap:8px 14px!important;flex-wrap:wrap!important;width:max-content!important;max-width:calc(100% - 24px)!important;padding:8px 12px!important;border:1px solid #ffffff25!important;border-radius:999px!important;background:rgba(8,9,11,.76)!important;color:#fff!important;font:600 10px/1.3 var(--b,Manrope,sans-serif)!important;backdrop-filter:blur(12px)!important;pointer-events:none!important}
+.ilui-viewer-help span{white-space:nowrap!important}
+@media(max-width:640px){.ilui-viewer-help{width:calc(100% - 16px)!important;border-radius:12px!important;font-size:9px!important;gap:5px 8px!important}}
+/* Light theme: ensure form controls, review labels and modal text remain readable. */
+:root[data-theme=light] .ilui-review-profile-modal>section,:root[data-theme=light] #au .ab.ilui-auth-dialog,:root[data-theme=light] .ilui-quick-card,:root[data-theme=light] .ilui-admin-section,:root[data-theme=light] .ilui-cms-form{color:#211d19!important}
+:root[data-theme=light] .ilui-review-profile-modal p,:root[data-theme=light] .ilui-review-profile-modal small,:root[data-theme=light] #au small,:root[data-theme=light] .ilui-quick-card small{color:#5f584f!important}
+:root[data-theme=light] .ilui-review-role-client,:root[data-theme=light] .ilui-profile-badge.ilui-role-client{color:#411426!important;background:linear-gradient(115deg,#ffd6e3,#f09ab9)!important}
+:root[data-theme=light] .ilui-review-role-critic,:root[data-theme=light] .ilui-profile-badge.ilui-role-critic{color:#15232d!important;background:linear-gradient(115deg,#e9f0f4,#aabfca)!important}
+:root[data-theme=light] .ilui-review-role-author,:root[data-theme=light] .ilui-profile-badge.ilui-role-author{color:#33230b!important}
+:root[data-theme=light] .ilui-review-role-moderator,:root[data-theme=light] .ilui-profile-badge.ilui-role-moderator{color:#291b42!important}
+:root[data-theme=light] input,:root[data-theme=light] textarea,:root[data-theme=light] select{color:#211d19}
+:root[data-theme=light] .ilui-viewer-help{background:rgba(255,255,255,.92)!important;color:#211d19!important;border-color:#211d1930!important}
+@media(prefers-reduced-motion:reduce){.ilui-blade-cursor svg{transition:none!important}.ilui-blade-cursor.is-clicked svg{transform:none!important}}
+
+/* ILUI 10.9.10 final cursor alignment and custom text caret. */
+.ilui-blade-cursor[data-state="text"]{opacity:1!important;display:block!important}
+.ilui-blade-cursor[data-state="verticalText"]{opacity:1!important}
+.ilui-blade-cursor[data-state="allScroll"] svg,.ilui-blade-cursor[data-state="noDrop"] svg{display:block!important}
+.ilui-blade-cursor.is-pressed{transform:translate3d(var(--cx,-100px),var(--cy,-100px),0)!important}
+.ilui-blade-cursor.is-clicked svg{transform:scale(.88)!important;transform-origin:2px 1.5px!important}
+@media(hover:hover) and (pointer:fine){body.ilui-blade-cursor-on *{cursor:none!important}body.ilui-blade-cursor-on .ilui-blade-cursor{cursor:none!important}}
+
+/* Detached hero ribbon keeps the original Motion Original glass treatment. */
+body>.ribbon.ilui-floating-ribbon{display:flex!important;align-items:center!important;position:absolute!important;z-index:2147482002!important;background:linear-gradient(135deg,rgba(255,255,255,.105),rgba(255,255,255,.035) 55%,rgba(255,255,255,.065))!important;border:1px solid rgba(217,146,76,.48)!important;border-radius:22px!important;box-shadow:0 28px 78px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.18)!important;backdrop-filter:blur(24px) saturate(145%)!important;-webkit-backdrop-filter:blur(24px) saturate(145%)!important;overflow:visible!important;isolation:isolate!important}
+body>.ribbon.ilui-floating-ribbon>.rtrack{position:relative!important;z-index:1!important;display:flex!important;align-items:center!important;gap:14px!important;min-width:0!important;width:100%!important;height:100%!important;overflow-x:auto!important;overflow-y:hidden!important;padding:12px 44px!important;scroll-behavior:smooth!important}
+body>.ribbon.ilui-floating-ribbon>.arr{position:absolute!important;z-index:4!important;top:50%!important;transform:translateY(-50%)!important}
+body>.ribbon.ilui-floating-ribbon>.arr.l{left:8px!important}body>.ribbon.ilui-floating-ribbon>.arr.n{right:8px!important}
+:root[data-theme=light] body>.ribbon.ilui-floating-ribbon{background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(250,246,239,.82))!important;border-color:rgba(112,79,40,.28)!important;box-shadow:0 24px 66px rgba(40,28,16,.16),inset 0 1px #fff!important}
+
+/* Add-work tile follows the active video format: vertical tab 9:16, horizontal tab 16:9. */
+#worksGrid>.work-add.is-vertical{width:min(100%,210px)!important;min-height:0!important;aspect-ratio:9/16!important;justify-self:center!important;align-self:start!important}
+#worksGrid>.work-add.is-horizontal{width:100%!important;min-height:0!important;aspect-ratio:16/9!important;justify-self:stretch!important;align-self:start!important}
