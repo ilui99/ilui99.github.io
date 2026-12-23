@@ -1573,3 +1573,20 @@ html.ilui-booting body{opacity:1!important;visibility:visible!important}html:not
 #set{z-index:2147482001!important}
 @media(max-width:860px){#gear{left:14px!important;right:auto!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important}}
 @media(prefers-reduced-motion:reduce){.ilui-role-name-client,.ilui-role-name-critic,.ilui-review-role-client,.ilui-review-role-critic{animation:none!important;transition:none!important}}
+
+/* 10.9.22 portfolio interaction hotfix: keep controls and video dialog above decorative/editor layers. */
+.ilui-work-tabs{position:relative!important;z-index:20!important;pointer-events:auto!important}
+.ilui-work-tabs button{position:relative!important;z-index:21!important;pointer-events:auto!important;touch-action:manipulation!important}
+#worksGrid{position:relative!important;z-index:2!important;pointer-events:auto!important}
+#worksGrid>.portfolio-work-card{position:relative!important;z-index:1!important;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important}
+#m{position:fixed!important;inset:0!important;z-index:2147483500!important;pointer-events:none!important;display:none!important;place-items:center!important;box-sizing:border-box!important;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))!important;overflow:auto!important;background:rgba(0,0,0,.84)!important;backdrop-filter:blur(7px)!important;-webkit-backdrop-filter:blur(7px)!important}
+#m.o{display:grid!important;pointer-events:auto!important}
+#m>.box{position:relative!important;z-index:1!important;pointer-events:auto!important;width:min(900px,96vw)!important;max-width:900px!important;max-height:calc(100dvh - 24px)!important;overflow:auto!important;overscroll-behavior:contain!important;box-sizing:border-box!important}
+#m .x{position:sticky!important;top:0!important;float:right!important;z-index:20!important;display:grid!important;place-items:center!important;width:42px!important;height:42px!important;margin:0 0 8px 8px!important;cursor:pointer!important;pointer-events:auto!important;touch-action:manipulation!important}
+#m .vid{position:relative!important;clear:both!important;width:100%!important;max-height:76dvh!important;overflow:hidden!important;pointer-events:auto!important}
+#m .vid iframe,#m .vid video{display:block!important;width:100%!important;height:100%!important;min-height:0!important;border:0!important;object-fit:contain!important;pointer-events:auto!important}
+#m.is-vertical>.box{width:min(520px,96vw)!important}
+#m.is-vertical .vid{width:100%!important;aspect-ratio:9/16!important;max-height:calc(100dvh - 170px)!important;margin-inline:auto!important}
+#m:not(.is-vertical) .vid{aspect-ratio:16/9!important;max-height:calc(100dvh - 190px)!important}
+body.ilui-video-open{overflow:hidden!important;overscroll-behavior:none!important}
+@media(max-width:700px){#m{align-items:center!important;padding: max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom))!important}#m>.box{width:96vw!important;max-width:96vw!important;max-height:calc(100dvh - 16px)!important;padding:10px!important;border-radius:16px!important}#m .x{width:40px!important;height:40px!important}#m .vid{max-height:calc(100dvh - 150px)!important}#m.is-vertical .vid{max-height:calc(100dvh - 150px)!important}}

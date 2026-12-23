@@ -1,1 +1,1 @@
-ILUI STUDIO 10.9.20 — Editor restructure, page sections, minimal settings
+ILUI STUDIO 10.9.22 — Portfolio video interaction and modal fix
