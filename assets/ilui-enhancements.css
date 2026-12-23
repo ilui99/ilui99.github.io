@@ -725,10 +725,3 @@ header.s .logo-mask:active{scale:.78!important}
 /* Keep the native OS cursor visible inside settings; hide the custom overlay there. */
 @media(hover:hover) and (pointer:fine){body.ilui-blade-cursor-on #set,body.ilui-blade-cursor-on #set *,body.ilui-blade-cursor-on #gear,body.ilui-blade-cursor-on #gear *{cursor:auto!important}body.ilui-blade-cursor-on #set button,body.ilui-blade-cursor-on #set a,body.ilui-blade-cursor-on #gear{cursor:pointer!important}}
 .ilui-blade-cursor.is-native-zone{opacity:0!important;visibility:hidden!important}
-
-/* 10.9.21: окно профиля всегда внутри экрана */
-.ilui-review-profile-modal{overflow:hidden!important;padding:12px!important}
-.ilui-review-profile-modal>section{box-sizing:border-box!important;margin:0!important;padding:0 18px 18px!important;max-height:calc(100vh - 24px)!important;max-height:calc(100dvh - 24px)!important;overflow-y:auto!important;overscroll-behavior:contain;transform:none!important;background-color:#151718!important}
-:root[data-theme=light] .ilui-review-profile-modal>section{background-color:#fbf8f2!important}
-.ilui-review-profile-modal .ilui-profile-close{position:sticky!important;top:8px!important;inset-inline:auto!important;float:right;margin:8px -8px 0 0!important;z-index:5!important}
-.ilui-review-profile-modal:not([hidden]){z-index:2147483646!important}
