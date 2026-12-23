@@ -1,1 +1,1 @@
-ILUI STUDIO 10.9.18 — stable build, Adobe stage logos removed
+ILUI STUDIO 10.9.20 — Editor restructure, page sections, minimal settings
