@@ -1,1 +1,1 @@
-ILUI STUDIO 10.9.22 — Portfolio video interaction and modal fix
+ILUI STUDIO 10.9.18 — stable build, Adobe stage logos removed
